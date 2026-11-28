@@ -10,7 +10,7 @@ As duas bases usam o nome do distrito como identificador, em maiúsculas e sem a
 
 ### Hierarquia do território construída cruzando as bases
 
-A planilha de fila só traz o distrito. A DRE vem do microdado: para cada distrito, a DRE com mais matrículas. Entre 2015 e 2021, no máximo dois distritos por ano têm escolas em mais de uma DRE; o atributo `participacao_dre` registra a fração das matrículas que a regra cobre em cada distrito. É essa integração que permite subir a fila de distrito para DRE (consultas C1 e C6).
+A planilha de fila só traz o distrito. A DRE vem do microdado: para cada distrito, a DRE com mais matrículas. Entre 2015 e 2021, no máximo dois distritos por ano têm escolas em mais de uma DRE; a tabela de metadados `meta_dre_distrito` registra a fração das matrículas que a regra cobre em cada distrito (o atributo saiu de `dim_territorio` na D26). É essa integração que permite subir a fila de distrito para DRE (consultas C1 e C6).
 
 ### Etapa: dois vocabulários, um catálogo
 

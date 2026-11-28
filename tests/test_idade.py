@@ -66,6 +66,16 @@ def test_faixa_escolar_e_ibge_sao_hierarquias_paralelas():
     assert i.faixa_ibge(4) == i.faixa_ibge(3)
 
 
+def test_faixa_agregada_respeita_os_cortes_do_ibge():
+    """Cada faixa quinquenal do IBGE cabe inteira numa única faixa agregada, o que o grupo etário não garante."""
+    def quebradas(rotulo):
+        return [faixa for inicio, fim, faixa in i.FAIXAS_IBGE
+                if len({rotulo(x) for x in range(inicio, min(fim, i.IDADE_MAXIMA) + 1)}) > 1]
+
+    assert quebradas(i.faixa_agregada) == []
+    assert quebradas(i.grupo_etario) == ["10 A 14 ANOS", "15 A 19 ANOS"]
+
+
 def test_faixas_ibge_iguais_as_do_censo_2022():
     # Corte do tema Demografia dos Agregados por Setores (V01031 a V01041)
     assert i.FAIXAS_IBGE[0] == (0, 4, "0 A 4 ANOS")

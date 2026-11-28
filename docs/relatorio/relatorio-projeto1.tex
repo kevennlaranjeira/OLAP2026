@@ -176,7 +176,7 @@ No processo de matrícula, o grão é o mais fino que a fonte permite. Isso pres
 Todas as dimensões têm chave primária artificial (inteiro sequencial gerado na carga). As chaves naturais da origem são guardadas como atributos. Nas tabelas, a coluna ``Papel'' indica se o atributo é chave, se participa de uma hierarquia ou se é apenas descritivo, e a coluna ``Povoamento'' indica de qual fonte e de qual coluna o valor vem e se há integração. Os nomes de coluna da origem estão em \cod{fonte monoespaçada}. As hierarquias de cada dimensão estão na Seção~\ref{sec:esquemas}.
 
 \subsubsection{Dimensão Tempo}
-Representa o mês de referência. É usada pelo fato Fila, que a prefeitura publica por mês, e pelo fato População, no mês do Censo. Grão: mês. Os atributos de calendário se relacionam em duas hierarquias (mês, trimestre, semestre e ano; mês, bimestre e ano); os demais são descritivos.
+Representa o mês de referência. É usada pelo fato Fila, que a prefeitura publica por mês, e pelo fato População, no mês do Censo. Grão: mês. Os dois atributos marcados ``em revisão'' descrevem a publicação da fila, e não o mês: a decisão de tirá-los está na Seção~\ref{sec:esquemas} e ainda não foi aplicada, porque muda a carga, a verificação Q07 e as consultas C1, C5 e C7. Os atributos de calendário se relacionam em duas hierarquias (mês, trimestre, semestre e ano; mês, bimestre e ano); os demais são descritivos.
 
 \begin{atributos}
 chave tempo & chave artificial & chave & gerada na carga \\
@@ -184,39 +184,39 @@ data referência, ano mês & primeiro dia do mês e rótulo AAAA-MM & descritivo
 mês, nome mês & mês do ano & hierarquia & derivado da data \\
 bimestre, trimestre, semestre & agrupamentos do mês & hierarquia & derivado da data \\
 ano & ano civil & hierarquia & derivado da data \\
-fila publicada & há planilha de fila para o mês & descritivo & Demanda Registrada: mês e ano lidos do nome do arquivo ou de \cod{MES_ANO_REF} na série histórica \\
-observação & nota técnica do mês & descritivo & Demanda Registrada: notas de rodapé da planilha (por exemplo, a greve de março de 2018); no mês do Censo, a data de referência do IBGE \\
+fila publicada & há planilha de fila para o mês & descritivo (em revisão) & Demanda Registrada: mês e ano lidos do nome do arquivo ou de \cod{MES_ANO_REF} na série histórica \\
+observação & nota técnica do mês & descritivo (em revisão) & Demanda Registrada: notas de rodapé da planilha (por exemplo, a greve de março de 2018); no mês do Censo, a data de referência do IBGE \\
 \end{atributos}
 
 \subsubsection{Dimensão Data (visão para dois papéis)}
-Representa um dia do calendário. É usada duas vezes pelo fato Matrícula: data de início e data de fim da matrícula, da mesma forma que a Dimensão Data do artigo da disciplina~\cite{ciferri-saude} representa a data de internação e a data de alta. As duas datas permitem contar as matrículas ativas em um dia, que é a medida comparável com a fila e com a população. Grão: dia. O membro com data nula representa ``não informada''.
+Representa um dia do calendário. É usada duas vezes pelo fato Matrícula: data de início e data de fim da matrícula, da mesma forma que a Dimensão Data do artigo da disciplina~\cite{ciferri-saude} representa a data de internação e a data de alta. As duas datas permitem contar as matrículas ativas em um dia, que é a medida comparável com a fila e com a população. Grão: dia. O membro com data nula representa ``não informada''. O bimestre existe aqui pelo mesmo motivo que existe na dimensão Tempo: a prefeitura passou a publicar a fila por bimestre em 2023, e as duas dimensões precisam oferecer os mesmos níveis para que o \textit{drill-across} entre fila e matrícula suba pelo mesmo caminho.
 
 \begin{atributos}
 chave data & chave artificial & chave & gerada na carga \\
 data & o dia & hierarquia & calendário gerado de um ano antes a um ano depois do recorte; o fato aponta para ele a partir de \cod{DT_IN_MAT} e \cod{DT_FIM_MAT} do microdado, lidas em cinco formatos \\
-dia, mês, nome mês, trimestre, semestre, ano & componentes do calendário & hierarquia & derivados da data \\
+dia, mês, nome mês, bimestre, trimestre, semestre, ano & componentes do calendário & hierarquia & derivados da data \\
 dia da semana, nome do dia, fim de semana & posição na semana & descritivo & derivados da data \\
 \end{atributos}
 
 \subsubsection{Dimensão Ano Letivo}
-Representa o ano letivo do microdado. É o rollup encolhido das dimensões Tempo e Data, conformada com elas pelo atributo ano.
+Representa o ano letivo do microdado. É o rollup encolhido das dimensões Tempo e Data, conformada com elas pelo atributo ano. Dois atributos estão marcados ``em revisão'': a qualidade do código da escola descreve o par escola $\times$ ano, e a observação descreve o arquivo publicado daquele ano; nenhum dos dois descreve o ano letivo. A decisão de tirá-los está registrada na Seção~\ref{sec:esquemas} e ainda não foi aplicada ao banco, porque muda a carga do fato Matrícula e as verificações Q08 e Q10.
 
 \begin{atributos}
 chave ano letivo & chave artificial & chave & gerada na carga \\
 ano & ano letivo & hierarquia (topo) & Microdados: \cod{AN_LETIVO} e ano do arquivo \\
-qualidade código escola & confiável, consistente só no ano ou corrompido & descritivo & medida no próprio microdado: proporção de códigos em notação científica e de códigos compartilhados por escolas diferentes \\
-observação & limitações do microdado do ano & descritivo & escrita pela carga a partir de métricas do dado (turno não publicado, datas ausentes, retrato antes do fim do ano) \\
+qualidade código escola & confiável, consistente só no ano ou corrompido & descritivo (em revisão) & medida no próprio microdado: proporção de códigos em notação científica e de códigos compartilhados por escolas diferentes \\
+observação & limitações do microdado do ano & descritivo (em revisão) & escrita pela carga a partir de métricas do dado (turno não publicado, datas ausentes, retrato antes do fim do ano) \\
 \end{atributos}
 
 \subsubsection{Dimensão Território}
-Representa um distrito do município. É compartilhada pelos cinco fatos. Grão: distrito. Distrito, DRE, município e UF formam uma hierarquia; a participação da DRE é descritiva.
+Representa um distrito do município. É compartilhada pelos cinco fatos. Grão: distrito. Distrito, DRE, município, UF, região e país formam uma hierarquia. Região e país são constantes no recorte de hoje (Sudeste e Brasil): existem para fechar a hierarquia geográfica e para que o modelo receba outros municípios sem mudar de estrutura. A fração das matrículas coberta pela regra da DRE predominante saiu desta dimensão, porque é uma medida da carga e não um atributo do distrito; ela está na tabela de metadados \cod{meta_dre_distrito}, fora das estrelas.
 
 \begin{atributos}
 chave território & chave artificial & chave & gerada na carga \\
 distrito & um dos 96 distritos, ou ``não informado'' & hierarquia & integração das três fontes: \cod{NOME_DISTRITO} do microdado, coluna de distrito da planilha de fila e \cod{NM_DIST} do IBGE, todos levados a maiúsculas sem acento e sem espaço sobrando \\
 DRE & Diretoria Regional de Educação predominante do distrito & hierarquia & Microdados: \cod{DRE} normalizada; para cada distrito, a DRE com mais matrículas \\
-participação DRE & fração das matrículas do distrito que pertencem a essa DRE & descritivo & calculada no microdado \\
 município, UF & São Paulo, SP & hierarquia & constante \\
+região, país & Sudeste, Brasil & hierarquia & constante \\
 \end{atributos}
 
 \subsubsection{Dimensão Escola (mudança lenta tipo 2)}
@@ -258,17 +258,18 @@ ordem & ordem de exibição & descritivo & catálogo do projeto \\
 \end{atributos}
 
 \subsubsection{Dimensão Turno}
-Representa o turno da turma. Turno e jornada formam uma hierarquia.
+Representa o turno da turma. Turno, jornada e período do dia formam uma hierarquia.
 
 \begin{atributos}
 chave turno & chave artificial & chave & gerada na carga \\
 turno & manhã, intermediário, tarde, vespertino, noite, integral ou não informado & hierarquia & Microdados: \cod{DESC_TURNO}; em 2021, deduzido de \cod{CD_TURNO}; em parte de 2022, de \cod{HORA_IN_TURMA} e \cod{HORA_FIM_TURMA} \\
 jornada & parcial diurno, noturno ou integral & hierarquia & derivada do turno \\
+período do dia & diurno ou noturno & hierarquia & derivado da jornada: parcial diurno e integral acontecem de dia; noturno, de noite \\
 origem turno & publicado, código de 2021, horário ou não informado & descritivo & registrada pela regra que resolveu o turno \\
 \end{atributos}
 
 \subsubsection{Dimensão Idade}
-Representa a idade do aluno em 31 de março do ano letivo. Tem três hierarquias paralelas, todas partindo da idade: faixa escolar, grupo etário e faixa do IBGE. A faixa escolar não está contida no grupo etário (a faixa de 11 a 14 anos reúne criança e adolescente, e a de 30 ou mais reúne adulto e idoso), por isso as duas não formam uma hierarquia única. A faixa do IBGE conforma esta dimensão com a dimensão Faixa Etária.
+Representa a idade do aluno em 31 de março do ano letivo. Tem três hierarquias paralelas, todas partindo da idade: faixa escolar, grupo etário e faixa do IBGE, que ainda sobe um nível até a faixa agregada. A faixa escolar não está contida no grupo etário (a faixa de 11 a 14 anos reúne criança e adolescente, e a de 30 ou mais reúne adulto e idoso), por isso as duas não formam uma hierarquia única. A faixa do IBGE conforma esta dimensão com a dimensão Faixa Etária.
 
 \begin{atributos}
 chave idade & chave artificial & chave & gerada na carga \\
@@ -276,6 +277,7 @@ idade & idade em 31/03; nula no membro ``não informada'' & hierarquia & Microda
 faixa escolar & 0 a 3, 4 e 5, 6 a 10, 11 a 14, 15 a 17, 18 a 29, 30 ou mais & hierarquia & derivada da idade \\
 grupo etário & criança, adolescente, adulto, idoso & hierarquia & derivado da idade \\
 faixa IBGE & 0 a 4, 5 a 9, ..., 70 ou mais & hierarquia & derivada da idade, com o mesmo corte do tema Demografia do Censo 2022 \\
+faixa agregada & 0 a 14, 15 a 29, 30 a 59, 60 ou mais & hierarquia & derivada da faixa do IBGE; os cortes respeitam as faixas quinquenais publicadas, o que o grupo etário não faz (10 a 14 atravessa criança e adolescente; 15 a 19, adolescente e adulto) \\
 \end{atributos}
 
 \subsubsection{Dimensão Faixa Etária}
@@ -283,14 +285,15 @@ Representa um grupo de idade do Censo 2022. É o rollup encolhido da dimensão I
 
 \begin{atributos}
 chave faixa etária & chave artificial & chave & gerada na carga \\
-faixa IBGE & 0 A 4 ANOS, 5 A 9 ANOS, ..., 70 ANOS OU MAIS & hierarquia (topo) & catálogo do projeto, com o mesmo rótulo da dimensão Idade \\
+faixa IBGE & 0 A 4 ANOS, 5 A 9 ANOS, ..., 70 ANOS OU MAIS & hierarquia & catálogo do projeto, com o mesmo rótulo da dimensão Idade \\
+faixa agregada & 0 a 14, 15 a 29, 30 a 59, 60 ou mais & hierarquia (topo) & catálogo do projeto, com o mesmo rótulo da dimensão Idade \\
 idade inicial, idade final & limites da faixa; final nula na faixa aberta & descritivo & catálogo do projeto \\
 variável IBGE & variável de origem & descritivo & dicionário do IBGE: \cod{V01031} a \cod{V01041} \\
 ordem & ordem de exibição & descritivo & catálogo do projeto \\
 \end{atributos}
 
 \subsubsection{Dimensão Setor Censitário}
-Representa um setor censitário do município no Censo 2022. Setor, distrito, DRE, município e UF formam uma hierarquia; a DRE é obtida pela conformidade com a dimensão Território no distrito. É a dimensão de grão mais fino do território, e só a população é publicada nela.
+Representa um setor censitário do município no Censo 2022. Setor, distrito, DRE, município, UF, região e país formam uma hierarquia; a DRE é obtida pela conformidade com a dimensão Território no distrito. É a dimensão de grão mais fino do território, e só a população é publicada nela.
 
 \begin{atributos}
 chave setor censitário & chave artificial & chave & gerada na carga \\
@@ -299,6 +302,7 @@ código distrito IBGE & 9 primeiros dígitos do setor & descritivo & derivado do
 nome distrito IBGE & grafia publicada pelo IBGE, com acento & descritivo & IBGE, tema Básico: \cod{NM_DIST}; se o setor não estiver no tema Básico, o nome mais comum entre os setores do mesmo distrito \\
 distrito & nome normalizado & hierarquia & integração: mesma normalização do distrito da SME; liga o setor à dimensão Território \\
 município, UF & São Paulo, SP & hierarquia & constante \\
+região, país & Sudeste, Brasil & hierarquia & constante, as mesmas da dimensão Território \\
 \end{atributos}
 
 \subsubsection{Dimensões bugiganga}
@@ -346,7 +350,7 @@ taxas de aprovação, reprovação e abandono & não aditivo, derivado & divisã
 \multicolumn{3}{l}{\textit{Tabela de fatos Ocupação de Turma}}\\
 quantidade de turmas & aditivo & campo artificial igual a 1 \\
 matrículas no ano & aditivo & vínculos da turma no ano, agregados do fato Matrícula; a soma é igual à do fato Matrícula \\
-matrículas ativas em junho, turmas ativas em junho & aditivo & alunos com início até 30/06 e fim depois dessa data ou não informado; turma ativa é a que tinha ao menos um aluno ativo; nulas nos anos sem datas publicadas (2021), nunca zero \\
+matrículas ativas em junho, turmas ativas em junho & semiaditivo & estoque em 30 de junho: alunos com início até 30/06 e fim depois dessa data ou não informado; turma ativa é a que tinha ao menos um aluno ativo. Somam entre escolas, distritos, séries e turnos, mas não entre anos: o aluno matriculado em 2019 e em 2020 seria contado duas vezes. Nulas nos anos sem datas publicadas (2021), nunca zero \\
 alunos por turma & não aditivo, derivado & soma das matrículas ativas dividida pela soma das turmas ativas, recalculada em cada nível de agregação \\
 id turma & dimensão degenerada & o mesmo do fato Matrícula (ano, escola, nome da turma, série e turno); uma turma multisseriada aparece como uma turma por série \\
 \midrule
@@ -376,7 +380,7 @@ Dimensão Ano Letivo & anos do microdado; qualidade e observações medidas no p
 
 \paragraph{Distrito.} As duas fontes identificam o distrito pelo nome, em maiúsculas e sem acento, com variação de espaços. Normalizados, os 96 nomes de uma fonte coincidem um a um com os da outra.
 
-\paragraph{DRE.} A planilha de fila não traz a DRE. Ela é obtida do microdado: para cada distrito, a DRE com mais matrículas. Entre 2015 e 2021, no máximo dois distritos por ano têm escolas em mais de uma DRE, e o atributo participação DRE registra a fração coberta pela regra. É essa integração que permite subir a fila de distrito para DRE.
+\paragraph{DRE.} A planilha de fila não traz a DRE. Ela é obtida do microdado: para cada distrito, a DRE com mais matrículas. Entre 2015 e 2021, no máximo dois distritos por ano têm escolas em mais de uma DRE, e a tabela de metadados \cod{meta_dre_distrito} registra, em cada distrito, a fração coberta pela regra. É essa integração que permite subir a fila de distrito para DRE.
 
 \paragraph{Etapa.} A planilha usa rótulos como ``Creche'', ``Pré Escola'' e ``Ens. Fund.I''; o microdado usa modalidade, segmento e série (por exemplo, \cod{FUND} com segmento \cod{Fund1} e série ``C.II 5.ANO F9''). As duas são levadas ao mesmo catálogo de etapas.
 
@@ -428,7 +432,7 @@ Layout do arquivo do IBGE diferente do esperado & a leitura procura as colunas p
 \section{Esquemas}
 \label{sec:esquemas}
 
-A notação segue a do artigo da disciplina~\cite{ciferri-saude}: cada dimensão é uma caixa com o nome da dimensão, a chave primária (PK) e os atributos; a tabela de fatos fica no centro, com borda mais grossa, as chaves estrangeiras (FK) e os fatos. Dimensões degeneradas, campos artificiais e fatos derivados estão indicados entre parênteses. Por espaço, algumas caixas mostram os atributos principais; a lista completa está na Seção~\ref{sec:dimensoes}. Nas hierarquias, $A \leq B$ indica a ordem parcial em que cada valor de $A$ pertence a um único valor de $B$, ou seja, $A$ é agregado em $B$.
+A notação segue a do artigo da disciplina~\cite{ciferri-saude}: cada dimensão é uma caixa com o nome da dimensão, a chave primária (PK) e os atributos; a tabela de fatos fica no centro, com borda mais grossa, as chaves estrangeiras (FK) e os fatos. Dimensões degeneradas, campos artificiais e fatos derivados estão indicados entre parênteses. Por espaço, algumas caixas mostram os atributos principais; a lista completa está na Seção~\ref{sec:dimensoes}. Nas hierarquias, $A \leq B$ indica a ordem parcial em que cada valor de $A$ pertence a um único valor de $B$, ou seja, $A$ é agregado em $B$. Os atributos acrescentados na revisão feita depois da apresentação aparecem em \textcolor{ambar}{âmbar}.
 
 % ------------------------------------------------------------------ esquema 1
 \subsection{Esquema estrela Matrícula}
@@ -441,12 +445,12 @@ A notação segue a do artigo da disciplina~\cite{ciferri-saude}: cada dimensão
 
 \paragraph{Hierarquias.}
 \begin{itemize}
-\item Data: \hier{\text{dia} \leq \text{mês} \leq \text{trimestre} \leq \text{semestre} \leq \text{ano}}
-\item Território: \hier{\text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF}}
+\item Data: \hier{\text{dia} \leq \text{mês} \leq \text{trimestre} \leq \text{semestre} \leq \text{ano}} e, em paralelo, \hier{\text{mês} \leq \text{bimestre} \leq \text{ano}}, o mesmo bimestre da dimensão Tempo
+\item Território: \hier{\text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF} \leq \text{região} \leq \text{país}}
 \item Escola: \hier{\text{escola} \leq \text{tipo de unidade} \leq \text{rede}}
 \item Série: \hier{\text{série} \leq \text{etapa} \leq \text{nível}} e, em paralelo, \hier{\text{série} \leq \text{ciclo}}
-\item Turno: \hier{\text{turno} \leq \text{jornada}}
-\item Idade: \hier{\text{idade} \leq \text{faixa escolar}}, \hier{\text{idade} \leq \text{grupo etário}} e \hier{\text{idade} \leq \text{faixa IBGE}}, três hierarquias paralelas
+\item Turno: \hier{\text{turno} \leq \text{jornada} \leq \text{período do dia}}
+\item Idade: \hier{\text{idade} \leq \text{faixa escolar}}, \hier{\text{idade} \leq \text{grupo etário}} e \hier{\text{idade} \leq \text{faixa IBGE} \leq \text{faixa agregada}}, três hierarquias paralelas
 \item Ano Letivo, Perfil do Aluno, Deficiência e Situação: sem hierarquia; atributos descritivos.
 \end{itemize}
 
@@ -464,7 +468,7 @@ A notação segue a do artigo da disciplina~\cite{ciferri-saude}: cada dimensão
 \paragraph{Hierarquias.}
 \begin{itemize}
 \item Tempo: \hier{\text{mês} \leq \text{trimestre} \leq \text{semestre} \leq \text{ano}} e \hier{\text{mês} \leq \text{bimestre} \leq \text{ano}}. São duas porque a fila foi publicada por trimestre até 2022 e por bimestre depois.
-\item Território: \hier{\text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF}}
+\item Território: \hier{\text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF} \leq \text{região} \leq \text{país}}
 \item Etapa: \hier{\text{etapa} \leq \text{nível}}
 \end{itemize}
 
@@ -494,7 +498,7 @@ A notação segue a do artigo da disciplina~\cite{ciferri-saude}: cada dimensão
 
 \paragraph{Hierarquias.} As mesmas das dimensões Território, Escola, Série e Turno do esquema Matrícula; Ano Letivo sem hierarquia.
 
-\paragraph{Funções de agregação.} Quantidade de turmas, matrículas no ano, matrículas ativas em junho e turmas ativas em junho: SOMA. Alunos por turma: não aditivo; em qualquer nível é recalculado como SOMA das matrículas ativas dividida pela SOMA das turmas ativas, nunca como média das médias das turmas.
+\paragraph{Funções de agregação.} Quantidade de turmas e matrículas no ano: SOMA em todas as dimensões, inclusive entre anos, porque contam eventos do ano inteiro (uma turma aberta, um vínculo registrado). Matrículas ativas em junho e turmas ativas em junho: semiaditivas, porque são um retrato de 30 de junho --- SOMA nas dimensões Escola, Território, Série e Turno; na dimensão Ano Letivo, o valor de um único ano (o último, ou MÉDIA entre anos), nunca a soma, que contaria duas vezes o aluno matriculado em dois anos seguidos. Alunos por turma: não aditivo; em qualquer nível é recalculado como SOMA das matrículas ativas dividida pela SOMA das turmas ativas, nunca como média das médias das turmas.
 
 % ------------------------------------------------------------------ esquema 5
 \subsection{Esquema estrela População}
@@ -507,8 +511,8 @@ A notação segue a do artigo da disciplina~\cite{ciferri-saude}: cada dimensão
 
 \paragraph{Hierarquias.}
 \begin{itemize}
-\item Setor Censitário: \hier{\text{setor censitário} \leq \text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF}} (a DRE vem da dimensão Território, pela conformidade no distrito)
-\item Território: \hier{\text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF}}
+\item Setor Censitário: \hier{\text{setor censitário} \leq \text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF} \leq \text{região} \leq \text{país}} (do distrito para cima, os níveis vêm da dimensão Território, pela conformidade no distrito; o subdistrito do código do IBGE não entra porque em São Paulo ele é sempre 00, um subdistrito por distrito)
+\item Território: \hier{\text{distrito} \leq \text{DRE} \leq \text{município} \leq \text{UF} \leq \text{região} \leq \text{país}}
 \item Tempo: as mesmas do esquema Fila
 \item Faixa Etária: sem hierarquia própria; é o topo da hierarquia \hier{\text{idade} \leq \text{faixa IBGE}} da dimensão Idade
 \end{itemize}
@@ -553,13 +557,13 @@ Perfil do Aluno, Deficiência, Situação & $\times$ & & & & \\
 \item As consultas de drill-across agregam cada fato até o grão comum e unem os resultados pelos atributos das dimensões conformadas.
 \end{enumerate}
 
-\paragraph{Outros aspectos de modelagem.} Chave artificial em todas as 14 dimensões; três tabelas bugiganga (Perfil do Aluno, Deficiência e Situação da Matrícula); dimensões degeneradas (id da turma e código da matrícula no fato Matrícula, id da turma no fato Ocupação de Turma, formato da planilha no fato Fila); campo artificial de contagem, técnica de tabela de fatos sem fato (Matrícula, que mesmo assim tem uma medida, dias de matrícula); fatos agregados (Desfecho e Ocupação de Turma); dimensão com visão para dois papéis (Data); dimensão de mudança lenta tipo 2 (Escola); fatos semiaditivos (Fila e População) e não aditivos derivados (taxas e alunos por turma); membro ``não informado'' em Território, Data, Idade e Turno.
+\paragraph{Outros aspectos de modelagem.} Chave artificial em todas as 14 dimensões; três tabelas bugiganga (Perfil do Aluno, Deficiência e Situação da Matrícula); dimensões degeneradas (id da turma e código da matrícula no fato Matrícula, id da turma no fato Ocupação de Turma, formato da planilha no fato Fila); campo artificial de contagem, técnica de tabela de fatos sem fato (Matrícula, que mesmo assim tem uma medida, dias de matrícula); fatos agregados (Desfecho e Ocupação de Turma); dimensão com visão para dois papéis (Data); dimensão de mudança lenta tipo 2 (Escola); fatos semiaditivos (Fila, População e as medidas de 30 de junho da Ocupação de Turma) e não aditivos derivados (taxas e alunos por turma); membro ``não informado'' em Território, Data, Idade e Turno.
 
 \begin{landscape}
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{\input{esquemas/constelacao}}
-\caption{Constelação de fatos. Linhas contínuas ligam fatos a dimensões; as duas linhas entre o fato Matrícula e a dimensão Data são os dois papéis. Linhas tracejadas ligam cada dimensão ao seu rollup encolhido conformado (Ano Letivo também é rollup de Tempo, pelo atributo ano).}
+\caption{Constelação de fatos, com as cinco tabelas de fatos e as catorze dimensões completas: nome, chave primária e atributos (as três bugigangas resumem os indicadores). Linhas contínuas ligam fatos a dimensões; as duas linhas entre o fato Matrícula e a dimensão Data são os dois papéis. Linhas tracejadas ligam cada dimensão ao seu rollup encolhido conformado, com o atributo que garante a conformidade (Ano Letivo também é rollup de Tempo, pelo atributo ano). Em âmbar, os atributos acrescentados na revisão.}
 \label{fig:constelacao}
 \end{figure}
 \end{landscape}

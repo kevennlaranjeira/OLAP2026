@@ -151,6 +151,12 @@ class TestTurno:
     def test_jornada(self, turno, jornada):
         assert n.jornada(turno) == jornada
 
+    @pytest.mark.parametrize("turno, periodo", [
+        ("MANHA", "DIURNO"), ("INTEGRAL", "DIURNO"), ("NOITE", "NOTURNO"), (None, "NAO INFORMADO"),
+    ])
+    def test_periodo_do_dia(self, turno, periodo):
+        assert n.periodo_dia(n.jornada(turno)) == periodo
+
 
 class TestPessoa:
     @pytest.mark.parametrize("bruto, esperado", [

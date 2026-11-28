@@ -1,41 +1,70 @@
+% Constelação completa: as cinco tabelas de fatos e as catorze dimensões, cada uma com o nome,
+% a chave primária (PK) e todos os atributos (as bugigangas resumem os indicadores com "...").
+% Linha contínua = fato → dimensão; linha tracejada = rollup encolhido conformado.
+% Em âmbar, os atributos acrescentados na revisão do Projeto 2.
+% Leiaute: os fatos ficam na linha y = 0 e as dimensões em y = 5,6 e y = -5,6. As ligações que
+% passariam por cima de outra tabela de fatos seguem por um corredor horizontal entre as duas
+% linhas (faixas 3,2 a 4,8 em cima e -4,4 a -4,8 embaixo), uma faixa por ligação.
 \begin{tikzpicture}
-% tabelas de fatos (linha central)
-\node[nomefato] (FM) at (-7.5,0) {Tabela de Fatos\\Matrícula};
-\node[nomefato] (FD) at (-2.5,0) {Tabela de Fatos\\Desfecho};
-\node[nomefato] (FT) at (1.5,0) {Tabela de Fatos\\Ocupação de Turma};
-\node[nomefato] (FF) at (6.0,0) {Tabela de Fatos\\Fila};
-\node[nomefato] (FP) at (10.5,0) {Tabela de Fatos\\População};
-% dimensões de cima
-\node[nome] (DA) at (-9.6,3.2) {Dimensão Data\\(dois papéis)};
-\node[nome] (AL) at (-5.6,3.2) {Dimensão\\Ano Letivo};
-\node[nome] (ES) at (-2.5,3.2) {Dimensão\\Escola};
-\node[nome] (SE) at (0.6,3.2) {Dimensão\\Série};
-\node[nome] (ET) at (4.3,3.2) {Dimensão\\Etapa};
-\node[nome] (TE) at (8.25,3.2) {Dimensão\\Tempo};
-% dimensões de baixo
-\node[nome] (ID) at (-7.5,-3.4) {Dimensão\\Idade};
-\node[nome] (TU) at (-2.6,-3.4) {Dimensão\\Turno};
-\node[nome] (TR) at (2.0,-3.4) {Dimensão\\Território};
-\node[nome] (SC) at (6.3,-3.4) {Dimensão Setor\\Censitário};
-\node[nome] (FE) at (10.5,-3.4) {Dimensão\\Faixa Etária};
-% bugigangas do fato de matrícula
-\node[nome] (PA) at (-11.2,1.4) {Dimensão\\Perfil Aluno};
-\node[nome] (DE) at (-11.2,0) {Dimensão\\Deficiência};
-\node[nome] (SM) at (-11.2,-1.4) {Dimensão Situação\\Matrícula};
+% ----------------------------------------------------------------- tabelas de fatos (y = 0)
+\node[fato] (FM) at (-13,0) {\textbf{Tabela de Fatos Matrícula}
+\nodepart{two}(FK) chave ano letivo\\(FK) chave data início\\(FK) chave data fim\\(FK) chave escola\\(FK) chave território\\(FK) chave série\\(FK) chave turno\\(FK) chave idade\\(FK) chave perfil aluno\\(FK) chave deficiência\\(FK) chave situação\\id turma \hfill\textit{(degenerada)}\\código matrícula \hfill\textit{(degenerada)}\\quantidade matrículas \hfill\textit{(artificial)}\\dias de matrícula};
 
-% fato -> dimensão
-\draw[liga] ([xshift=-5pt]FM.north) -- ([xshift=8pt]DA.south);
-\draw[liga] ([xshift=1pt]FM.north) -- ([xshift=16pt]DA.south);
-\foreach \d in {AL,ES,SE,TU,TR,ID,PA,DE,SM} \draw[liga] (FM) -- (\d);
-\foreach \d in {AL,ES,SE,TR} \draw[liga] (FD) -- (\d);
-\foreach \d in {AL,ES,SE,TU,TR} \draw[liga] (FT) -- (\d);
-\foreach \d in {ET,TE,TR} \draw[liga] (FF) -- (\d);
+\node[fato] (FD) at (-6.5,0) {\textbf{Tabela de Fatos Desfecho}
+\nodepart{two}(FK) chave ano letivo\\(FK) chave escola\\(FK) chave território\\(FK) chave série\\matrículas\\aprovados, reprovados, abandonos\\transferidos, concluintes, falecidos\\outras saídas, em curso, sem desfecho\\\textit{taxa aprovação (derivada)}\\\textit{taxa reprovação (derivada)}\\\textit{taxa abandono (derivada)}};
+
+\node[fato] (FT) at (0,0) {\textbf{Tabela de Fatos Ocupação de Turma}
+\nodepart{two}(FK) chave ano letivo\\(FK) chave escola\\(FK) chave território\\(FK) chave série\\(FK) chave turno\\id turma \hfill\textit{(degenerada)}\\quantidade turmas \hfill\textit{(artificial)}\\matrículas no ano\\matrículas ativas em junho\\turmas ativas em junho\\\textit{alunos por turma (derivado)}};
+
+\node[fato] (FF) at (5.2,0) {\textbf{Tabela de Fatos Fila}
+\nodepart{two}(FK) chave tempo\\(FK) chave território\\(FK) chave etapa\\formato planilha \hfill\textit{(degenerada)}\\matrículas\\matrículas em processo\\demanda total\\demanda sem opção\\demanda sem opção até 30 dias\\demanda sem opção mais de 30 dias\\demanda com opção por unidade};
+
+\node[fato] (FP) at (12.5,0) {\textbf{Tabela de Fatos População}
+\nodepart{two}(FK) chave tempo\\(FK) chave setor censitário\\(FK) chave território\\(FK) chave faixa etária\\quantidade de pessoas};
+
+% ----------------------------------------------------------------- dimensões de cima (base em y = 5.6)
+\node[dim, anchor=south] (PA) at (-13,5.6) {\textbf{Dimensão Perfil Aluno}\nodepart{two}(PK) chave perfil aluno\\código combinação\\sexo, raça e cor\\altas habilidades, idade estimada};
+\node[dim, anchor=south] (DA) at (-7.8,5.6) {\textbf{Dimensão Data}\nodepart{two}(PK) chave data\\data, dia, dia da semana, nome do dia\\mês, nome mês\\\novo{bimestre}, trimestre, semestre, ano\\fim de semana};
+\node[dim, anchor=south] (AL) at (-2.6,5.6) {\textbf{Dimensão Ano Letivo}\nodepart{two}(PK) chave ano letivo\\ano\\qualidade código escola\\observação};
+\node[dim, anchor=south] (ES) at (2.6,5.6) {\textbf{Dimensão Escola}\nodepart{two}(PK) chave escola\\código escola, código sintético\\versão, ano início, ano fim, versão atual\\nome escola, tipo escola, rede\\distrito, DRE, setor SME, situação};
+\node[dim, anchor=south] (SE) at (7.8,5.6) {\textbf{Dimensão Série}\nodepart{two}(PK) chave série\\modalidade, segmento, série\\ciclo, ordem, educação especial\\código etapa, etapa, nível};
+\node[dim, anchor=south] (TE) at (13,5.6) {\textbf{Dimensão Tempo}\nodepart{two}(PK) chave tempo\\data referência, ano mês\\mês, nome mês\\bimestre, trimestre, semestre\\ano\\fila publicada, observação};
+
+% ----------------------------------------------------------------- dimensões de baixo (topo em y = -5.6)
+\node[dim, anchor=north] (DE) at (-18.2,-5.6) {\textbf{Dimensão Deficiência}\nodepart{two}(PK) chave deficiência\\código combinação\\possui deficiência, quantidade\\17 indicadores (autismo, ...)};
+\node[dim, anchor=north] (SM) at (-13,-5.6) {\textbf{Dimensão Situação Matrícula}\nodepart{two}(PK) chave situação\\código combinação\\situação matrícula, desfecho\\12 indicadores (aprovado, ...)};
+\node[dim, anchor=north] (ID) at (-7.8,-5.6) {\textbf{Dimensão Idade}\nodepart{two}(PK) chave idade\\idade\\faixa escolar, grupo etário\\faixa IBGE, \novo{faixa agregada}};
+\node[dim, anchor=north] (TU) at (-2.6,-5.6) {\textbf{Dimensão Turno}\nodepart{two}(PK) chave turno\\turno\\jornada, \novo{período do dia}\\origem turno};
+\node[dim, anchor=north] (TR) at (2.6,-5.6) {\textbf{Dimensão Território}\nodepart{two}(PK) chave território\\distrito\\DRE\\município, UF, \novo{região}, \novo{país}};
+\node[dim, anchor=north] (ET) at (7.8,-5.6) {\textbf{Dimensão Etapa}\nodepart{two}(PK) chave etapa\\código\\etapa\\nível\\ordem};
+\node[dim, anchor=north] (SC) at (13,-5.6) {\textbf{Dimensão Setor Censitário}\nodepart{two}(PK) chave setor censitário\\código setor\\código distrito IBGE\\nome distrito IBGE\\distrito\\município, UF, \novo{região}, \novo{país}};
+\node[dim, anchor=north] (FE) at (18.2,-5.6) {\textbf{Dimensão Faixa Etária}\nodepart{two}(PK) chave faixa etária\\faixa IBGE, \novo{faixa agregada}\\idade inicial, idade final\\variável IBGE\\ordem};
+
+% ----------------------------------------------------------------- fato -> dimensão (ligação direta)
+% a dimensão Data entra duas vezes no fato Matrícula: início e fim (visão para dois papéis)
+\draw[liga] ([xshift=-6pt]FM.north) -- node[papel, pos=0.65]{início} ([xshift=-10pt]DA.south);
+\draw[liga] ([xshift=6pt]FM.north) -- node[papel, pos=0.65]{fim} ([xshift=10pt]DA.south);
+\draw[liga] (FM) -- (PA);
+\foreach \d in {ID,DE,SM} \draw[liga] (FM) -- (\d);
+\foreach \d in {AL,ES} \draw[liga] (FD) -- (\d);
+\draw[liga] (FD) -- (TR);
+\foreach \d in {AL,ES,TU,TR} \draw[liga] (FT) -- (\d);
+\foreach \d in {TE,ET,TR} \draw[liga] (FF) -- (\d);
 \foreach \d in {TE,SC,FE,TR} \draw[liga] (FP) -- (\d);
 
-% rollups encolhidos conformados (tracejado)
-\draw[rollup] (DA) -- node[papel, above=1pt]{rollup} (AL);
-\draw[rollup] (DA.north) |- node[papel, pos=0.75]{rollup: dia $\leq$ mês} (8.25,4.55) -- (TE.north);
-\draw[rollup] (SE) -- node[papel, above=1pt]{rollup} (ET);
-\draw[rollup] (SC) -- node[papel, above=1pt]{rollup} (TR);
-\draw[rollup] (ID.south) |- node[papel, pos=0.75]{rollup: idade $\leq$ faixa IBGE} (10.5,-5.0) -- (FE.south);
+% ----------------------------------------------------------------- fato -> dimensão (pelo corredor)
+\draw[liga] ([xshift=-60pt]FM.north) -- (-15.1,4.8) -- (-2.6,4.8) -- (AL.south);
+\draw[liga] ([xshift=-46pt]FM.north) -- (-14.6,4.4) -- (2.1,4.4) -- ([xshift=-14pt]ES.south);
+\draw[liga] ([xshift=-32pt]FM.north) -- (-14.1,4.0) -- (6.2,4.0) -- ([xshift=-46pt]SE.south);
+\draw[liga] ([xshift=-14pt]FD.north) -- (-7.0,3.6) -- (6.9,3.6) -- ([xshift=-26pt]SE.south);
+\draw[liga] ([xshift=14pt]FT.north) -- (0.5,3.2) -- (7.6,3.2) -- ([xshift=-6pt]SE.south);
+\draw[liga] ([xshift=-60pt]FM.south) -- (-15.1,-4.8) -- (-2.6,-4.8) -- (TU.north);
+\draw[liga] ([xshift=-46pt]FM.south) -- (-14.6,-4.4) -- (2.1,-4.4) -- ([xshift=-14pt]TR.north);
+
+% ----------------------------------------------------------------- rollups encolhidos conformados
+\draw[rollup] (DA.east) -- node[papel, above=1pt]{ano} (AL.west);
+\draw[rollup] (DA.north) -- (-7.8,9.2) -- node[papel, above=1pt]{rollup: dia $\leq$ mês} (13,9.2) -- (TE.north);
+\draw[rollup] (SE.south) -- (8.85,4.4) -- node[papel, pos=0.5, rotate=90]{rollup: etapa} (8.85,-4.4) -- (ET.north);
+\draw[rollup] (SC.south) -- (13,-9.1) -- node[papel, above=1pt]{rollup: distrito} (2.6,-9.1) -- (TR.south);
+\draw[rollup] (ID.south) -- (-7.8,-10.3) -- node[papel, above=1pt]{rollup: idade $\leq$ faixa IBGE} (18.2,-10.3) -- (FE.south);
 \end{tikzpicture}
