@@ -1,6 +1,6 @@
 # Modelagem e correções do Projeto 1
 
-O registro da frente 3 do Projeto 2 (Daniel): as quatro respostas ao retorno da professora, a tabela de medidas (D2), a decisão sobre cada atributo em revisão e sobre o Ano Letivo (D3), a lista fechada de hierarquias (D4) e a especificação das mudanças para quem mexe no banco (D5).
+O registro das correções do Projeto 1 para o Projeto 2: as quatro respostas ao retorno da professora, a tabela de medidas (1), a decisão sobre cada atributo em revisão e sobre o Ano Letivo (2), a lista fechada de hierarquias (3) e a especificação das mudanças para quem mexe no banco (4).
 
 As decisões com número (D24 em diante) ficam em [06 Decisões](06-decisoes.md); aqui está o trabalho que levou a elas.
 
@@ -13,7 +13,7 @@ As decisões com número (D24 em diante) ficam em [06 Decisões](06-decisoes.md)
 | 3. Analisar Ano Letivo: todo atributo de uma dimensão deve descrever a dimensão | Varredura das catorze dimensões na tabela da D3. Sete atributos foram avaliados: dois saíram, um foi para metadados e quatro ficaram com justificativa. Ano Letivo continua dimensão própria (D27) |
 | 4. Falta uma visão global da constelação, com as dimensões completas | A constelação foi redesenhada com as cinco tabelas de fatos e as catorze dimensões, cada uma com nome, chave primária e atributos ([esquemas/constelacao.tex](relatorio/esquemas/constelacao.tex)) |
 
-## D2. Medidas: aditividade e função de agregação
+## 1. Medidas: aditividade e função de agregação
 
 A regra: **estoque numa data** (uma foto) não soma no tempo; **contagem de eventos** soma. O que muda entre as dimensões é só o tempo — nas outras dimensões tudo o que é contagem soma.
 
@@ -31,7 +31,7 @@ A regra: **estoque numa data** (uma foto) não soma no tempo; **contagem de even
 
 Por que as duas medidas de junho não somam entre anos: um aluno matriculado em 30/06/2019 e em 30/06/2020 aparece nas duas linhas. Somar os dois anos conta a mesma criança duas vezes, e a leitura "havia 1,8 milhão de alunos ativos em junho entre 2019 e 2020" não existe. As contagens do ano inteiro não têm esse problema porque contam o vínculo, que é um evento com começo e fim dentro de um ano letivo.
 
-## D3. Atributos de cada dimensão
+## 2. Atributos de cada dimensão
 
 A pergunta, atributo por atributo: *ele descreve a dimensão?* Os atributos que não apareceram na varredura descrevem a própria dimensão. Os de versão e vigência de `dim_escola` (versão, ano de início, ano de fim, versão atual) são o controle da mudança lenta tipo 2, não descrição.
 
@@ -60,7 +60,7 @@ Escolhida a **(b)** (D27). A (a) muda a chave de três fatos (Matrícula, Desfec
 
 Depois de tirar os dois atributos, `dim_ano_letivo` fica com chave e ano. Uma dimensão de dois atributos é pequena, mas é a mesma situação de `dim_etapa` e `dim_faixa_etaria`: rollup encolhido existe para dar um grão conformado, não para ter muitos atributos.
 
-## D4. Hierarquias (lista fechada)
+## 3. Hierarquias (lista fechada)
 
 Cada `A ≤ B` vale como dependência funcional: todo membro de A pertence a um único membro de B. A verificação **Q13** confere as 30 relações a cada carga.
 
@@ -86,7 +86,7 @@ Propostas estudadas e **não** adotadas:
 - **Hierarquia geográfica dentro de `dim_escola`**: quatro distritos (Lajeado, Vila Andrade, Cidade Líder e Vila Maria) têm escolas em duas DREs, então `distrito ≤ DRE` **não** vale dentro da dimensão Escola. `escola ≤ distrito` e `escola ≤ DRE` valem separadas, e quem sobe de distrito para DRE usa a dimensão Território, onde a DRE é a predominante do distrito.
 - **Grupo etário como nível acima da faixa do IBGE**: não serve. As faixas de 10 a 14 e de 15 a 19 atravessam os cortes de criança (até 11), adolescente (12 a 17) e adulto (18 a 59). Por isso a faixa agregada usa 0 a 14, 15 a 29, 30 a 59 e 60 ou mais, que caem nas fronteiras das faixas quinquenais.
 
-## D5. Especificação das mudanças no banco
+## 4. Especificação das mudanças no banco
 
 Uma linha por mudança. As linhas marcadas **aplicada** já estão no DDL, na carga e nos testes desta branch; as marcadas **pendente** são para a T5 e dependem da decisão sobre os atributos de Ano Letivo e Tempo estar fechada com o grupo.
 
