@@ -1,4 +1,4 @@
-# Frente 3: modelagem e correções do Projeto 1
+# Modelagem e correções do Projeto 1
 
 O registro da frente 3 do Projeto 2 (Daniel): as quatro respostas ao retorno da professora, a tabela de medidas (D2), a decisão sobre cada atributo em revisão e sobre o Ano Letivo (D3), a lista fechada de hierarquias (D4) e a especificação das mudanças para quem mexe no banco (D5).
 
