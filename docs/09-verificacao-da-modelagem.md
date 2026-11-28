@@ -25,7 +25,7 @@ As imagens dos esquemas estão em [modelagem/](modelagem/): [modelagem.pdf](mode
 | Constelação | as ligações do desenho da constelação são as mesmas das FK do banco, e as linhas tracejadas são os 5 rollups encolhidos | OK depois das correções |
 | Matriz de barramento | a matriz do relatório e a do PDF de modelagem marcam exatamente as dimensões que cada fato usa | OK |
 | Hierarquias escritas | as hierarquias do relatório, dos comentários do DDL e de [03 Modelo dimensional](03-modelo-dimensional.md) são as mesmas | OK depois das correções |
-| Hierarquias nos dados (Q13) | cada `A ≤ B` vale como dependência funcional: todo membro de A pertence a um único membro de B (23 relações) | OK nos dados de teste e nos dados reais (13,4 milhões de matrículas, 26.889 setores) |
+| Hierarquias nos dados (Q13) | cada `A ≤ B` vale como dependência funcional: todo membro de A pertence a um único membro de B (30 relações, depois da D25) | OK nos dados de teste; nos dados reais, na próxima carga |
 | Conformidade (Q14) | Etapa tem os mesmos códigos, nomes e níveis da Série; toda faixa da Idade existe na Faixa Etária e contém a idade; anos e meses de Tempo, Ano Letivo e Data se correspondem; todo distrito de escola existe em Território | OK nos dados de teste e nos dados reais |
 | Rollups encolhidos | cada par de dimensões conformadas compartilha o atributo de conformidade (ano; ano e mês; etapa e nível; faixa IBGE; distrito) | OK |
 
@@ -40,6 +40,19 @@ As imagens dos esquemas estão em [modelagem/](modelagem/): [modelagem.pdf](mode
 | 5 | **Hierarquias não enunciadas no formato padrão.** docs/03 não trazia `etapa ≤ nível` e escrevia a hierarquia da Data no meio de outro parágrafo. | docs/03 | enunciadas no mesmo formato das demais |
 
 Depois das correções, os desenhos, o PDF de modelagem, o relatório e os slides foram gerados de novo a partir dos mesmos arquivos TikZ.
+
+## Segunda rodada: o retorno da professora
+
+Os quatro comentários da apresentação de 29 de outubro e o trabalho da frente 3 estão em [13](13-frente-3-modelagem.md). O que mudou no modelo:
+
+| # | Comentário | Correção | Onde |
+|---|---|---|---|
+| 1 | medidas de junho somadas entre anos | `qtd_matriculas_ativas_junho` e `qtd_turmas_ativas_junho` passam a semiaditivas (D24) | comentários do DDL, relatório (1.6 e 2.4), docs/03 |
+| 2 | hierarquias incompletas | região e país em Território e Setor Censitário, período do dia em Turno, faixa agregada em Idade e Faixa Etária, bimestre em Data (D25) | DDL, carga, `HIERARQUIAS`, cinco estrelas, constelação, relatório, docs/03 |
+| 3 | atributos que não descrevem a dimensão | `participacao_dre` vai para `meta_dre_distrito`; os quatro de Ano Letivo e Tempo ficam marcados "em revisão" até a T5 (D26); Ano Letivo continua dimensão própria (D27) | DDL, carga, desenhos, relatório, docs/03 |
+| 4 | falta visão global da constelação | constelação redesenhada com as cinco tabelas de fatos e as catorze dimensões completas, cada uma com nome, chave primária e atributos | `esquemas/constelacao.tex` |
+
+Os atributos novos aparecem em âmbar nos desenhos. O PDF e os PNG de [modelagem/](modelagem/) ainda são os do Projeto 1: precisam ser gerados de novo (`latexmk -xelatex modelagem.tex` e `figuras.tex`) antes de entrarem em slide novo. A verificação de que desenho, DDL, relatório e documentação contam a mesma história continua automática: `pytest tests/test_modelo.py` (22 testes), agora com 30 relações de hierarquia em Q13.
 
 ## Checklist do enunciado sobre a modelagem
 

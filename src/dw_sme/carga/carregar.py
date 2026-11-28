@@ -287,11 +287,19 @@ def _dim_territorio(con, fila_df: pd.DataFrame) -> None:
         ), pred AS (
             SELECT distrito, arg_max(dre, n) AS dre, max(n) / sum(n) AS participacao FROM _dre GROUP BY 1
         )
-        SELECT row_number() OVER (ORDER BY d.distrito), d.distrito, p.dre, p.participacao, 'SAO PAULO', 'SP'
+        SELECT row_number() OVER (ORDER BY d.distrito), d.distrito, p.dre,
+               'SAO PAULO', 'SP', 'SUDESTE', 'BRASIL'
         FROM distritos d LEFT JOIN pred p USING (distrito)""")
+    con.execute("""
+        INSERT INTO dw.meta_dre_distrito
+        SELECT t.distrito, t.dre, p.participacao
+        FROM dw.dim_territorio t
+        LEFT JOIN (SELECT distrito, arg_max(dre, n) AS dre, max(n) / sum(n) AS participacao
+                   FROM _dre GROUP BY 1) p USING (distrito)""")
     con.unregister("_fila_d")
     con.execute("""INSERT INTO dw.dim_territorio
-                   SELECT max(chave_territorio) + 1, 'NAO INFORMADO', NULL, NULL, 'SAO PAULO', 'SP'
+                   SELECT max(chave_territorio) + 1, 'NAO INFORMADO', NULL,
+                          'SAO PAULO', 'SP', 'SUDESTE', 'BRASIL'
                    FROM dw.dim_territorio""")
 
 
@@ -318,21 +326,23 @@ def _dim_turno(con) -> None:
     sql = "SELECT DISTINCT turno, origem_turno FROM stgdb.stg.matricula_preparada ORDER BY 1, 2"
     for i, (t, origem) in enumerate(con.execute(sql).fetchall(), 1):
         jornada = n.jornada(t if t in n.TURNOS else None)
-        con.execute("INSERT INTO dw.dim_turno VALUES (?, ?, ?, ?)", [i, t, jornada, origem])
+        con.execute("INSERT INTO dw.dim_turno VALUES (?, ?, ?, ?, ?)",
+                    [i, t, jornada, n.periodo_dia(jornada), origem])
 
 
 def _dim_idade(con) -> None:
     valores = list(range(0, idade.IDADE_MAXIMA + 1)) + [None]
     for i, v in enumerate(valores, 1):
-        con.execute("INSERT INTO dw.dim_idade VALUES (?, ?, ?, ?, ?)",
-                    [i, v, idade.faixa_escolar(v), idade.faixa_ibge(v), idade.grupo_etario(v)])
+        con.execute("INSERT INTO dw.dim_idade VALUES (?, ?, ?, ?, ?, ?)",
+                    [i, v, idade.faixa_escolar(v), idade.faixa_ibge(v), idade.faixa_agregada(v),
+                     idade.grupo_etario(v)])
 
 
 def _dim_faixa_etaria(con) -> None:
     """Catálogo das faixas do IBGE; existe mesmo sem a população carregada, como dim_etapa."""
     for ordem, (variavel, rotulo, inicio, fim) in enumerate(populacao.VARIAVEIS_FAIXA, 1):
-        con.execute("INSERT INTO dw.dim_faixa_etaria VALUES (?, ?, ?, ?, ?, ?)",
-                    [ordem, rotulo, inicio, fim, variavel, ordem])
+        con.execute("INSERT INTO dw.dim_faixa_etaria VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    [ordem, rotulo, idade.faixa_agregada(inicio), inicio, fim, variavel, ordem])
 
 
 def _dims_bugiganga(con) -> None:
@@ -487,10 +497,11 @@ def _populacao(con, cfg: Configuracao) -> dict:
     setores = pop.setores.copy()
     setores.insert(0, "chave_setor_censitario", range(1, len(setores) + 1))
     setores["municipio"], setores["uf"] = "SAO PAULO", "SP"
+    setores["regiao"], setores["pais"] = "SUDESTE", "BRASIL"
     con.register("_tmp", setores)
     con.execute("""INSERT INTO dw.dim_setor_censitario
                    SELECT chave_setor_censitario, cd_setor, cd_distrito_ibge, nome_distrito_ibge, distrito,
-                          municipio, uf FROM _tmp""")
+                          municipio, uf, regiao, pais FROM _tmp""")
     con.unregister("_tmp")
 
     con.register("_pessoas", pop.pessoas)

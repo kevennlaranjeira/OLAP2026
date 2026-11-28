@@ -59,15 +59,17 @@ CHAVES_ESTRANGEIRAS = {
 # Cada nível é a tupla de colunas que identifica um membro: nas dimensões de calendário o ano entra no
 # nível, porque o mês 3 de 2019 e o mês 3 de 2020 são membros diferentes.
 HIERARQUIAS: dict[str, list[list[tuple[str, ...]]]] = {
-    "dim_data": [[("data",), ("ano", "mes"), ("ano", "trimestre"), ("ano", "semestre"), ("ano",)]],
+    "dim_data": [[("data",), ("ano", "mes"), ("ano", "trimestre"), ("ano", "semestre"), ("ano",)],
+                 [("ano", "mes"), ("ano", "bimestre"), ("ano",)]],
     "dim_tempo": [[("ano", "mes"), ("ano", "trimestre"), ("ano", "semestre"), ("ano",)],
                   [("ano", "mes"), ("ano", "bimestre"), ("ano",)]],
-    "dim_territorio": [[("distrito",), ("dre",), ("municipio",), ("uf",)]],
+    "dim_territorio": [[("distrito",), ("dre",), ("municipio",), ("uf",), ("regiao",), ("pais",)]],
     "dim_escola": [[("chave_escola",), ("tipo_escola",), ("rede",)]],
     "dim_serie": [[("chave_serie",), ("codigo_etapa",), ("nivel",)], [("chave_serie",), ("ciclo",)]],
     "dim_etapa": [[("codigo",), ("nivel",)]],
-    "dim_turno": [[("turno",), ("jornada",)]],
-    "dim_idade": [[("idade",), ("faixa_escolar",)], [("idade",), ("grupo_etario",)], [("idade",), ("faixa_ibge",)]],
+    "dim_turno": [[("turno",), ("jornada",), ("periodo_dia",)]],
+    "dim_idade": [[("idade",), ("faixa_escolar",)], [("idade",), ("grupo_etario",)],
+                  [("idade",), ("faixa_ibge",), ("faixa_agregada",)]],
     "dim_setor_censitario": [[("cd_setor",), ("distrito",)]],
 }
 ETAPAS_RECONCILIADAS = ("CRECHE", "PRE", "FUND_I", "FUND_II")

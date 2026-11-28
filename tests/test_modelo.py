@@ -89,7 +89,8 @@ SINONIMOS = {
     "*": {"dia_da_semana": "dia_semana", "codigo_escola": "cod_escola", "raca_e_cor": "raca_cor",
           "codigo_setor": "cd_setor", "codigo_distrito_ibge": "cd_distrito_ibge",
           "codigo_matricula": "cd_matricula_origem", "dias_de_matricula": "qtd_dias_matricula",
-          "quantidade_turmas": "qtd_turmas", "quantidade_de_pessoas": "qtd_pessoas", "nome_do_dia": "nome_dia_semana"},
+          "quantidade_turmas": "qtd_turmas", "quantidade_de_pessoas": "qtd_pessoas", "nome_do_dia": "nome_dia_semana",
+          "periodo_do_dia": "periodo_dia"},
     "fato_matricula": {"quantidade_matriculas": "qtd_matricula"},
     "fato_fila": {"demanda_sem_opcao_ate_30_dias": "qtd_demanda_sem_opcao_ate_30d",
                   "demanda_sem_opcao_mais_de_30_dias": "qtd_demanda_sem_opcao_mais_30d",
@@ -108,6 +109,7 @@ def caixas(arquivo: Path) -> list[dict]:
         corpo = corpo.split("\\nodepart{two}", 1)[1]
         corpo = re.sub(r"\\hfill\\textit\{[^}]*\}", "", corpo)
         corpo = re.sub(r"\\textit\{([^}]*)\}", r"\1", corpo)
+        corpo = re.sub(r"\\novo\{([^}]*)\}", r"\1", corpo)      # atributo novo, marcado em âmbar
         corpo = re.sub(r"\d+ indicadores \([^)]*\)", "INDICADORES", corpo)
         corpo = re.sub(r"\s*\((?:derivad[ao]|degenerada|artificial)\)", "", corpo)
         rotulos, parcial = [], False
@@ -214,8 +216,7 @@ def ligacoes_por_fato() -> Counter:
 
 def test_constelacao_liga_os_mesmos_fatos_e_dimensoes_do_ddl():
     texto = (ESQUEMAS / "constelacao.tex").read_text(encoding="utf-8")
-    nos = {i: nome_tabela(t) for i, t in re.findall(r"\\node\[nome(?:fato)?\]\s*\((\w+)\)\s*at\s*\([^)]*\)\s*\{([^}]*)\}",
-                                                     texto)}
+    nos = {c["id"]: c["tabela"] for c in caixas(ESQUEMAS / "constelacao.tex")}
     linhas, rollups = Counter(), set()
     for linha in texto.splitlines():
         ids = re.findall(r"\((?:\[[^\]]*\])?([A-Z]{2})(?:\.\w+)?\)", linha)
@@ -259,19 +260,21 @@ def test_matriz_de_barramento_bate_com_o_ddl(arquivo):
 
 PALAVRAS = {
     "dim_data": {"dia": ("data",), "mês": ("ano", "mes"), "trimestre": ("ano", "trimestre"),
-                 "semestre": ("ano", "semestre"), "ano": ("ano",)},
+                 "semestre": ("ano", "semestre"), "bimestre": ("ano", "bimestre"), "ano": ("ano",)},
     "dim_tempo": {"mês": ("ano", "mes"), "trimestre": ("ano", "trimestre"), "semestre": ("ano", "semestre"),
                   "bimestre": ("ano", "bimestre"), "ano": ("ano",)},
-    "dim_territorio": {"distrito": ("distrito",), "DRE": ("dre",), "município": ("municipio",), "UF": ("uf",)},
+    "dim_territorio": {"distrito": ("distrito",), "DRE": ("dre",), "município": ("municipio",), "UF": ("uf",),
+                       "região": ("regiao",), "país": ("pais",)},
     "dim_escola": {"escola": ("chave_escola",), "tipo de unidade": ("tipo_escola",), "rede": ("rede",)},
     "dim_serie": {"série": ("chave_serie",), "etapa": ("codigo_etapa",), "nível": ("nivel",), "ciclo": ("ciclo",)},
     "dim_etapa": {"etapa": ("codigo",), "nível": ("nivel",)},
-    "dim_turno": {"turno": ("turno",), "jornada": ("jornada",)},
+    "dim_turno": {"turno": ("turno",), "jornada": ("jornada",), "período do dia": ("periodo_dia",)},
     "dim_idade": {"idade": ("idade",), "faixa escolar": ("faixa_escolar",), "grupo etário": ("grupo_etario",),
-                  "faixa IBGE": ("faixa_ibge",)},
+                  "faixa IBGE": ("faixa_ibge",), "faixa agregada": ("faixa_agregada",)},
     # do setor até o distrito na própria dimensão; do distrito para cima, a hierarquia de Território
     "dim_setor_censitario": {"setor censitário": ("cd_setor",), "distrito": ("distrito",), "DRE": ("dre",),
-                             "município": ("municipio",), "UF": ("uf",)},
+                             "município": ("municipio",), "UF": ("uf",), "região": ("regiao",),
+                             "país": ("pais",)},
 }
 
 

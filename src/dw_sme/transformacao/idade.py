@@ -32,6 +32,10 @@ FAIXAS_IBGE = (
     (60, 69, "60 A 69 ANOS"), (70, 999, "70 ANOS OU MAIS"),
 )
 GRUPOS_ETARIOS = ((0, 11, "CRIANCA"), (12, 17, "ADOLESCENTE"), (18, 59, "ADULTO"), (60, 999, "IDOSO"))
+# Um nível acima da faixa do IBGE. Os cortes respeitam as faixas quinquenais publicadas, o que o
+# grupo etário não faz (10 a 14 atravessa criança e adolescente; 15 a 19, adolescente e adulto).
+FAIXAS_AGREGADAS = ((0, 14, "0 A 14 ANOS"), (15, 29, "15 A 29 ANOS"),
+                    (30, 59, "30 A 59 ANOS"), (60, 999, "60 ANOS OU MAIS"))
 
 
 def idade_referencia(ano_letivo: int, idade_publicada: str | None,
@@ -116,3 +120,7 @@ def faixa_ibge(idade: int | None) -> str:
 
 def grupo_etario(idade: int | None) -> str:
     return _faixa(idade, GRUPOS_ETARIOS, "NAO INFORMADO")
+
+
+def faixa_agregada(idade: int | None) -> str:
+    return _faixa(idade, FAIXAS_AGREGADAS, "NAO INFORMADA")

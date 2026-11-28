@@ -72,7 +72,8 @@ def calendario(ano_inicial: int, ano_final: int) -> list[dict]:
     while d <= date(ano_final, 12, 31):
         dias.append({
             "data": d, "dia": d.day, "mes": d.month, "nome_mes": _MESES[d.month - 1],
-            "trimestre": (d.month - 1) // 3 + 1, "semestre": (d.month - 1) // 6 + 1, "ano": d.year,
+            "bimestre": (d.month - 1) // 2 + 1, "trimestre": (d.month - 1) // 3 + 1,
+            "semestre": (d.month - 1) // 6 + 1, "ano": d.year,
             "dia_semana": d.isoweekday(), "nome_dia_semana": _DIAS[d.weekday()],
             "fim_de_semana": d.weekday() >= 5,
         })
