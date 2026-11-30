@@ -43,7 +43,7 @@ Depois das correções, os desenhos, o PDF de modelagem, o relatório e os slide
 
 ## Segunda rodada: o retorno da professora
 
-Os quatro comentários da apresentação de 29 de outubro e o trabalho da frente 3 estão em [13](13-frente-3-modelagem.md). O que mudou no modelo:
+Os quatro comentários da apresentação de 29 de outubro e o trabalho da frente 3 estão em [13](13-correcoes.md). O que mudou no modelo:
 
 | # | Comentário | Correção | Onde |
 |---|---|---|---|
