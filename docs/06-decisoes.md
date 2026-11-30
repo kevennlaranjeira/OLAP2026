@@ -1,6 +1,6 @@
 # Decisões de projeto
 
-Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumento. D19 a D23 vieram quando incluímos o fato de turma e a população do Censo 2022; D24 a D27, do retorno da professora na apresentação do Projeto 1 (ver [13](13-frente-3-modelagem.md)). As que dependem de medição citam o número que medimos.
+Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumento. D19 a D23 vieram quando incluímos o fato de turma e a população do Censo 2022; D24 a D27, do retorno da professora na apresentação do Projeto 1 (ver [13](13-correcoes.md)). As que dependem de medição citam o número que medimos.
 
 ## D01. Tema: oferta, fila e desfecho na rede municipal de São Paulo
 
@@ -148,7 +148,7 @@ Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumen
 
 ## D26. Atributos que descrevem a fonte saem das dimensões
 
-**Contexto.** A professora pediu que todo atributo de uma dimensão descreva a dimensão. A varredura das catorze dimensões está na [D3 da frente 3](13-frente-3-modelagem.md).
+**Contexto.** A professora pediu que todo atributo de uma dimensão descreva a dimensão. A varredura das catorze dimensões está na [seção 2 de 13 Modelagem e correções](13-correcoes.md).
 
 **Decisão.** `participacao_dre` sai de `dim_territorio` para `dw.meta_dre_distrito`, uma tabela de metadados fora das estrelas, para a qual nenhum fato aponta. `qualidade_codigo_escola` e `observacao` de `dim_ano_letivo` e `fila_publicada` e `observacao` de `dim_tempo` também saem, mas só quando a T5 mexer no banco, porque mudam a carga, as verificações Q07, Q08 e Q10 e as consultas C1, C5 e C7. Até lá ficam marcados "em revisão" no relatório e em [03](03-modelo-dimensional.md).
 

@@ -92,7 +92,7 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 | [09 Verificação da modelagem](docs/09-verificacao-da-modelagem.md) | como a modelagem foi conferida, o que foi corrigido e os pontos de atenção |
 | [10 Auditoria do trabalho](docs/10-auditoria-do-trabalho.md) | revisão de ponta a ponta: código, processo, documentos, slides e imagens |
 | [12 Ensaio da apresentação](docs/12-ensaio-da-apresentacao.md) | a ideia em um minuto, a mensagem de cada slide, as perguntas prováveis e o checklist do dia 29/10 |
-| [13 Frente 3: modelagem](docs/13-frente-3-modelagem.md) | as quatro respostas ao retorno da professora: medidas, atributos de cada dimensão, hierarquias fechadas e a especificação das mudanças no banco |
+| [13 Modelagem e correções](docs/13-correcoes.md) | as quatro respostas ao retorno da professora: medidas, atributos de cada dimensão, hierarquias fechadas e a especificação das mudanças no banco |
 
 ## Estrutura
 
