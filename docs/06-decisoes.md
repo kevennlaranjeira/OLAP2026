@@ -1,6 +1,6 @@
 # Decisões de projeto
 
-Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumento. D19 a D23 vieram quando incluímos o fato de turma e a população do Censo 2022. As que dependem de medição citam o número que medimos.
+Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumento. D19 a D23 vieram quando incluímos o fato de turma e a população do Censo 2022; D24 a D27, do retorno da professora na apresentação do Projeto 1 (ver [13](13-correcoes.md)). As que dependem de medição citam o número que medimos.
 
 ## D01. Tema: oferta, fila e desfecho na rede municipal de São Paulo
 
@@ -127,3 +127,41 @@ Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumen
 ## D23. Censo 2022 como fonte complementar e opcional
 
 **Argumento.** O IBGE publica num servidor de arquivos, sem API, e a estrutura do diretório pode mudar. Se o download falhar, o pipeline segue sem a população, avisa onde colocar os arquivos e a verificação Q12 fica em ALERTA. Os fatos da SME não dependem do IBGE. A leitura procura as colunas pelo nome e recusa o arquivo se o layout não for o documentado, para que uma mudança no arquivo não vire número com sentido errado; a recusa vale só para a população, e o motivo fica no resumo da carga.
+
+## D24. Medidas de 30 de junho semiaditivas
+
+**Contexto.** A professora anotou que `qtd_matriculas_ativas_junho` e `qtd_turmas_ativas_junho`, do fato de ocupação de turma, estavam classificadas como aditivas, mas não dá para somá-las entre anos.
+
+**Decisão.** As duas passam a semiaditivas: SOMA nas dimensões Escola, Território, Série e Turno; na dimensão Ano Letivo, o valor de um único ano (o último, ou média entre anos).
+
+**Argumento.** São um retrato de 30 de junho, como a fila é um retrato do mês de referência e a população, do dia do Censo. O aluno matriculado em 30/06/2019 e em 30/06/2020 aparece nas duas linhas, e somar os dois anos o conta duas vezes. `qtd_turmas` e `qtd_matriculas` do ano continuam aditivas, porque contam eventos do ano inteiro (turma aberta, vínculo registrado), e cada par turma-ano é uma linha só.
+
+## D25. Hierarquias completadas até o topo
+
+**Contexto.** A professora pediu hierarquias mais completas (região e país em Território, semestre na dimensão temporal) e a mesma varredura nas outras dimensões.
+
+**Decisão.** Território e Setor Censitário sobem até `região` e `país`; Turno ganha `período do dia` acima da jornada; Idade e Faixa Etária ganham `faixa agregada` acima da faixa do IBGE; Data ganha `bimestre`, que só existia em Tempo. Semestre já existia em Data e em Tempo.
+
+**Alternativas descartadas.** Subprefeitura em Território (não há fonte publicada); subdistrito do IBGE em Setor Censitário (em São Paulo é sempre 00, 96 subdistritos para 96 distritos); grupo etário como nível acima da faixa do IBGE (as faixas de 10 a 14 e de 15 a 19 atravessam os cortes de criança, adolescente e adulto); hierarquia geográfica dentro de `dim_escola` (quatro distritos têm escolas em duas DREs, então `distrito ≤ DRE` não vale ali).
+
+**Argumento.** Região e país são constantes no recorte de hoje, mas fecham a hierarquia geográfica e deixam o modelo pronto para receber outro município sem mudar de estrutura. Os cortes da faixa agregada (0 a 14, 15 a 29, 30 a 59, 60 ou mais) caem exatamente nas fronteiras das faixas quinquenais publicadas, que é o que a dependência funcional exige. Toda relação nova é conferida pela verificação Q13 a cada carga: são 30 relações, eram 23.
+
+## D26. Atributos que descrevem a fonte saem das dimensões
+
+**Contexto.** A professora pediu que todo atributo de uma dimensão descreva a dimensão. A varredura das catorze dimensões está na [seção 2 de 13 Modelagem e correções](13-correcoes.md).
+
+**Decisão.** `participacao_dre` sai de `dim_territorio` para `dw.meta_dre_distrito`, uma tabela de metadados fora das estrelas, para a qual nenhum fato aponta. `qualidade_codigo_escola` e `observacao` de `dim_ano_letivo` e `fila_publicada` e `observacao` de `dim_tempo` também saem, mas só na próxima alteração do banco, porque mudam a carga, as verificações Q07, Q08 e Q10 e as consultas C1, C5 e C7. Até lá ficam marcados "em revisão" no relatório e em [03](03-modelo-dimensional.md).
+
+**Ficam, com justificativa.** `origem_turno` (é parte da chave natural de `dim_turno`: tirar muda o grão da dimensão), `idade_estimada` (indicador de baixa cardinalidade do próprio aluno, que é o que a bugiganga agrupa), `codigo_sintetico` (propriedade da unidade escolar, sem a qual `cod_escola` não se lê) e `variavel_ibge` (única rastreabilidade das onze linhas do catálogo de faixas).
+
+**Argumento.** A fração coberta pela regra da DRE predominante é uma medida calculada na carga, não uma descrição do distrito; os outros quatro descrevem o arquivo publicado (o ano do microdado, a planilha do mês) ou o par escola × ano, não a linha da dimensão em que estavam. Tirar os dois de `dim_tempo` não perde informação: a ausência de planilha já é ausência de linhas no fato de fila.
+
+## D27. Ano Letivo continua dimensão própria
+
+**Contexto.** A anotação "ano letivo está atrelado ao início e fim, desnecessário; propor solução para todos os esquemas" abriu duas opções: virar um papel de `dim_tempo` no nível ano, ou continuar dimensão própria só com os atributos que descrevem o ano.
+
+**Decisão.** Continuar dimensão própria, com chave e ano, depois de tirar os dois atributos da D26.
+
+**Alternativa descartada.** Papel de `dim_tempo` no nível ano.
+
+**Argumento.** A alternativa muda a chave de três fatos (Matrícula, Desfecho e Ocupação de Turma) e as junções das consultas C2 a C8, e não resolve nada a mais: o problema apontado é o atributo que não descreve a dimensão, e isso a D26 corrige. `dim_tempo` tem grão de mês; usá-la no nível ano misturaria grãos na mesma tabela. Ano Letivo já é o rollup encolhido de Data e de Tempo, conformado pelo atributo `ano`, exatamente o papel que a alternativa queria dar a ela, com o grão certo. Uma dimensão de dois atributos é pequena, mas é a mesma situação de `dim_etapa` e `dim_faixa_etaria`: o rollup encolhido existe para oferecer um grão conformado, não para ter muitos atributos.

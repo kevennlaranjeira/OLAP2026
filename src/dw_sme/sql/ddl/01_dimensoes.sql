@@ -25,7 +25,8 @@ CREATE TABLE dw.dim_tempo (
 
 -- Data, grão de dia. Usada com visão para dois papéis no fato de matrícula
 -- (data de início e data de fim), como a Dimensão Data do artigo da disciplina.
--- Conformada com dim_tempo por (ano, mes). Hierarquia: dia ≤ mês ≤ trimestre ≤ semestre ≤ ano
+-- Conformada com dim_tempo por (ano, mes).
+-- Hierarquias: dia ≤ mês ≤ trimestre ≤ semestre ≤ ano  e  dia ≤ mês ≤ bimestre ≤ ano
 -- A linha com data nula é o membro 'não informada' (2021 não publicou datas).
 CREATE TABLE dw.dim_data (
     chave_data               INTEGER PRIMARY KEY,
@@ -33,6 +34,7 @@ CREATE TABLE dw.dim_data (
     dia                      SMALLINT,
     mes                      SMALLINT,
     nome_mes                 VARCHAR,
+    bimestre                 SMALLINT,
     trimestre                SMALLINT,
     semestre                 SMALLINT,
     ano                      SMALLINT,
@@ -51,14 +53,17 @@ CREATE TABLE dw.dim_ano_letivo (
 );
 
 -- Território, grão de distrito (os 96 distritos do município).
--- Hierarquia: distrito ≤ DRE ≤ município ≤ UF
+-- Hierarquia: distrito ≤ DRE ≤ município ≤ UF ≤ região ≤ país
+-- A participação da DRE saiu daqui (é medida da regra de carga, não atributo do distrito):
+-- está em dw.meta_dre_distrito, fora das estrelas.
 CREATE TABLE dw.dim_territorio (
     chave_territorio         INTEGER PRIMARY KEY,
     distrito                 VARCHAR  NOT NULL UNIQUE,
     dre                      VARCHAR,                    -- DRE predominante do distrito
-    participacao_dre         DOUBLE,                     -- fração das matrículas do distrito nessa DRE
     municipio                VARCHAR  NOT NULL,
-    uf                       VARCHAR  NOT NULL
+    uf                       VARCHAR  NOT NULL,
+    regiao                   VARCHAR  NOT NULL,          -- SUDESTE
+    pais                     VARCHAR  NOT NULL           -- BRASIL
 );
 
 -- Escola, mudança lenta tipo 2: uma linha por versão.
@@ -109,23 +114,26 @@ CREATE TABLE dw.dim_serie (
     nivel                    VARCHAR  NOT NULL
 );
 
--- Turno da turma. Hierarquia: turno ≤ jornada
+-- Turno da turma. Hierarquia: turno ≤ jornada ≤ período do dia
 CREATE TABLE dw.dim_turno (
     chave_turno              INTEGER PRIMARY KEY,
     turno                    VARCHAR  NOT NULL,
     jornada                  VARCHAR  NOT NULL,          -- PARCIAL DIURNO | NOTURNO | INTEGRAL
+    periodo_dia              VARCHAR  NOT NULL,          -- DIURNO | NOTURNO | NAO INFORMADO
     origem_turno             VARCHAR  NOT NULL,          -- PUBLICADO | CODIGO_2021 | HORARIO | NAO_INFORMADO
     UNIQUE (turno, origem_turno)
 );
 
 -- Idade em 31 de março do ano letivo.
--- Hierarquias paralelas: idade ≤ faixa escolar  e  idade ≤ grupo etário  e  idade ≤ faixa IBGE
--- (faixa escolar não cabe em grupo etário: 11 a 14 tem criança e adolescente; 30 ou mais, adulto e idoso)
+-- Hierarquias paralelas: idade ≤ faixa escolar  e  idade ≤ grupo etário  e  idade ≤ faixa IBGE ≤ faixa agregada
+-- (faixa escolar não cabe em grupo etário: 11 a 14 tem criança e adolescente; 30 ou mais, adulto e idoso;
+--  a faixa agregada respeita os cortes quinquenais do IBGE, o que o grupo etário não faz)
 CREATE TABLE dw.dim_idade (
     chave_idade              INTEGER PRIMARY KEY,
     idade                    SMALLINT UNIQUE,            -- nulo = não informada
     faixa_escolar            VARCHAR  NOT NULL,
     faixa_ibge               VARCHAR  NOT NULL,
+    faixa_agregada           VARCHAR  NOT NULL,          -- 0 A 14 | 15 A 29 | 30 A 59 | 60 OU MAIS
     grupo_etario             VARCHAR  NOT NULL
 );
 
@@ -169,10 +177,12 @@ CREATE TABLE dw.dim_situacao_matricula (
 -- Faixa etária do IBGE, grão de faixa quinquenal (0 a 4, 5 a 9, ...). Rollup encolhido
 -- de dim_idade, conformado pelo atributo `faixa_ibge`. Usada pelo fato de população,
 -- que o Censo 2022 publica por grupo de idade, e não por idade simples.
--- Sem hierarquia própria: idade_inicial, idade_final e variavel_ibge são descritivos.
+-- A faixa agregada repete a de dim_idade (conformidade); a hierarquia é declarada lá.
+-- idade_inicial, idade_final e variavel_ibge são descritivos.
 CREATE TABLE dw.dim_faixa_etaria (
     chave_faixa_etaria       INTEGER  PRIMARY KEY,
     faixa_ibge               VARCHAR  NOT NULL UNIQUE,   -- mesmo rótulo de dim_idade.faixa_ibge
+    faixa_agregada           VARCHAR  NOT NULL,          -- mesmo rótulo de dim_idade.faixa_agregada
     idade_inicial            SMALLINT NOT NULL,
     idade_final              SMALLINT,                   -- nulo na faixa aberta (70 anos ou mais)
     variavel_ibge            VARCHAR  NOT NULL,          -- V01031 ... V01041 do tema Demografia
@@ -181,7 +191,9 @@ CREATE TABLE dw.dim_faixa_etaria (
 
 -- Setor censitário do IBGE (Censo 2022), grão de setor. É a menor unidade territorial
 -- publicada pelo Censo. Conformada com dim_territorio pelo atributo `distrito`.
--- Hierarquia: setor censitário ≤ distrito ≤ DRE ≤ município ≤ UF (DRE vem de dim_territorio)
+-- Hierarquia: setor censitário ≤ distrito ≤ DRE ≤ município ≤ UF ≤ região ≤ país
+-- Do distrito para cima, os níveis vêm de dim_territorio. O subdistrito do código do IBGE não entra
+-- porque em São Paulo ele é sempre 00 (96 subdistritos para 96 distritos) e não acrescenta nível.
 CREATE TABLE dw.dim_setor_censitario (
     chave_setor_censitario   INTEGER  PRIMARY KEY,
     cd_setor                 VARCHAR  NOT NULL UNIQUE,   -- 15 dígitos: UF, município, distrito, subdistrito, setor
@@ -189,5 +201,23 @@ CREATE TABLE dw.dim_setor_censitario (
     nome_distrito_ibge       VARCHAR,                    -- grafia publicada pelo IBGE (com acento)
     distrito                 VARCHAR  NOT NULL,          -- forma normalizada, chave de dim_territorio
     municipio                VARCHAR  NOT NULL,
-    uf                       VARCHAR  NOT NULL
+    uf                       VARCHAR  NOT NULL,
+    regiao                   VARCHAR  NOT NULL,          -- SUDESTE
+    pais                     VARCHAR  NOT NULL           -- BRASIL
+);
+
+-- =============================================================================
+-- Metadados fora das estrelas
+-- Atributos que descrevem a origem ou a qualidade do dado, e não a dimensão em
+-- que estavam. Nenhum fato aponta para estas tabelas.
+-- =============================================================================
+
+-- Quanto a regra "DRE predominante do distrito" acerta em cada distrito.
+-- Saiu de dim_territorio.participacao_dre: é uma fração medida na carga, não um
+-- atributo descritivo do distrito.
+CREATE TABLE dw.meta_dre_distrito (
+    distrito                 VARCHAR  NOT NULL,
+    dre                      VARCHAR,                    -- DRE predominante
+    participacao_dre         DOUBLE,                     -- fração das matrículas do distrito nessa DRE
+    PRIMARY KEY (distrito)
 );

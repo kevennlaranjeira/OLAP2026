@@ -171,6 +171,14 @@ def jornada(turno_normalizado: str | None) -> str:
     return _JORNADA.get(turno_normalizado or "", "NAO INFORMADA")
 
 
+# Um nível acima da jornada: parcial diurno e integral acontecem de dia; noturno, de noite.
+_PERIODO_DIA = {"PARCIAL DIURNO": "DIURNO", "INTEGRAL": "DIURNO", "NOTURNO": "NOTURNO"}
+
+
+def periodo_dia(jornada_normalizada: str | None) -> str:
+    return _PERIODO_DIA.get(jornada_normalizada or "", "NAO INFORMADO")
+
+
 _RACAS = {"BRANCA", "PRETA", "PARDA", "AMARELA", "INDIGENA", "NAO DECLARADA"}
 
 

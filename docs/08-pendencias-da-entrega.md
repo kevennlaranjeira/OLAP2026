@@ -41,7 +41,7 @@ Os números do relatório, da documentação e dos slides vêm da carga com os d
 
 ## Para o Projeto 2
 
-O enunciado do Projeto 1 diz que as correções apontadas na primeira parte devem ser feitas por nós e que o documento corrigido do Projeto 1 é entregue junto com o da segunda parte. Vamos guardar o retorno da professora.
+O enunciado do Projeto 1 diz que as correções apontadas na primeira parte devem ser feitas por nós e que o documento corrigido do Projeto 1 é entregue junto com o da segunda parte. O retorno da apresentação de 29 de outubro, com a leitura de cada ponto e o que muda na entrega 2, está em [13 Modelagem e correções](13-correcoes.md).
 
 ## Regenerar a apresentação
 

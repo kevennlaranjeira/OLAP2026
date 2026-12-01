@@ -80,8 +80,8 @@ Notação das hierarquias: `A ≤ B` significa que A é agregado em B (cada valo
 | `chave_tempo` | chave artificial |
 | `data_referencia`, `ano_mes` | primeiro dia do mês e rótulo `AAAA-MM` |
 | `mes`, `nome_mes`, `bimestre`, `trimestre`, `semestre`, `ano` | componentes do calendário |
-| `fila_publicada` | existe planilha de fila para o mês |
-| `observacao` | nota técnica publicada no rodapé da planilha (por exemplo, a greve de março de 2018) |
+| `fila_publicada` | existe planilha de fila para o mês — **em revisão**: descreve a publicação da fila, não o mês |
+| `observacao` | nota técnica publicada no rodapé da planilha (por exemplo, a greve de março de 2018) — **em revisão**: idem |
 
 Hierarquias: `mês ≤ trimestre ≤ semestre ≤ ano` e `mês ≤ bimestre ≤ ano`. São duas porque a prefeitura publicou a fila por trimestre até 2022 e por bimestre a partir de 2023.
 
@@ -91,12 +91,12 @@ Hierarquias: `mês ≤ trimestre ≤ semestre ≤ ano` e `mês ≤ bimestre ≤ 
 |---|---|
 | `chave_data` | chave artificial |
 | `data` | a data; nula no membro "não informada" |
-| `dia`, `mes`, `nome_mes`, `trimestre`, `semestre`, `ano` | componentes do calendário |
+| `dia`, `mes`, `nome_mes`, `bimestre`, `trimestre`, `semestre`, `ano` | componentes do calendário |
 | `dia_semana`, `nome_dia_semana`, `fim_de_semana` | dia da semana |
 
 O fato de matrícula aponta para esta dimensão duas vezes: data de início e data de fim da matrícula. É a mesma construção da Dimensão Data com visão para dois papéis do artigo da disciplina (data de internação e data de alta). As duas datas juntas permitem contar as matrículas ativas num dia, que é a medida comparável com a fila.
 
-Hierarquia: `dia ≤ mês ≤ trimestre ≤ semestre ≤ ano`.
+Hierarquias: `dia ≤ mês ≤ trimestre ≤ semestre ≤ ano` e, em paralelo, `mês ≤ bimestre ≤ ano`. O bimestre existe aqui pelo mesmo motivo que existe em `dim_tempo`: a fila passou a ser publicada por bimestre em 2023, e as duas dimensões precisam oferecer os mesmos níveis para o *drill-across*.
 
 ### dim_ano_letivo (grão: ano)
 
@@ -104,8 +104,10 @@ Hierarquia: `dia ≤ mês ≤ trimestre ≤ semestre ≤ ano`.
 |---|---|
 | `chave_ano_letivo` | chave artificial |
 | `ano` | ano letivo |
-| `qualidade_codigo_escola` | CONFIAVEL, CONSISTENTE_NO_ANO ou CORROMPIDO, medido no próprio dado |
-| `observacao` | limitações do microdado daquele ano, escritas pela carga a partir de métricas |
+| `qualidade_codigo_escola` | CONFIAVEL, CONSISTENTE_NO_ANO ou CORROMPIDO, medido no próprio dado — **em revisão**: descreve o par escola × ano |
+| `observacao` | limitações do microdado daquele ano, escritas pela carga a partir de métricas — **em revisão**: descreve o arquivo publicado do ano |
+
+A decisão de tirar os dois está registrada em [06 Decisões](06-decisoes.md) (D26) e ainda não foi aplicada ao banco: muda a carga do fato de matrícula e as verificações Q08 e Q10.
 
 ### dim_territorio (grão: distrito)
 
@@ -114,10 +116,10 @@ Hierarquia: `dia ≤ mês ≤ trimestre ≤ semestre ≤ ano`.
 | `chave_territorio` | chave artificial |
 | `distrito` | um dos 96 distritos, ou o membro NAO INFORMADO |
 | `dre` | Diretoria Regional de Educação predominante do distrito |
-| `participacao_dre` | fração das matrículas do distrito que estão nessa DRE |
 | `municipio`, `uf` | SAO PAULO, SP |
+| `regiao`, `pais` | SUDESTE, BRASIL |
 
-Hierarquia: `distrito ≤ DRE ≤ município ≤ UF`. A planilha de fila só traz o distrito; a DRE vem do microdado, calculada como a DRE com mais matrículas em cada distrito. Entre 2015 e 2021, no máximo dois distritos por ano têm escolas em mais de uma DRE, e `participacao_dre` mostra o quanto a regra é exata em cada caso.
+Hierarquia: `distrito ≤ DRE ≤ município ≤ UF ≤ região ≤ país`. Região e país são constantes no recorte de hoje: existem para fechar a hierarquia geográfica e para que o modelo receba outros municípios sem mudar de estrutura. A planilha de fila só traz o distrito; a DRE vem do microdado, calculada como a DRE com mais matrículas em cada distrito. Entre 2015 e 2021, no máximo dois distritos por ano têm escolas em mais de uma DRE; a fração coberta pela regra saiu desta dimensão (é medida da carga, não atributo do distrito) e está em `meta_dre_distrito`, fora das estrelas.
 
 ### dim_escola (grão: versão da escola), mudança lenta tipo 2
 
@@ -160,9 +162,10 @@ Hierarquias de `dim_serie`: `série ≤ etapa ≤ nível` e `série ≤ ciclo`. 
 | `chave_turno` | chave artificial |
 | `turno` | MANHA, INTERMEDIARIO, TARDE, VESPERTINO, NOITE, INTEGRAL ou NAO INFORMADO |
 | `jornada` | PARCIAL DIURNO, NOTURNO ou INTEGRAL |
+| `periodo_dia` | DIURNO, NOTURNO ou NAO INFORMADO |
 | `origem_turno` | PUBLICADO, CODIGO_2021, HORARIO ou NAO_INFORMADO |
 
-Hierarquia: `turno ≤ jornada`. A origem fica na dimensão porque o turno de 2021 não foi publicado e é deduzido do código da turma, e o de uma parte de 2022 é deduzido do horário.
+Hierarquia: `turno ≤ jornada ≤ período do dia`. Parcial diurno e integral acontecem de dia; noturno, de noite. A origem fica na dimensão porque o turno de 2021 não foi publicado e é deduzido do código da turma, e o de uma parte de 2022 é deduzido do horário.
 
 ### dim_idade
 
@@ -171,9 +174,10 @@ Hierarquia: `turno ≤ jornada`. A origem fica na dimensão porque o turno de 20
 | `chave_idade`, `idade` | idade em 31 de março do ano letivo; nula no membro "não informada" |
 | `faixa_escolar` | 0 a 3, 4 e 5, 6 a 10, 11 a 14, 15 a 17, 18 a 29, 30 ou mais |
 | `faixa_ibge` | mesmo corte quinquenal dos Agregados por Setores do Censo 2022 |
+| `faixa_agregada` | 0 A 14 ANOS, 15 A 29 ANOS, 30 A 59 ANOS, 60 ANOS OU MAIS |
 | `grupo_etario` | criança, adolescente, adulto, idoso |
 
-Hierarquias paralelas: `idade ≤ faixa escolar`, `idade ≤ grupo etário` e `idade ≤ faixa IBGE`. São três, e não uma cadeia única da idade até o grupo etário passando pela faixa escolar, porque a faixa escolar não cabe num único grupo etário: 11 a 14 anos reúne criança (11) e adolescente (12 a 14), e 30 ou mais reúne adulto e idoso. A faixa IBGE conforma a dimensão Idade com a dimensão Faixa Etária, usada pela população residente.
+Hierarquias paralelas: `idade ≤ faixa escolar`, `idade ≤ grupo etário` e `idade ≤ faixa IBGE ≤ faixa agregada`. São três, e não uma cadeia única da idade até o grupo etário passando pela faixa escolar, porque a faixa escolar não cabe num único grupo etário: 11 a 14 anos reúne criança (11) e adolescente (12 a 14), e 30 ou mais reúne adulto e idoso. A faixa IBGE conforma a dimensão Idade com a dimensão Faixa Etária, usada pela população residente. A faixa agregada é o nível acima dela: 0 a 14, 15 a 29, 30 a 59 e 60 ou mais, cortes que caem exatamente nas fronteiras das faixas quinquenais do IBGE. O grupo etário não serviria como nível acima, porque as faixas de 10 a 14 e de 15 a 19 atravessam as suas fronteiras.
 
 ### dim_faixa_etaria (grão: faixa quinquenal do IBGE)
 
@@ -181,11 +185,12 @@ Hierarquias paralelas: `idade ≤ faixa escolar`, `idade ≤ grupo etário` e `i
 |---|---|
 | `chave_faixa_etaria` | chave artificial |
 | `faixa_ibge` | 0 A 4 ANOS, 5 A 9 ANOS, ..., 70 ANOS OU MAIS; mesmo rótulo de `dim_idade.faixa_ibge` (conformidade) |
+| `faixa_agregada` | 0 A 14 ANOS, 15 A 29 ANOS, 30 A 59 ANOS, 60 ANOS OU MAIS; mesmo rótulo de `dim_idade.faixa_agregada` |
 | `idade_inicial`, `idade_final` | limites da faixa; `idade_final` nula na faixa aberta |
 | `variavel_ibge` | variável de origem no tema Demografia (`V01031` a `V01041`) |
 | `ordem` | ordem de exibição |
 
-É o rollup encolhido de `dim_idade`. Existe mesmo quando a população não está carregada, como catálogo, do mesmo jeito que `dim_etapa`.
+É o rollup encolhido de `dim_idade`. A faixa agregada repete a de `dim_idade` (conformidade), e a hierarquia `faixa IBGE ≤ faixa agregada` é declarada lá, na dimensão de grão mais fino. Existe mesmo quando a população não está carregada, como catálogo, do mesmo jeito que `dim_etapa`.
 
 ### dim_setor_censitario (grão: setor censitário)
 
@@ -197,8 +202,9 @@ Hierarquias paralelas: `idade ≤ faixa escolar`, `idade ≤ grupo etário` e `i
 | `nome_distrito_ibge` | nome do distrito como o IBGE publica (com acento) |
 | `distrito` | nome normalizado, igual à chave natural de `dim_territorio` |
 | `municipio`, `uf` | SAO PAULO, SP |
+| `regiao`, `pais` | SUDESTE, BRASIL; os mesmos de `dim_territorio` |
 
-Hierarquia: `setor censitário ≤ distrito ≤ DRE ≤ município ≤ UF`. A DRE não está no IBGE: vem de `dim_territorio`, pela conformidade no distrito. O setor censitário é a unidade mais fina do modelo, mas só a população é publicada nele; a escola só tem distrito (e `setor_sme`, que é outro conceito, ver homônimos em [04](04-integracao-e-qualidade.md)).
+Hierarquia: `setor censitário ≤ distrito ≤ DRE ≤ município ≤ UF ≤ região ≤ país`. Do distrito para cima, os níveis vêm de `dim_territorio`. O código do IBGE tem um nível de subdistrito entre o distrito e o setor, mas em São Paulo ele é sempre 00 — 96 subdistritos para 96 distritos —, então não acrescenta nível. A DRE não está no IBGE: vem de `dim_territorio`, pela conformidade no distrito. O setor censitário é a unidade mais fina do modelo, mas só a população é publicada nele; a escola só tem distrito (e `setor_sme`, que é outro conceito, ver homônimos em [04](04-integracao-e-qualidade.md)).
 
 ### Dimensões bugiganga
 
@@ -259,11 +265,11 @@ As contagens por desfecho são exclusivas e somam `qtd_matriculas` (a verificaç
 | `id_turma` | dimensão degenerada (a mesma de `fato_matricula`) | | |
 | `qtd_turmas` | campo artificial = 1 | aditivo | SOMA |
 | `qtd_matriculas` | vínculos aluno-turma no ano | aditivo | SOMA |
-| `qtd_matriculas_ativas_junho` | alunos ativos em 30/06 | aditivo | SOMA |
-| `qtd_turmas_ativas_junho` | 1 se a turma tinha aluno ativo em 30/06 | aditivo | SOMA |
+| `qtd_matriculas_ativas_junho` | alunos ativos em 30/06 | semiaditivo | SOMA entre escolas, distritos, séries e turnos; no tempo, valor de um único ano |
+| `qtd_turmas_ativas_junho` | 1 se a turma tinha aluno ativo em 30/06 | semiaditivo | idem |
 | `alunos_por_turma_junho` (visão `vw_ocupacao_turma`) | derivado | não aditivo | recalcular: soma de alunos ativos ÷ soma de turmas ativas |
 
-Fato agregado a partir de `fato_matricula`, agrupando pelo `id_turma`. A soma de `qtd_matriculas` é igual à do fato de matrícula, e há uma linha por turma (verificação Q11). Ativa em 30/06 segue a regra de C5: início até a data e fim depois dela ou não informado. Em 2021, que não publicou datas, as duas medidas de junho ficam nulas, não zero. Os vínculos do ano superam os alunos de um dia porque contam também quem saiu ou entrou durante o ano; por isso a ocupação usa os ativos numa data. A capacidade (vagas por turma) não é publicada por nenhuma das fontes e não é inventada (D19).
+Fato agregado a partir de `fato_matricula`, agrupando pelo `id_turma`. A soma de `qtd_matriculas` é igual à do fato de matrícula, e há uma linha por turma (verificação Q11). Ativa em 30/06 segue a regra de C5: início até a data e fim depois dela ou não informado. As duas medidas de junho são estoques numa data, não contagens de eventos: somar 2019 com 2020 contaria duas vezes o aluno matriculado nos dois anos, então no tempo vale o valor de um único ano (último, ou média). Em 2021, que não publicou datas, as duas medidas de junho ficam nulas, não zero. Os vínculos do ano superam os alunos de um dia porque contam também quem saiu ou entrou durante o ano; por isso a ocupação usa os ativos numa data. A capacidade (vagas por turma) não é publicada por nenhuma das fontes e não é inventada (D19).
 
 ### fato_populacao
 
@@ -287,5 +293,6 @@ Estoque na data de referência do Censo, como a fila. Valor não numérico na or
 | Rollup encolhido conformado | `dim_ano_letivo` de `dim_tempo`/`dim_data`; `dim_etapa` de `dim_serie`; `dim_faixa_etaria` de `dim_idade`; `dim_territorio` de `dim_setor_censitario` |
 | Fato agregado | `fato_desfecho` e `fato_turma`, derivados de `fato_matricula` |
 | Fato derivado não aditivo | taxas em `vw_desfecho_taxas`; alunos por turma em `vw_ocupacao_turma` |
-| Fato semiaditivo | medidas de `fato_fila` e `fato_populacao` (estoques) |
+| Fato semiaditivo | medidas de `fato_fila` e `fato_populacao` (estoques) e as medidas de 30 de junho de `fato_turma` |
+| Tabela de metadados fora das estrelas | `meta_dre_distrito` (fração coberta pela regra da DRE predominante) |
 | Membro "não informado" | `dim_territorio`, `dim_data`, `dim_idade`, `dim_turno` |
