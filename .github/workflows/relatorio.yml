@@ -30,3 +30,15 @@ jobs:
           name: relatorio-projeto1-pdf
           path: docs/relatorio/relatorio-projeto1.pdf
           retention-days: 30
+      - name: Compilar o relatório do Projeto 2 com XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: relatorio-projeto2.tex
+          working_directory: docs/relatorio
+          latexmk_use_xelatex: true
+      - name: Guardar o PDF do Projeto 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-projeto2-pdf
+          path: docs/relatorio/relatorio-projeto2.pdf
+          retention-days: 30

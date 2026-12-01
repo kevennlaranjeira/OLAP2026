@@ -7,43 +7,50 @@
 % Projeto 1: xcolor, tikz (shapes.multipart, positioning, calc), booktabs,
 % longtable, array, enumitem, caption, float, pdflscape, underscore, hyperref,
 % os comandos \cod e \hier e \input{esquemas/estilo}.
+%
+% Orçamento: cerca de 2 páginas de texto e tabelas. Pela regra da professora para o Projeto 2,
+% as figuras (cinco estrelas e constelação) ficam no Apêndice A, em apendice-a-esquemas.tex.
 % ============================================================================
 
 \section{Novos esquemas estrela e as mudanças da modelagem}
 \label{sec:esquemas-novos}
 
-O retorno da professora na apresentação do Projeto 1 trouxe quatro comentários sobre a modelagem. Esta seção registra o que mudou em cada um, o que não mudou e por quê, e traz os esquemas redesenhados. Os atributos acrescentados aparecem em \textcolor{ambar}{âmbar}. Nas hierarquias, $A \leq B$ indica que cada valor de $A$ pertence a um único valor de $B$.
+O retorno da professora na apresentação do Projeto 1 incluiu quatro comentários sobre a modelagem. Esta seção registra as alterações feitas em cada um, as que não foram feitas e a justificativa; os esquemas redesenhados estão no Apêndice~\ref{ap:esquemas}. Os atributos acrescentados estão destacados em \textcolor{ambar}{âmbar}. Nas hierarquias, $A \leq B$ indica que cada valor de $A$ pertence a um único valor de $B$, e UF é a unidade da federação.
 
-\subsection{O que mudou e o que não mudou}
+\subsection{Alterações feitas e não feitas}
 
 {\small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{>{\raggedright}p{3.1cm}>{\raggedright}p{5.9cm}>{\raggedright\arraybackslash}p{6.4cm}}
 \caption{As quatro correções da modelagem pedidas no retorno do Projeto 1.}\\
 \toprule
-\textbf{Comentário} & \textbf{O que mudou} & \textbf{O que não mudou, e por quê}\\\midrule\endfirsthead
+\textbf{Comentário da professora} & \textbf{Alteração feita} & \textbf{Alteração não feita e justificativa}\\\midrule\endfirsthead
 \toprule
-\textbf{Comentário} & \textbf{O que mudou} & \textbf{O que não mudou, e por quê}\\\midrule\endhead
+\textbf{Comentário da professora} & \textbf{Alteração feita} & \textbf{Alteração não feita e justificativa}\\\midrule\endhead
 \bottomrule\endfoot
-Matrículas e turmas ativas em junho estão como aditivas, mas não dá para somá-las entre anos
-& As duas passaram a \textbf{semiaditivas}: SOMA nas dimensões Escola, Território, Série e Turno; na dimensão Ano Letivo, o valor de um único ano. Mudou o comentário do DDL, a tabela de fatos e as funções de agregação do esquema Ocupação de Turma
-& \cod{qtd_turmas} e \cod{qtd_matriculas} do ano continuam aditivas: contam eventos do ano inteiro (turma aberta, vínculo registrado), e cada par turma-ano é uma linha só. As medidas da Fila e da População já eram semiaditivas \\
+``As medidas numéricas de matrículas ativas em junho e turmas ativas em junho estão classificadas como aditivas, mas somá-las entre anos não é factível.''
+& As duas passaram a \textbf{semiaditivas}: SOMA nas dimensões Escola, Território, Série e Turno; na dimensão Ano Letivo, o valor de um único ano. Foram alterados o comentário na linguagem de definição de dados (DDL, do inglês \emph{Data Definition Language}), a tabela de fatos e as funções de agregação do esquema Ocupação de Turma
+& \cod{qtd_turmas} e \cod{qtd_matriculas} do ano continuam aditivas, pois registram eventos do ano inteiro (turma aberta, vínculo registrado), e cada par turma-ano corresponde a uma única linha. As medidas da Fila e da População já eram semiaditivas \\
 \midrule
-Completar as hierarquias com mais atributos e fazer o mesmo nas outras dimensões
-& Território e Setor Censitário sobem até \textbf{região} e \textbf{país}; Turno ganhou \textbf{período do dia}; Idade e Faixa Etária ganharam \textbf{faixa agregada}; Data ganhou \textbf{bimestre}, que só existia em Tempo. São 29 relações $A \leq B$, eram 23, todas conferidas na carga pela verificação Q13
-& Semestre já existia em Data e em Tempo; Ano Letivo tem um nível só (ano), por ser rollup encolhido das duas. Ficaram de fora: a subprefeitura (a relação existe, mas a rede de educação é administrada pelas DREs, já presentes no modelo, e nenhuma consulta a usa), o subdistrito do IBGE (em São Paulo é sempre 00, 96 subdistritos para 96 distritos), o grupo etário como nível acima da faixa do IBGE (as faixas de 10 a 14 e de 15 a 19 atravessam seus cortes) e a hierarquia geográfica dentro de Escola (quatro distritos têm escolas em duas DREs, então \hier{\text{distrito} \leq \text{DRE}} não vale ali) \\
+``Completar as hierarquias de atributos das tabelas de dimensão com mais atributos.''
+& As hierarquias de Território e de Setor Censitário passaram a terminar em \textbf{região} e \textbf{país}; Turno ganhou \textbf{período do dia}; Idade e Faixa Etária ganharam \textbf{faixa agregada}; Data ganhou \textbf{bimestre}, que existia apenas em Tempo. A verificação Q13 passou a conferir 29 relações $A \leq B$, eram 23; as relações novas de Setor Censitário e de Faixa Etária são conferidas pela verificação Q14
+& Semestre já existia em Data e em Tempo; Ano Letivo tem um único nível (ano), por ser rollup encolhido das duas. Ficaram de fora: a subprefeitura (a Prefeitura publica a relação entre distrito e subprefeitura, mas a rede de educação é administrada pelas DREs, já presentes no modelo, e nenhuma consulta usa a subprefeitura), o subdistrito do IBGE (em São Paulo é sempre 00, 96 subdistritos para 96 distritos), o grupo etário como nível acima da faixa do IBGE (as faixas de 10 a 14 e de 15 a 19 atravessam seus cortes) e a hierarquia geográfica dentro de Escola (quatro distritos têm escolas em duas DREs, então \hier{\text{distrito} \leq \text{DRE}} não se aplica nessa dimensão) \\
 \midrule
-Analisar Ano Letivo: todo atributo de uma dimensão deve descrever a dimensão
-& Varredura das catorze dimensões, atributo por atributo. \cod{participacao_dre} saiu de Território para \cod{meta_dre_distrito}, tabela de metadados fora das estrelas, porque é uma fração medida na carga e não uma descrição do distrito. Pelo mesmo motivo, \cod{qualidade_codigo_escola} e \cod{observacao} saíram de Ano Letivo para \cod{meta_microdado_ano}, e \cod{fila_publicada} e \cod{observacao} saíram de Tempo (o mês com fila publicada é o que tem linhas no fato; as notas foram para \cod{meta_publicacao_mes})
-& A retirada mudou a carga, as verificações Q07, Q08 e Q10 e as consultas C1, C5 e C7, que dão os mesmos resultados de antes. Ficaram, com justificativa: \cod{origem_turno} (é parte da chave natural de Turno, tirar muda o grão), \cod{idade_estimada} e \cod{codigo_sintetico} (descrevem o aluno e a unidade) e \cod{variavel_ibge} (única rastreabilidade do catálogo de faixas) \\
+``Analisar ano letivo. Todos os atributos de uma dimensão devem ser atributos que descrevem a característica daquela dimensão.''
+& Varredura das catorze dimensões, atributo por atributo. \cod{participacao_dre} saiu de Território para \cod{meta_dre_distrito}, tabela de metadados fora das estrelas, porque é uma fração medida na carga e não uma descrição do distrito. \cod{qualidade_codigo_escola} e \cod{observacao} saíram de Ano Letivo para \cod{meta_microdado_ano}, porque descrevem o arquivo do microdado publicado para o ano, e não o ano letivo. \cod{fila_publicada} e \cod{observacao} saíram de Tempo, porque descrevem a planilha da fila: o mês com fila publicada é o que tem linhas no fato, e as notas foram para \cod{meta_publicacao_mes}
+& A retirada mudou a carga, as verificações Q07, Q08 e Q10 e as consultas C1, C5 e C7, que dão os mesmos resultados de antes. Ficaram, com justificativa: \cod{origem_turno} (é parte da chave natural de Turno, e a remoção alteraria o grão), \cod{idade_estimada} e \cod{codigo_sintetico} (descrevem o aluno e a unidade) e \cod{variavel_ibge} (única rastreabilidade do catálogo de faixas) \\
 \midrule
-Falta uma visão global da constelação, com as dimensões completas
+``Falta uma visão global da constelação de fatos, com as tabelas de dimensão completas.''
 & A constelação foi redesenhada com as cinco tabelas de fatos e as catorze dimensões, cada uma com nome, chave primária e atributos, e com o atributo de conformidade escrito em cada rollup encolhido
 & A notação continua a do artigo da disciplina, a mesma do Projeto 1: caixa por tabela, borda mais grossa no fato, (PK) e (FK) marcados, rollup encolhido em linha tracejada \\
 \end{longtable}
 }
 
-\paragraph{Ano Letivo.} A anotação dizia que o ano letivo estava atrelado ao início e ao fim da matrícula e pedia solução para todos os esquemas. Duas opções foram comparadas: virar um papel da dimensão Tempo no nível ano, ou continuar dimensão própria só com os atributos que descrevem o ano. Ficou a segunda. A primeira mudaria a chave de três tabelas de fatos (Matrícula, Desfecho e Ocupação de Turma) e as junções de sete consultas, sem resolver nada a mais: o que a professora apontou é o atributo que não descreve a dimensão, e isso a segunda opção corrige tirando os dois. Além disso, a dimensão Tempo tem grão de mês, e usá-la no nível ano misturaria grãos na mesma tabela. Ano Letivo já é o rollup encolhido de Data e de Tempo, conformado pelo atributo ano --- exatamente o papel que a primeira opção queria dar a ela, com o grão certo.
+\paragraph{Ano Letivo.} A anotação dizia que o ano letivo estava atrelado ao início e ao fim da matrícula e pedia solução para todos os esquemas. Duas opções foram comparadas: transformar Ano Letivo em um papel da dimensão Tempo no nível ano, ou manter Ano Letivo como dimensão própria, apenas com os atributos que descrevem o ano. Ficou a segunda. A primeira mudaria a chave de três tabelas de fatos (Matrícula, Desfecho e Ocupação de Turma) e as junções de sete consultas, sem resolver nada a mais: o que a professora identificou é o atributo que não descreve a dimensão, e isso a segunda opção corrige tirando os dois. Além disso, a dimensão Tempo tem grão de mês, e usá-la no nível ano misturaria grãos na mesma tabela. Ano Letivo já é o rollup encolhido de Data e de Tempo, conformado pelo atributo ano: exatamente o papel que a primeira opção queria dar a ela, com o grão certo. Há ainda um motivo nos dados para manter a dimensão no fato Matrícula: em 2021, o microdado não publica datas, e as 1.410.684 matrículas daquele ano não têm data de início; sem Ano Letivo, esse ano inteiro ficaria sem referência de tempo.
+
+\paragraph{Qualidade do código da escola.} A anotação indicava modelagem em ponte para a qualidade do código da escola, provavelmente em um novo esquema. A qualidade, porém, é medida uma vez por ano para o arquivo inteiro do microdado: o ano é classificado como corrompido quando há código em notação científica ou um mesmo código para escolas diferentes. Como não existe um valor por par escola e ano, não há relação entre escola e ano a representar por uma ponte, e o valor anual ficou em \cod{meta_microdado_ano}. O que é próprio de cada escola, o código sintético criado quando nenhum código publicado a identifica, já está na dimensão Escola, que guarda uma versão por período (mudança lenta do tipo 2).
+
+\paragraph{Granularidade.} Nenhuma alteração mudou o grão de uma tabela de fatos: Matrícula tem um vínculo entre aluno e turma por ano letivo; Fila, um distrito, uma etapa e um mês de referência; Desfecho, uma escola, uma série e um ano letivo; Ocupação de Turma, uma turma por ano letivo; e População, um setor censitário e uma faixa etária na data do Censo. As dimensões de tempo também mantêm cada uma o seu grão (dia em Data, mês em Tempo e ano em Ano Letivo), conformadas pelo atributo ano. O grão de cada esquema está na legenda da sua figura, no Apêndice~\ref{ap:esquemas}.
 
 \subsection{Aditividade e função de agregação de cada medida}
 
@@ -62,7 +69,7 @@ Ocupação de Turma & alunos por turma em junho & não aditiva & SOMA das matrí
 População & quantidade de pessoas & semiaditiva & SOMA em Setor Censitário, Território e Faixa Etária; em Tempo, um Censo de cada vez \\
 \bottomrule
 \end{tabular}
-\caption{Medidas das cinco tabelas de fatos. Em negrito, o que mudou de classificação.}
+\caption{Medidas das cinco tabelas de fatos. Em negrito, as medidas que tiveram a classificação alterada.}
 \end{table}
 
 \subsection{Hierarquias}
@@ -80,46 +87,4 @@ População & quantidade de pessoas & semiaditiva & SOMA em Setor Censitário, T
 \item Ano Letivo, Perfil do Aluno, Deficiência e Situação da Matrícula: sem hierarquia
 \end{itemize}
 
-A constelação com tudo isso está na Figura~\ref{fig:constelacao-nova}, em paisagem. Toda relação nova foi conferida como dependência funcional nos dados pela verificação Q13: nenhum membro de $A$ pertence a mais de um membro de $B$ nas 30 relações.
-
-
-\subsection{Os cinco esquemas estrela}
-
-\begin{figure}[htbp]
-\centering
-\resizebox{0.86\linewidth}{!}{\input{esquemas/estrela-matricula}}
-\caption{Esquema estrela Matrícula. Novos: bimestre em Data, região e país em Território, período do dia em Turno, faixa agregada em Idade. A participação da DRE saiu de Território.}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\resizebox{0.66\linewidth}{!}{\input{esquemas/estrela-turma}}
-\caption{Esquema estrela Ocupação de Turma. As duas medidas de 30 de junho passaram a semiaditivas.}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\resizebox{0.66\linewidth}{!}{\input{esquemas/estrela-desfecho}}
-\caption{Esquema estrela Desfecho.}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\resizebox{0.62\linewidth}{!}{\input{esquemas/estrela-fila}}
-\caption{Esquema estrela Fila por vaga. Os dois atributos da publicação da fila continuam em Tempo até a próxima carga.}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\resizebox{0.62\linewidth}{!}{\input{esquemas/estrela-populacao}}
-\caption{Esquema estrela População residente. Novos: região e país em Setor Censitário, faixa agregada em Faixa Etária.}
-\end{figure}
-
-\begin{landscape}
-\begin{figure}[H]
-\centering
-\resizebox{\linewidth}{!}{\input{esquemas/constelacao}}
-\caption{Constelação de fatos, com as cinco tabelas de fatos e as catorze dimensões completas: nome, chave primária e atributos (as três bugigangas resumem os indicadores). Linhas contínuas ligam fatos a dimensões, e as duas entre o fato Matrícula e a dimensão Data são os dois papéis. Linhas tracejadas ligam cada dimensão ao seu rollup encolhido conformado, com o atributo que garante a conformidade. Em âmbar, os atributos acrescentados nesta revisão.}
-\label{fig:constelacao-nova}
-\end{figure}
-\end{landscape}
+A constelação com tudo isso está na Figura~\ref{fig:constelacao-nova}, em paisagem, e os cinco esquemas estrela estão nas Figuras~\ref{fig:estrela-matricula} a~\ref{fig:estrela-populacao}, todas no Apêndice~\ref{ap:esquemas}. A cada carga, a verificação Q13 confere que as 29 relações declaradas são dependências funcionais nos dados: nenhum membro de $A$ pertence a mais de um membro de $B$. As relações de Setor Censitário acima do distrito e a de Faixa Etária são conferidas pela verificação Q14, que exige nessas dimensões os mesmos valores de Território e de Idade.

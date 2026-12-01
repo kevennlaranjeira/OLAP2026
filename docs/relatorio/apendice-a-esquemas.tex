@@ -1,0 +1,52 @@
+% ============================================================================
+% Apêndice A do relatório do Projeto 2: os cinco esquemas estrela e a constelação,
+% desenhados pelo Daniel (seção b). As legendas são as dele; o texto que as discute
+% está na seção 2.
+% ============================================================================
+
+\section{Figuras dos esquemas estrela e da constelação de fatos}
+\label{ap:esquemas}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.86\linewidth}{!}{\input{esquemas/estrela-matricula}}
+\caption{Esquema estrela Matrícula. Novos: bimestre em Data, região e país em Território, período do dia em Turno, faixa agregada em Idade. A participação da DRE saiu de Território.}
+\label{fig:estrela-matricula}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.66\linewidth}{!}{\input{esquemas/estrela-turma}}
+\caption{Esquema estrela Ocupação de Turma. As duas medidas de 30 de junho passaram a semiaditivas.}
+\label{fig:estrela-turma}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.66\linewidth}{!}{\input{esquemas/estrela-desfecho}}
+\caption{Esquema estrela Desfecho.}
+\label{fig:estrela-desfecho}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.62\linewidth}{!}{\input{esquemas/estrela-fila}}
+\caption{Esquema estrela Fila por vaga. Os dois atributos da publicação da fila continuam em Tempo até a próxima carga.}
+\label{fig:estrela-fila}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.62\linewidth}{!}{\input{esquemas/estrela-populacao}}
+\caption{Esquema estrela População residente. Novos: região e país em Setor Censitário, faixa agregada em Faixa Etária.}
+\label{fig:estrela-populacao}
+\end{figure}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{esquemas/constelacao}}
+\caption{Constelação de fatos, com as cinco tabelas de fatos e as catorze dimensões completas: nome, chave primária e atributos (as três bugigangas resumem os indicadores). Linhas contínuas ligam fatos a dimensões, e as duas entre o fato Matrícula e a dimensão Data são os dois papéis. Linhas tracejadas ligam cada dimensão ao seu rollup encolhido conformado, com o atributo que garante a conformidade. Em âmbar, os atributos acrescentados nesta revisão.}
+\label{fig:constelacao-nova}
+\end{figure}
+\end{landscape}
