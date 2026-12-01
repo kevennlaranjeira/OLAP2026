@@ -65,7 +65,7 @@ const corrMax = Math.max(...corr.map((c) => c.correlacao));
 // ------------------------------------------------------------------ apresentação e layouts
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13,33 x 7,5 polegadas
-pres.title = "Radar da Vaga: onde abrir a próxima vaga de creche em São Paulo";
+pres.title = "Radar da Vaga: para decidir onde abrir a próxima vaga de creche em São Paulo";
 pres.author = "Grupo 7, SCC0245";
 pres.theme = { headFontFace: FONTE, bodyFontFace: FONTE };
 
@@ -173,12 +173,12 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 // 1. Capa
 {
   const s = novoSlide(1, 20,
-    "Bom dia. Somos o Grupo 7 e viemos apresentar o Radar da Vaga, uma ferramenta que mostra à prefeitura onde abrir a próxima vaga de creche, usando dados que ela própria já publica.",
+    "Olá. Somos o Grupo 7 e viemos apresentar o Radar da Vaga, uma ferramenta que ajuda a prefeitura a decidir onde abrir a próxima vaga de creche, usando dados que ela própria já publica.",
     { escuro: true });
   texto(s, "SCC0245 · PROCESSAMENTO ANALÍTICO DE DADOS · GRUPO 7", 0.6, 1.05, 9, 0.3,
     { tam: 13, negrito: true, espacamento: 1, cor: COR.ambar });
   texto(s, "Radar da Vaga", 0.6, 1.55, 8.6, 1.2, { tam: 60, negrito: true, cor: COR.branco });
-  texto(s, "Onde abrir a próxima vaga de creche em São Paulo, com os dados que a prefeitura já publica",
+  texto(s, "Para decidir onde abrir a próxima vaga de creche em São Paulo, com os dados que a prefeitura já publica",
     0.6, 2.85, 8.2, 1.3, { tam: 24, cor: COR.claroNoEscuro, entrelinha: 1.1 });
   // o radar: três círculos concêntricos e a vaga encontrada
   [3.6, 2.6, 1.6].forEach((d, i) => {
@@ -197,8 +197,8 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 {
   const s = novoSlide(1, 55,
     `Em dez anos, São Paulo fez um trabalho enorme: a fila de creche de junho caiu de ${milhar(fila2015.fila)} crianças em 2015 para ${milhar(fila2024.fila)} em 2024, uma queda de ${pct(queda)}. ` +
-    `Mas ${milhar(fila2024.fila)} crianças ainda esperavam. Cada uma é uma família que adia a volta ao trabalho. ` +
-    "A parte fácil da fila já foi resolvida. As vagas que faltam são as mais difíceis de achar, e é para elas que o Radar foi feito.",
+    `Mas ${milhar(fila2024.fila)} crianças ainda esperavam, e cada uma é uma família à espera de vaga. ` +
+    "A fila que restou depende de onde a vaga é aberta, como mostra o próximo slide, e é para ela que o Radar foi feito.",
     { escuro: true, titulo: `Em dez anos, a fila de creche caiu ${pct(queda)}`, etiqueta: "O PROBLEMA" });
   barras(s, fila.map((f) => String(f.ano)), fila.map((f) => f.fila), 0.45, 1.65, 8.1, 4.85,
     { cor: COR.claroNoEscuro, corRotulo: COR.branco, corEixo: COR.claroNoEscuro, tamRotulo: 12, tamEixo: 13 });
@@ -207,7 +207,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   texto(s, milhar(fila2024.fila), 9.15, 2.6, 3.3, 1.0, { tam: 60, negrito: true, cor: COR.ambar });
   texto(s, "crianças ainda esperavam vaga de creche em junho de 2024", 9.15, 3.65, 3.3, 0.9,
     { tam: 17, cor: COR.branco });
-  texto(s, "A parte fácil já foi feita. As vagas que faltam são as mais difíceis de achar.",
+  texto(s, "A fila que restou depende de onde a vaga é aberta.",
     9.15, 4.7, 3.3, 1.2, { tam: 15, italico: true, cor: COR.claroNoEscuro });
   fonte(s, "Fila de creche em junho de cada ano. Fonte: SME-SP, Demanda Registrada e Matrículas; cálculo do grupo.", true);
 }
@@ -217,7 +217,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   const s = novoSlide(1, 55,
     `Olhe quem está nessa fila. ${milhar(esp.com_opcao)} das ${milhar(esp.total)} crianças, quase sete em cada dez, esperam por uma unidade específica que a família escolheu. ` +
     `As outras ${milhar(esp.sem_opcao)} aceitam qualquer unidade, e nenhuma delas esperava havia mais de 30 dias. ` +
-    "Ou seja: a cidade já sabe abrir vaga. O que falta é saber onde.",
+    "Ou seja: para quem aceita qualquer unidade, a espera é de até 30 dias. O que falta é vaga na unidade que a família escolheu, e por isso a pergunta passa a ser onde abrir.",
     { titulo: "Falta vaga no lugar certo", etiqueta: "O PROBLEMA" });
   rosca(s, ["Esperam uma unidade específica", "Aceitam qualquer unidade"], [esp.com_opcao, esp.sem_opcao],
     [COR.cobalto, COR.ambar], 0.5, 1.6, 5.6, 4.9);
@@ -236,11 +236,11 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 // 4. A dor: três bases que não conversam
 {
   const s = novoSlide(1, 55,
-    "Para saber onde abrir, o gestor precisa cruzar quem está na fila, quem já tem vaga e quantas crianças moram em cada lugar. " +
-    "Hoje isso está em três bases diferentes, publicadas em formatos que não conversam entre si. " +
-    "Quando o cruzamento é feito à mão, surgem erros: em junho de 2022, 38.869 matrículas de creche pareciam ativas sem estar, porque transferências saíam sem data de fim. " +
-    "Decidir com esse número é abrir vaga onde ela não é necessária.",
-    { titulo: "Hoje, saber onde abrir exige juntar três bases que não conversam", etiqueta: "O PROBLEMA" });
+    "Para saber onde abrir, o gestor precisa combinar quem está na fila, quem já tem vaga e quantas crianças moram em cada lugar. " +
+    "Nos dados públicos, isso está em três bases diferentes, publicadas em formatos que não conversam entre si. " +
+    "Sem regras de limpeza, os números enganam: em junho de 2022, 38.869 matrículas de creche pareciam ativas sem estar, porque transferências foram publicadas sem data de fim. " +
+    "Um número assim faz a oferta parecer maior do que é, e a vaga pode deixar de ser aberta onde falta.",
+    { titulo: "Saber onde abrir exige combinar três bases que não conversam", etiqueta: "O PROBLEMA" });
   const bases = [
     ["Fila", "Planilha por distrito, publicada em sete formatos diferentes ao longo dos anos"],
     ["Matrículas", "13,4 milhões de registros; de 2022 a 2024, o código da escola é publicado corrompido"],
@@ -255,7 +255,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   });
   cartao(s, 0.6, 4.8, 12.1, 1.55, { fundo: COR.ambarClaro, borda: COR.ambar, semSombra: true });
   texto(s, "38.869", 0.95, 4.95, 2.6, 1.2, { tam: 44, negrito: true, cor: COR.ambarTexto, valign: "middle" });
-  texto(s, "matrículas de creche pareciam ativas em junho de 2022 sem estar. O cruzamento manual gera números diferentes em cada área, e uma decisão com número incorreto abre vaga onde ela não é necessária.",
+  texto(s, "matrículas de creche pareciam ativas em junho de 2022 sem estar, porque transferências foram publicadas sem data de fim. Um número assim faz a oferta parecer maior do que é.",
     3.55, 4.95, 8.85, 1.25, { tam: 16, cor: COR.texto, valign: "middle" });
   fonte(s, "Fontes: SME-SP (Microdados de Matrículas; Demanda Registrada e Matrículas) e IBGE (Censo 2022); medições do grupo.");
 }
@@ -263,14 +263,14 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 // 5. As perguntas do gestor
 {
   const s = novoSlide(1, 40,
-    "Conversando sobre o que um gestor precisa saber para decidir, chegamos a cinco perguntas. " +
-    "Guardem essas cinco perguntas: cada uma volta daqui a pouco, respondida com dado real, em um gráfico. Agora o Thiago apresenta a solução.",
+    "Com base no que um gestor precisa saber para decidir onde abrir vaga, definimos cinco perguntas. " +
+    "Guardem essas cinco perguntas: cada uma volta daqui a pouco, respondida com dado real. Agora o Thiago apresenta a solução.",
     { escuro: true, titulo: "Cinco perguntas que o gestor precisa responder", etiqueta: "O PROBLEMA" });
   const perguntas = [
     "Onde a fila de creche se concentra?",
-    "Em que distritos há menos matrícula para as crianças que moram ali?",
-    "As turmas de creche estão cheias?",
-    "Quem oferece a vaga de creche hoje?",
+    "Em que distritos há menos matrícula por criança residente?",
+    "Quantas crianças há em cada turma de creche?",
+    "Quem oferece a vaga de creche?",
     "Fila de creche e abandono escolar andam juntos?",
   ];
   perguntas.forEach((p, i) => {
@@ -285,15 +285,15 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 // 6. O produto
 {
   const s = novoSlide(2, 65,
-    "Para responder a essas perguntas, criamos o Radar da Vaga. Ele reúne as três bases públicas em um único lugar, confere tudo a cada atualização e entrega a resposta em gráfico. " +
-    "Por trás, há um data warehouse, um banco organizado para análise. Mas o gestor não precisa saber disso: ele faz a pergunta e obtém a resposta pronta.",
+    "Para responder a essas perguntas, criamos o Radar da Vaga. Ele reúne as três bases públicas em um único lugar, confere os dados a cada atualização e entrega as respostas em tabelas e gráficos. " +
+    "Por trás, há um data warehouse, um banco organizado para análise, mas o gestor não precisa conhecê-lo: as respostas das cinco perguntas ficam prontas a cada atualização. Uma pergunta nova exige escrever uma consulta nova sobre o mesmo banco.",
     { titulo: "Apresentamos o Radar da Vaga", etiqueta: "A SOLUÇÃO" });
-  texto(s, "Uma base única, com as três fontes públicas da cidade, conferida a cada atualização, que responde às perguntas do gestor com gráficos.",
+  texto(s, "Uma base única, com as três fontes públicas da cidade, conferida a cada atualização, que responde às perguntas do gestor com tabelas e gráficos.",
     0.6, 1.9, 5.6, 3.2, { tam: 26, negrito: true, cor: COR.tinta, entrelinha: 1.1 });
   const valores = [
-    ["Tudo em um lugar", "Fila, matrícula e população cruzadas por distrito, etapa de ensino e data"],
+    ["Tudo em um lugar", "Fila, matrícula e população combinadas por distrito, etapa de ensino e data"],
     ["Conferido", "14 checagens automáticas a cada atualização dos dados"],
-    ["Rápido", "As oito perguntas prontas respondem em 0,42 segundo, somadas"],
+    ["Rápido", "As oito consultas prontas levam 0,42 segundo, somadas"],
   ];
   valores.forEach(([t, d], i) => {
     const y = 1.75 + i * 1.6;
@@ -308,13 +308,13 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 {
   const s = novoSlide(2, 75,
     "Funciona em três passos e um comando. Primeiro, o Radar busca os arquivos no portal de dados abertos da prefeitura e no IBGE. " +
-    "Depois, limpa e confere: acerta nomes escritos de jeitos diferentes, datas em cinco formatos e o código da escola, que chegou corrompido de 2022 a 2024. " +
-    "Por fim, responde às perguntas. Recarregar tudo leva cerca de três minutos e meio em um computador comum.",
+    "Depois, limpa e confere: acerta nomes escritos de jeitos diferentes, datas em cinco formatos e o código da escola, que foi publicado corrompido de 2022 a 2024. " +
+    "Por fim, responde às perguntas. Do download às respostas, o processo inteiro leva cerca de dez minutos em um computador comum.",
     { titulo: "Como funciona: três passos e um comando", etiqueta: "A SOLUÇÃO" });
   const passos = [
     ["Busca", "Baixa os arquivos do portal de dados abertos da prefeitura e do IBGE"],
     ["Limpa e confere", "Acerta nomes, datas e códigos e faz 14 checagens de qualidade"],
-    ["Responde", "Entrega as respostas das perguntas do gestor, em gráficos"],
+    ["Responde", "Entrega as respostas das perguntas do gestor, em tabelas e gráficos"],
   ];
   passos.forEach(([t, d], i) => {
     const x = 0.6 + i * 4.15;
@@ -339,7 +339,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
     texto(s, t, x + 0.25, 4.95, 3.3, 0.45, { tam: 16, negrito: true, cor: COR.tinta });
     texto(s, d, x + 0.25, 5.4, 3.3, 0.75, { tam: 14, cor: COR.texto });
   });
-  fonte(s, "Recarregar a base inteira leva cerca de 3,5 minutos em um computador comum.");
+  fonte(s, "Do download às respostas, o processo inteiro leva cerca de 10 minutos em um computador comum.");
 }
 
 // 8. Por que confiar
@@ -347,6 +347,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   const s = novoSlide(2, 85,
     "Número incorreto custa caro, então o Radar se confere sozinho. As duas bases da Secretaria registram as mesmas matrículas com diferença abaixo de 1% de 2015 a 2020. " +
     "A cada atualização, 14 checagens automáticas conferem o resultado, e na carga com os dados reais nenhuma deu falha. " +
+    "Quando uma fonte tem um defeito conhecido, a checagem registra um alerta, em vez de esconder o problema. " +
     "Recuperamos o código real da escola em 94,8% a 98,6% das matrículas de 2022 a 2024. Com isso, o Daniel mostra o Radar em ação.",
     { escuro: true, titulo: "Por que confiar nos números", etiqueta: "A SOLUÇÃO" });
   const provas = [
@@ -369,9 +370,9 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 {
   const porDre = [...D.fila_jun2024_por_dre].reverse();
   const s = novoSlide(3, 70,
-    "Situação: a Secretaria vai abrir turmas de creche e precisa escolher por onde começar. Ela faz a primeira pergunta ao Radar: onde a fila se concentra? " +
+    "Imagine que a Secretaria vá abrir turmas de creche e precise escolher por onde começar. A primeira pergunta ao Radar é onde a fila se concentra. " +
     `Em segundos, a resposta: três Diretorias Regionais, ${tres.dres.map(nome).join(", ")}, somam ${milhar(tres.fila)} das ${milhar(fila2024.fila)} crianças, ${pct(tres.parte)} da fila da cidade.`,
-    { titulo: "Pergunta 1: onde a fila de creche se concentra?", etiqueta: "O RADAR EM AÇÃO · SITUAÇÃO: POR ONDE COMEÇAR A ABRIR TURMAS" });
+    { titulo: "Pergunta 1: onde a fila de creche se concentra?", etiqueta: "O RADAR EM AÇÃO · EXEMPLO: POR ONDE COMEÇAR A ABRIR TURMAS" });
   barras(s, porDre.map((d) => nome(d.dre)), porDre.map((d) => d.fila), 0.5, 1.6, 7.9, 5.0,
     { horizontal: true, tamEixo: 13, espaco: 35 });
   cartao(s, 8.75, 1.85, 3.95, 3.6);
@@ -392,7 +393,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   const s = novoSlide(3, 65,
     `Mas Diretoria é uma região grande. O gestor amplia a resposta: dentro do ${dre}, onde está a fila? ` +
     `${nome(doisMaiores[0].distrito)} e ${nome(doisMaiores[1].distrito)} somam ${doisMaiores[0].fila + doisMaiores[1].fila} das ${total} crianças da Diretoria. ` +
-    "Da cidade para a Diretoria e da Diretoria para o distrito, sem abrir uma planilha.",
+    "Da cidade para a Diretoria e da Diretoria para o distrito, na mesma consulta.",
     { titulo: `Ampliando: dentro do ${dre}, onde está a fila?`, etiqueta: "O RADAR EM AÇÃO · AMPLIAÇÃO DA DIRETORIA COM MAIS FILA" });
   barras(s, lista.map((d) => nome(d.distrito)), lista.map((d) => d.fila), 0.5, 1.6, 7.9, 5.0,
     { horizontal: true, tamEixo: 12, espaco: 30 });
@@ -407,11 +408,12 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 // 11. Pergunta 2: fila cruzada com a população
 {
   const s = novoSlide(3, 90,
-    "Fila alta, sozinha, não decide. O gestor precisa saber se falta matrícula para as crianças que moram ali. O Radar combina a fila com o Censo. " +
+    "Fila alta, sozinha, não decide. O gestor precisa saber quanta matrícula o distrito tem para as crianças que moram ali, e o Radar combina a fila com o Censo. " +
+    "A matrícula e a população são de julho de 2022, data do Censo; a fila é de junho de 2024. " +
     `Dos dez distritos com mais fila, ${abaixoDaMedia.length} têm menos matrículas por criança que a média da cidade, de ${decimal(media, 0)} por 100. ` +
     `O caso mais forte é ${nome(menorOferta.distrito)}: ${menorOferta.fila} crianças na fila e apenas ${decimal(menorOferta.matriculas_por_100_criancas, 0)} matrículas por 100 crianças. ` +
     "Este é um exemplo de como o Radar ajuda a escolher; a decisão final é da Secretaria. Agora o Luís mostra o que mais o Radar responde e o que a prefeitura ganha.",
-    { titulo: "Pergunta 2: onde falta matrícula para quem mora no distrito?", etiqueta: "O RADAR EM AÇÃO · A FILA CRUZADA COM A POPULAÇÃO" });
+    { titulo: "Pergunta 2: onde há menos matrícula por criança residente?", etiqueta: "O RADAR EM AÇÃO · A FILA COMBINADA COM A POPULAÇÃO" });
   const cab = ["Distrito", "Na fila", "Matrículas por 100 crianças"].map((t) => ({ text: t,
     options: { bold: true, color: COR.branco, fill: { color: COR.tinta }, fontSize: 14 } }));
   const linhas = top10.map((d, i) => {
@@ -434,7 +436,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
     8.5, 2.75, 3.95, 1.05, { tam: 15, cor: COR.texto });
   cartao(s, 8.2, 4.1, 4.5, 2.2, { fundo: COR.ambarClaro, borda: COR.ambar, semSombra: true });
   texto(s, nome(menorOferta.distrito), 8.5, 4.25, 3.9, 0.5, { tam: 22, negrito: true, cor: COR.ambarTexto });
-  texto(s, `${menorOferta.fila} crianças na fila e ${decimal(menorOferta.matriculas_por_100_criancas, 0)} matrículas por 100 crianças: candidato forte para a próxima unidade`,
+  texto(s, `${menorOferta.fila} crianças na fila e ${decimal(menorOferta.matriculas_por_100_criancas, 0)} matrículas por 100 crianças: o caso mais forte entre os dez distritos`,
     8.5, 4.8, 3.95, 1.4, { tam: 15, cor: COR.texto });
   fonte(s, "Fila de creche: junho de 2024. Matrículas de 0 a 4 anos e população: 31/07/2022, data do Censo. Fontes: SME-SP e IBGE; cálculo do grupo.");
 }
@@ -445,10 +447,11 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 {
   const lista = [...turmasDre2024].sort((a, b) => a.alunos_por_turma - b.alunos_por_turma);
   const s = novoSlide(4, 70,
-    `Mais duas perguntas que o gestor faz antes de abrir vaga. As turmas de creche estão cheias? A média é de ${decimal(turmaMun(2024))} crianças por turma em 2024, perto disso em todas as Diretorias, e era ${decimal(turmaMun(2019))} em 2019. ` +
-    `Quem oferece a vaga hoje? ${pct(conveniada)} das matrículas de creche estão na rede conveniada, todas em jornada integral. ` +
-    "Com isso, a equipe decide entre abrir turma nova, ampliar um convênio ou aproveitar a turma que já existe.",
-    { titulo: "Perguntas 3 e 4: as turmas estão cheias? Quem oferece a vaga?", etiqueta: "O QUE A PREFEITURA GANHA" });
+    `Mais duas perguntas que o gestor faz antes de abrir vaga. Quantas crianças há em cada turma de creche? A média é de ${decimal(turmaMun(2024))} crianças por turma em 2024, perto disso em todas as Diretorias, e era ${decimal(turmaMun(2019))} em 2019. ` +
+    "As bases públicas não informam a capacidade das turmas; por isso o Radar mostra a ocupação, e não se a turma está cheia. " +
+    `Quem oferece a vaga? Em 2024, ${pct(conveniada)} das matrículas de creche estavam na rede conveniada, todas em jornada integral. ` +
+    "Com esses dados, a equipe tem mais elementos para escolher entre abrir uma unidade direta e ampliar um convênio.",
+    { titulo: "Perguntas 3 e 4: crianças por turma e quem oferece a vaga", etiqueta: "O QUE A PREFEITURA GANHA" });
   texto(s, "Crianças por turma de creche, 2024", 0.6, 1.65, 6.5, 0.35, { tam: 15, negrito: true, cor: COR.tinta });
   barras(s, lista.map((t) => nome(t.dre)), lista.map((t) => t.alunos_por_turma), 0.45, 2.0, 6.6, 4.5,
     { horizontal: true, formato: "0.0", tamEixo: 11, tamRotulo: 11, espaco: 30, min: 0 });
@@ -464,7 +467,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   const s = novoSlide(4, 40,
     "A última pergunta é das que evitam erro caro: onde a fila de creche é maior, os alunos abandonam mais a escola? " +
     `Nas 13 Diretorias, a relação inverte o sinal de um ano para outro, de ${decimal(corrMin, 2)} a ${decimal(corrMax, 2)}. ` +
-    "Ou seja, não há uma relação estável. O Radar evita que uma política seja desenhada em cima de uma suposição.",
+    "Ou seja, não há uma relação estável. O Radar ajuda a evitar que uma política seja desenhada em cima de uma suposição.",
     { titulo: "Pergunta 5: fila de creche e abandono escolar andam juntos?", etiqueta: "O QUE A PREFEITURA GANHA" });
   barras(s, corr.map((c) => String(c.ano)), corr.map((c) => c.correlacao), 0.45, 1.65, 7.9, 4.85,
     { formato: "0.00", corNegativa: COR.ambar, eixoEmbaixo: true, min: -0.6, max: 0.8, tamEixo: 13 });
@@ -472,7 +475,7 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
   texto(s, "Não de forma estável", 9.05, 2.05, 3.4, 1.0, { tam: 28, negrito: true, cor: COR.cobalto });
   texto(s, `A relação entre a fila de creche e o abandono no fundamental inverte o sinal de um ano para outro (de ${decimal(corrMin, 2)} a ${decimal(corrMax, 2)}).`,
     9.05, 3.1, 3.4, 1.5, { tam: 15, cor: COR.texto });
-  texto(s, "O Radar evita política desenhada em cima de suposição.", 9.05, 4.7, 3.4, 0.9,
+  texto(s, "O Radar ajuda a evitar política baseada em suposição.", 9.05, 4.7, 3.4, 0.9,
     { tam: 15, negrito: true, cor: COR.tinta });
   fonte(s, "Correlação, nas 13 Diretorias, entre a fila de creche por mil matrículas e a taxa de abandono no fundamental. Fonte: SME-SP; cálculo do grupo.");
 }
@@ -480,15 +483,16 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 // 14. O que a prefeitura ganha e a proposta
 {
   const s = novoSlide(4, 65,
-    "Resumindo o que a prefeitura ganha: decisão em segundos, porque as oito perguntas respondem em 0,42 segundo somadas; números conferidos, com 14 checagens a cada atualização; " +
-    "nenhum custo de licença, porque as ferramentas são abertas e gratuitas; e um modelo pronto para receber outras cidades que publiquem fila e matrícula. " +
+    "Resumindo o que a prefeitura ganha: respostas em segundos, porque as oito consultas prontas levam 0,42 segundo, somadas; números conferidos, com 14 checagens a cada atualização; " +
+    "nenhum custo de licença, porque as ferramentas são abertas e gratuitas, e o custo é o da equipe que opera o Radar; e um único comando que atualiza tudo em cerca de dez minutos. " +
+    "O modelo também pode ser adaptado a outras cidades que publiquem fila e matrícula, com ajuste na leitura dos arquivos. " +
     "Nossa proposta é começar pequeno: um piloto de três meses com a Diretoria Regional do Ipiranga, com as respostas atualizadas a cada nova planilha da fila.",
     { escuro: true, titulo: "O que a prefeitura ganha com o Radar", etiqueta: "O QUE A PREFEITURA GANHA" });
   const ganhos = [
-    ["0,42 s", "para responder às oito perguntas, somadas"],
+    ["0,42 s", "para as oito consultas prontas, somadas"],
     ["14", "checagens de qualidade a cada atualização"],
     ["R$ 0", "de licença: ferramentas abertas e gratuitas, em um computador comum"],
-    ["Pronto", "para receber outras cidades que publiquem fila e matrícula"],
+    ["10 min", "para atualizar tudo com um único comando, do download às respostas"],
   ];
   ganhos.forEach(([n, l], i) => {
     const x = 0.6 + i * 3.075;
@@ -505,12 +509,12 @@ function rosca(s, rotulos, valores, cores, x, y, w, h) {
 {
   const s = novoSlide(4, 50,
     `Voltamos ao começo: ${milhar(fila2024.fila)} crianças esperavam vaga de creche em junho de 2024, e quase sete em cada dez esperavam um lugar específico. ` +
-    "O Radar da Vaga mostra onde abrir a próxima vaga, com os dados que a prefeitura já publica. Obrigado. Estamos à disposição para as perguntas.",
+    "O Radar da Vaga ajuda a decidir onde abrir a próxima vaga, com os dados que a prefeitura já publica. Obrigado. Estamos à disposição para as perguntas.",
     { escuro: true });
   texto(s, "ONDE ABRIR A PRÓXIMA VAGA?", 0.6, 1.2, 12, 0.4, { tam: 16, negrito: true, espacamento: 1, cor: COR.ambar });
   texto(s, `${milhar(fila2024.fila)} crianças esperavam vaga de creche em junho de 2024.`, 0.6, 1.8, 11.8, 1.5,
     { tam: 40, negrito: true, cor: COR.branco });
-  texto(s, "O Radar da Vaga mostra onde abrir a próxima, com os dados que a prefeitura já publica.", 0.6, 3.35, 11.5, 1.0,
+  texto(s, "O Radar da Vaga ajuda a decidir onde abrir a próxima, com os dados que a prefeitura já publica.", 0.6, 3.35, 11.5, 1.0,
     { tam: 24, cor: COR.claroNoEscuro });
   texto(s, "Obrigado. Perguntas?", 0.6, 4.7, 8, 0.7, { tam: 30, negrito: true, cor: COR.ambar });
   texto(s, "Kevenn Laranjeira de Oliveira · Thiago Rodrigues Gouveia da Silva · Daniel Afonso Borges dos Santos · Luís Antônio Arruda Soares",
