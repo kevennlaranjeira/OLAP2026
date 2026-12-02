@@ -80,8 +80,6 @@ Notação das hierarquias: `A ≤ B` significa que A é agregado em B (cada valo
 | `chave_tempo` | chave artificial |
 | `data_referencia`, `ano_mes` | primeiro dia do mês e rótulo `AAAA-MM` |
 | `mes`, `nome_mes`, `bimestre`, `trimestre`, `semestre`, `ano` | componentes do calendário |
-| `fila_publicada` | existe planilha de fila para o mês — **em revisão**: descreve a publicação da fila, não o mês |
-| `observacao` | nota técnica publicada no rodapé da planilha (por exemplo, a greve de março de 2018) — **em revisão**: idem |
 
 Hierarquias: `mês ≤ trimestre ≤ semestre ≤ ano` e `mês ≤ bimestre ≤ ano`. São duas porque a prefeitura publicou a fila por trimestre até 2022 e por bimestre a partir de 2023.
 
@@ -104,8 +102,6 @@ Hierarquias: `dia ≤ mês ≤ trimestre ≤ semestre ≤ ano` e, em paralelo, `
 |---|---|
 | `chave_ano_letivo` | chave artificial |
 | `ano` | ano letivo |
-| `qualidade_codigo_escola` | CONFIAVEL, CONSISTENTE_NO_ANO ou CORROMPIDO, medido no próprio dado — **em revisão**: descreve o par escola × ano |
-| `observacao` | limitações do microdado daquele ano, escritas pela carga a partir de métricas — **em revisão**: descreve o arquivo publicado do ano |
 
 A decisão de tirar os dois está registrada em [06 Decisões](06-decisoes.md) (D26) e ainda não foi aplicada ao banco: muda a carga do fato de matrícula e as verificações Q08 e Q10.
 
@@ -294,5 +290,5 @@ Estoque na data de referência do Censo, como a fila. Valor não numérico na or
 | Fato agregado | `fato_desfecho` e `fato_turma`, derivados de `fato_matricula` |
 | Fato derivado não aditivo | taxas em `vw_desfecho_taxas`; alunos por turma em `vw_ocupacao_turma` |
 | Fato semiaditivo | medidas de `fato_fila` e `fato_populacao` (estoques) e as medidas de 30 de junho de `fato_turma` |
-| Tabela de metadados fora das estrelas | `meta_dre_distrito` (fração coberta pela regra da DRE predominante) |
+| Tabela de metadados fora das estrelas | `meta_dre_distrito` (fração coberta pela regra da DRE predominante); `meta_microdado_ano` (qualidade do código da escola e limitações do microdado de cada ano); `meta_publicacao_mes` (notas técnicas da planilha da fila e do Censo, por mês) |
 | Membro "não informado" | `dim_territorio`, `dim_data`, `dim_idade`, `dim_turno` |

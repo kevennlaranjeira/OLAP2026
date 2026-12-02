@@ -235,21 +235,26 @@ def _preparar_matricula(con) -> tuple[int, int]:
 
 def _dim_tempo(con, cfg: Configuracao, fila_meta: list[dict]) -> None:
     meta = {m["periodo"]: m for m in fila_meta}
-    linhas = []
+    linhas, publicacoes = [], []
     for ano in cfg.anos:
         for mes in range(1, 13):
             d = date(ano, mes, 1)
-            m = meta.get(d.isoformat())
-            obs = " | ".join(m["observacoes"]) if m and m["observacoes"] else None
             linhas.append({
                 "chave_tempo": len(linhas) + 1, "data_referencia": d, "ano_mes": f"{ano}-{mes:02d}",
                 "mes": mes, "nome_mes": _MESES[mes - 1], "bimestre": (mes - 1) // 2 + 1,
                 "trimestre": (mes - 1) // 3 + 1, "semestre": (mes - 1) // 6 + 1, "ano": ano,
-                "fila_publicada": m is not None, "observacao": obs,
             })
+            m = meta.get(d.isoformat())
+            if m is not None:
+                obs = " | ".join(m["observacoes"]) if m["observacoes"] else None
+                publicacoes.append({"fonte": "FILA", "ano_mes": f"{ano}-{mes:02d}", "observacao": obs})
     con.register("_tmp", pd.DataFrame(linhas))
     con.execute("INSERT INTO dw.dim_tempo SELECT * FROM _tmp")
     con.unregister("_tmp")
+    if publicacoes:
+        con.register("_tmp", pd.DataFrame(publicacoes, columns=["fonte", "ano_mes", "observacao"]))
+        con.execute("INSERT INTO dw.meta_publicacao_mes SELECT * FROM _tmp")
+        con.unregister("_tmp")
 
 
 def _dim_data(con, cfg: Configuracao) -> None:
@@ -266,7 +271,8 @@ def _dim_ano_letivo(con, qualidade: dict[int, str]) -> None:
     sql = "SELECT DISTINCT ano_letivo FROM stgdb.stg.matricula_preparada ORDER BY 1"
     anos = [r[0] for r in con.execute(sql).fetchall()]
     for i, ano in enumerate(anos, 1):
-        con.execute("INSERT INTO dw.dim_ano_letivo VALUES (?, ?, ?, NULL)", [i, ano, qualidade[ano]])
+        con.execute("INSERT INTO dw.dim_ano_letivo VALUES (?, ?)", [i, ano])
+        con.execute("INSERT INTO dw.meta_microdado_ano VALUES (?, ?, NULL)", [ano, qualidade[ano]])
 
 
 def _dim_territorio(con, fila_df: pd.DataFrame) -> None:
@@ -386,11 +392,12 @@ def _fato_matricula(con) -> int:
             dd.chave_deficiencia,
             dsit.chave_situacao,
             concat_ws('-', p.ano_letivo, p.chave_escola, coalesce(p.nome_turma, '?'), ds.chave_serie, dt.chave_turno),
-            CASE WHEN al.qualidade_codigo_escola = 'CORROMPIDO' THEN NULL ELSE p.cd_matricula END,
+            CASE WHEN ma.qualidade_codigo_escola = 'CORROMPIDO' THEN NULL ELSE p.cd_matricula END,
             1,
             p.qtd_dias
         FROM stgdb.stg.matricula_preparada p
         JOIN dw.dim_ano_letivo al ON al.ano = p.ano_letivo
+        JOIN dw.meta_microdado_ano ma ON ma.ano = p.ano_letivo
         JOIN dw.dim_escola e ON e.chave_escola = p.chave_escola
         LEFT JOIN dw.dim_territorio t ON t.distrito = e.distrito
         CROSS JOIN (SELECT chave_territorio FROM dw.dim_territorio WHERE distrito = 'NAO INFORMADO') tni
@@ -517,9 +524,8 @@ def _populacao(con, cfg: Configuracao) -> dict:
                 [chave_tempo[0]])
     con.unregister("_pessoas")
     nota = "Data de referência do Censo Demográfico 2022 (noite de 31/07 para 01/08/2022)."
-    con.execute("""UPDATE dw.dim_tempo
-                   SET observacao = CASE WHEN observacao IS NULL THEN ? ELSE observacao || ' | ' || ? END
-                   WHERE chave_tempo = ?""", [nota, nota, chave_tempo[0]])
+    con.execute("""INSERT INTO dw.meta_publicacao_mes
+                   SELECT 'CENSO', ano_mes, ? FROM dw.dim_tempo WHERE chave_tempo = ?""", [nota, chave_tempo[0]])
     sem_territorio = con.execute("""
         SELECT count(DISTINCT s.distrito) FROM dw.dim_setor_censitario s
         LEFT JOIN dw.dim_territorio t ON t.distrito = s.distrito AND t.distrito <> 'NAO INFORMADO'
@@ -530,7 +536,7 @@ def _populacao(con, cfg: Configuracao) -> dict:
 # ----------------------------------------------------------------------------- qualidade por ano
 
 def _observacoes_ano(con, identificadas: pd.DataFrame) -> None:
-    """Escreve em dim_ano_letivo as limitações do microdado de cada ano, medidas no próprio dado."""
+    """Escreve em meta_microdado_ano as limitações do microdado de cada ano, medidas no próprio dado."""
     vinculo = esc.resumo_vinculo(identificadas)
     metricas = _df(con, """
         SELECT p.ano_letivo AS ano,
@@ -541,7 +547,7 @@ def _observacoes_ano(con, identificadas: pd.DataFrame) -> None:
         FROM stgdb.stg.matricula_preparada p
         JOIN dw.dim_situacao_matricula s ON s.codigo_combinacao = p.cod_situacao
         GROUP BY 1""")
-    qualidade = dict(con.execute("SELECT ano, qualidade_codigo_escola FROM dw.dim_ano_letivo").fetchall())
+    qualidade = dict(con.execute("SELECT ano, qualidade_codigo_escola FROM dw.meta_microdado_ano").fetchall())
     for r in metricas.itertuples(index=False):
         notas = []
         if qualidade[r.ano] != esc.CONFIAVEL:
@@ -561,7 +567,7 @@ def _observacoes_ano(con, identificadas: pd.DataFrame) -> None:
             notas.append(f"Retrato publicado antes do fim do ano letivo: {100 * r.em_curso:.0f}% das matrículas "
                          f"ainda em curso, o que subestima aprovação, reprovação e abandono.")
         if notas:
-            con.execute("UPDATE dw.dim_ano_letivo SET observacao = ? WHERE ano = ?", [" ".join(notas), r.ano])
+            con.execute("UPDATE dw.meta_microdado_ano SET observacao = ? WHERE ano = ?", [" ".join(notas), r.ano])
 
 
 # ----------------------------------------------------------------------------- orquestração

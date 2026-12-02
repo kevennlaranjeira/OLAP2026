@@ -7,7 +7,7 @@
 WITH referencia AS (
     SELECT ano, data_referencia, last_day(data_referencia) AS data_corte
     FROM dw.dim_tempo
-    WHERE mes = 6 AND fila_publicada
+    WHERE mes = 6 AND chave_tempo IN (SELECT chave_tempo FROM dw.fato_fila)   -- junho com fila publicada
 ),
 fila AS (
     SELECT r.ano, d.distrito, e.codigo AS etapa, sum(f.qtd_demanda_total) AS fila,

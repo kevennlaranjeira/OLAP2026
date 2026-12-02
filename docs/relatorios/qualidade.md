@@ -1,6 +1,6 @@
 # Relatório de qualidade do data warehouse
 
-Gerado em 08/10/2026 20:06 pelo comando `dw-sme verificar`.
+Gerado em 01/12/2026 18:09 pelo comando `dw-sme verificar`.
 
 ## Volumes carregados
 
@@ -257,7 +257,7 @@ Fração das matrículas que caem no membro desconhecido de cada dimensão, por 
 
 ## Q10 · Limitações do microdado por ano letivo · ALERTA
 
-5 de 10 anos com alguma limitação registrada na dimensão Ano Letivo.
+5 de 10 anos com alguma limitação registrada nos metadados do microdado (meta_microdado_ano).
 
 | ano | qualidade_codigo_escola | observacao |
 |---|---|---|
@@ -302,7 +302,7 @@ Fração das matrículas que caem no membro desconhecido de cada dimensão, por 
 
 ## Q13 · Hierarquias das dimensões (dependência funcional) · OK
 
-23 relações A ≤ B conferidas; 0 membros pertencem a mais de um pai.
+29 relações A ≤ B conferidas; 0 membros pertencem a mais de um pai.
 
 | dimensao | nivel | agregado_em | violacoes |
 |---|---|---|---|
@@ -310,6 +310,8 @@ Fração das matrículas que caem no membro desconhecido de cada dimensão, por 
 | dim_data | ano+mes | ano+trimestre | 0 |
 | dim_data | ano+trimestre | ano+semestre | 0 |
 | dim_data | ano+semestre | ano | 0 |
+| dim_data | ano+mes | ano+bimestre | 0 |
+| dim_data | ano+bimestre | ano | 0 |
 | dim_tempo | ano+mes | ano+trimestre | 0 |
 | dim_tempo | ano+trimestre | ano+semestre | 0 |
 | dim_tempo | ano+semestre | ano | 0 |
@@ -318,6 +320,8 @@ Fração das matrículas que caem no membro desconhecido de cada dimensão, por 
 | dim_territorio | distrito | dre | 0 |
 | dim_territorio | dre | municipio | 0 |
 | dim_territorio | municipio | uf | 0 |
+| dim_territorio | uf | regiao | 0 |
+| dim_territorio | regiao | pais | 0 |
 | dim_escola | chave_escola | tipo_escola | 0 |
 | dim_escola | tipo_escola | rede | 0 |
 | dim_serie | chave_serie | codigo_etapa | 0 |
@@ -325,15 +329,17 @@ Fração das matrículas que caem no membro desconhecido de cada dimensão, por 
 | dim_serie | chave_serie | ciclo | 0 |
 | dim_etapa | codigo | nivel | 0 |
 | dim_turno | turno | jornada | 0 |
+| dim_turno | jornada | periodo_dia | 0 |
 | dim_idade | idade | faixa_escolar | 0 |
 | dim_idade | idade | grupo_etario | 0 |
 | dim_idade | idade | faixa_ibge | 0 |
+| dim_idade | faixa_ibge | faixa_agregada | 0 |
 | dim_setor_censitario | cd_setor | distrito | 0 |
 
 
 ## Q14 · Conformidade entre as dimensões · OK
 
-8 regras de conformidade; 0 violações do modelo, 0 distritos do IBGE sem correspondente na SME.
+11 regras de conformidade; 0 violações do modelo, 0 distritos do IBGE sem correspondente na SME.
 
 | regra | violacoes | falha_do_modelo |
 |---|---|---|
@@ -343,6 +349,9 @@ Fração das matrículas que caem no membro desconhecido de cada dimensão, por 
 | Idade -> Faixa Etária: limites da faixa contêm a idade | 0 | True |
 | Data/Tempo -> Ano Letivo: todo ano letivo existe em Tempo | 0 | True |
 | Data -> Tempo: todo mês de Tempo existe em Data | 0 | True |
+| Data -> Tempo: bimestre, trimestre e semestre iguais no mesmo mês | 0 | True |
+| Idade -> Faixa Etária: faixa agregada igual na mesma faixa IBGE | 0 | True |
+| Setor Censitário -> Território: município, UF, região e país iguais no mesmo distrito | 0 | True |
 | Escola -> Território: todo distrito de escola existe em Território | 0 | True |
 | Setor Censitário -> Território: distrito do IBGE sem correspondente na SME (ver Q12) | 0 | False |
 

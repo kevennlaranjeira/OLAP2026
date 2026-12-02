@@ -18,10 +18,10 @@ CREATE TABLE dw.dim_tempo (
     bimestre                 SMALLINT NOT NULL,
     trimestre                SMALLINT NOT NULL,
     semestre                 SMALLINT NOT NULL,
-    ano                      SMALLINT NOT NULL,
-    fila_publicada           BOOLEAN  NOT NULL,          -- existe planilha de fila para o mês
-    observacao               VARCHAR                     -- notas técnicas da planilha do mês
+    ano                      SMALLINT NOT NULL
 );
+-- Saíram daqui `fila_publicada` (o mês com fila publicada é o mês que tem linhas em fato_fila)
+-- e `observacao` (nota técnica da fonte, agora em dw.meta_publicacao_mes).
 
 -- Data, grão de dia. Usada com visão para dois papéis no fato de matrícula
 -- (data de início e data de fim), como a Dimensão Data do artigo da disciplina.
@@ -45,11 +45,11 @@ CREATE TABLE dw.dim_data (
 
 -- Ano letivo, grão de ano. Rollup encolhido de dim_tempo, conformado pelo atributo `ano`.
 -- Usada pelos fatos de matrícula, de desfecho e de ocupação de turma, publicados por ano letivo.
+-- `qualidade_codigo_escola` e `observacao` saíram daqui: descrevem o arquivo do microdado
+-- publicado para o ano, não o ano letivo, e estão em dw.meta_microdado_ano.
 CREATE TABLE dw.dim_ano_letivo (
     chave_ano_letivo         INTEGER PRIMARY KEY,
-    ano                      SMALLINT NOT NULL UNIQUE,
-    qualidade_codigo_escola  VARCHAR  NOT NULL,          -- CONFIAVEL | CONSISTENTE_NO_ANO | CORROMPIDO
-    observacao               VARCHAR                     -- limitações do microdado daquele ano
+    ano                      SMALLINT NOT NULL UNIQUE
 );
 
 -- Território, grão de distrito (os 96 distritos do município).
@@ -220,4 +220,25 @@ CREATE TABLE dw.meta_dre_distrito (
     dre                      VARCHAR,                    -- DRE predominante
     participacao_dre         DOUBLE,                     -- fração das matrículas do distrito nessa DRE
     PRIMARY KEY (distrito)
+);
+
+-- O arquivo do microdado publicado para cada ano letivo: a qualidade do código da escola
+-- e as limitações medidas no próprio dado. Saiu de dim_ano_letivo (qualidade_codigo_escola
+-- e observacao). A carga do fato de matrícula lê a qualidade daqui para anular o código da
+-- matrícula nos anos com código corrompido; as verificações Q08 e Q10 também.
+CREATE TABLE dw.meta_microdado_ano (
+    ano                      SMALLINT NOT NULL,
+    qualidade_codigo_escola  VARCHAR  NOT NULL,          -- CONFIAVEL | CONSISTENTE_NO_ANO | CORROMPIDO
+    observacao               VARCHAR,                    -- limitações do microdado daquele ano
+    PRIMARY KEY (ano)
+);
+
+-- Notas técnicas de cada publicação, por fonte e mês de referência. Saiu de dim_tempo.observacao.
+-- FILA: uma linha por planilha de fila publicada no recorte, com as notas do rodapé (ou nula).
+-- CENSO: o mês de referência do Censo 2022, com a data exata da contagem.
+CREATE TABLE dw.meta_publicacao_mes (
+    fonte                    VARCHAR  NOT NULL,          -- FILA | CENSO
+    ano_mes                  VARCHAR  NOT NULL,          -- 'AAAA-MM', o mesmo de dim_tempo
+    observacao               VARCHAR,
+    PRIMARY KEY (fonte, ano_mes)
 );

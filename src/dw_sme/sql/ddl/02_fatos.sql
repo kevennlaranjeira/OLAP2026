@@ -99,6 +99,9 @@ JOIN dw.dim_serie s USING (chave_serie);
 --
 -- Como o fato de matrícula, não declara FOREIGN KEY: as chaves vêm do próprio
 -- fato de matrícula, e a verificação Q01 confere as cinco relações.
+-- As duas medidas de junho são estoques em 30/06 de cada ano, portanto semiaditivas:
+-- somam entre escolas, distritos, séries e turnos no mesmo ano, mas não entre anos
+-- (o mesmo aluno ativo em junho de dois anos seria contado duas vezes).
 CREATE TABLE dw.fato_turma (
     chave_ano_letivo             INTEGER NOT NULL,
     chave_escola                 INTEGER NOT NULL,
@@ -108,8 +111,8 @@ CREATE TABLE dw.fato_turma (
     id_turma                     VARCHAR NOT NULL,   -- dimensão degenerada (mesma de fato_matricula)
     qtd_turmas                   SMALLINT NOT NULL,  -- campo artificial = 1; aditivo
     qtd_matriculas               INTEGER NOT NULL,   -- vínculos aluno-turma no ano; aditivo
-    qtd_matriculas_ativas_junho  INTEGER,            -- ativas em 30/06; aditivo; nulo sem datas publicadas
-    qtd_turmas_ativas_junho      SMALLINT            -- 1 se havia aluno ativo em 30/06; aditivo; nulo sem datas
+    qtd_matriculas_ativas_junho  INTEGER,            -- ativas em 30/06; semiaditivo (não soma entre anos); nulo sem datas publicadas
+    qtd_turmas_ativas_junho      SMALLINT            -- 1 se havia aluno ativo em 30/06; semiaditivo (não soma entre anos); nulo sem datas
 );
 
 -- Fato derivado não aditivo: média de alunos por turma em funcionamento em 30/06,

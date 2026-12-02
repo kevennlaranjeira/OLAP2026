@@ -22,12 +22,12 @@
 \clearpage
 \pagina{Esquema estrela Matrícula}{Grão: um vínculo aluno-turma em um ano letivo. Fatos: quantidade de matrículas (campo artificial = 1, SOMA) e dias de matrícula (SOMA).}
 \begin{center}\resizebox{!}{0.78\textheight}{\input{../relatorio/esquemas/estrela-matricula}}\end{center}
-\noindent\small Hierarquias: dia $\leq$ mês $\leq$ trimestre $\leq$ semestre $\leq$ ano; distrito $\leq$ DRE $\leq$ município $\leq$ UF; escola $\leq$ tipo de unidade $\leq$ rede; série $\leq$ etapa $\leq$ nível e série $\leq$ ciclo; turno $\leq$ jornada; idade $\leq$ faixa escolar, idade $\leq$ grupo etário e idade $\leq$ faixa IBGE.
+\noindent\small Hierarquias: dia $\leq$ mês $\leq$ trimestre $\leq$ semestre $\leq$ ano e mês $\leq$ bimestre $\leq$ ano; distrito $\leq$ DRE $\leq$ município $\leq$ UF $\leq$ região $\leq$ país; escola $\leq$ tipo de unidade $\leq$ rede; série $\leq$ etapa $\leq$ nível e série $\leq$ ciclo; turno $\leq$ jornada $\leq$ período do dia; idade $\leq$ faixa escolar, idade $\leq$ grupo etário e idade $\leq$ faixa IBGE $\leq$ faixa agregada.
 
 \clearpage
 \pagina{Esquema estrela Fila por vaga}{Grão: distrito, mês de referência e etapa. Todos os fatos são estoques (semiaditivos): SOMA em Território e Etapa, valor de um único mês no Tempo.}
 \begin{center}\resizebox{0.9\linewidth}{!}{\input{../relatorio/esquemas/estrela-fila}}\end{center}
-\noindent\small Hierarquias: mês $\leq$ trimestre $\leq$ semestre $\leq$ ano e mês $\leq$ bimestre $\leq$ ano; distrito $\leq$ DRE $\leq$ município $\leq$ UF; etapa $\leq$ nível.
+\noindent\small Hierarquias: mês $\leq$ trimestre $\leq$ semestre $\leq$ ano e mês $\leq$ bimestre $\leq$ ano; distrito $\leq$ DRE $\leq$ município $\leq$ UF $\leq$ região $\leq$ país; etapa $\leq$ nível.
 
 \clearpage
 \pagina{Esquema estrela Desfecho da matrícula}{Grão: escola, ano letivo e série (fato agregado da Matrícula). Contagens: SOMA. Taxas: não aditivas, recalculadas pelas contagens em cada nível.}
@@ -40,7 +40,7 @@
 \clearpage
 \pagina{Esquema estrela População residente}{Grão: setor censitário, faixa etária e data de referência do Censo 2022. Estoque (semiaditivo): SOMA em setor, distrito e faixa; um único Censo no tempo.}
 \begin{center}\resizebox{0.9\linewidth}{!}{\input{../relatorio/esquemas/estrela-populacao}}\end{center}
-\noindent\small Hierarquias: setor censitário $\leq$ distrito $\leq$ DRE $\leq$ município $\leq$ UF; a faixa etária é o topo de idade $\leq$ faixa IBGE.
+\noindent\small Hierarquias: setor censitário $\leq$ distrito $\leq$ DRE $\leq$ município $\leq$ UF $\leq$ região $\leq$ país; a faixa etária é o topo de idade $\leq$ faixa IBGE $\leq$ faixa agregada.
 
 \clearpage
 \pagina{Matriz de barramento}{Dimensões conformadas usadas por cada tabela de fatos.}

@@ -177,7 +177,8 @@ def reconciliacao(con) -> Verificacao:
     """Matrículas ativas no fim de junho (microdado) contra a coluna de matrícula da fila de junho."""
     det = _df(con, f"""
         WITH ref AS (SELECT ano, data_referencia, last_day(data_referencia) AS corte
-                     FROM dw.dim_tempo WHERE mes = 6 AND fila_publicada),
+                     FROM dw.dim_tempo
+                     WHERE mes = 6 AND chave_tempo IN (SELECT chave_tempo FROM dw.fato_fila)),
         anos_com_datas AS (
             SELECT a.ano FROM dw.fato_matricula f JOIN dw.dim_ano_letivo a USING (chave_ano_letivo)
             JOIN dw.dim_data d ON d.chave_data = f.chave_data_inicio GROUP BY 1 HAVING count(d.data) > 0),
@@ -216,10 +217,11 @@ def reconciliacao(con) -> Verificacao:
 
 def vinculo_escolas(con) -> Verificacao:
     det = _df(con, """
-        SELECT a.ano, a.qualidade_codigo_escola, sum(f.qtd_matricula) AS matriculas,
+        SELECT a.ano, m.qualidade_codigo_escola, sum(f.qtd_matricula) AS matriculas,
                round(sum(f.qtd_matricula) FILTER (WHERE e.codigo_sintetico) / sum(f.qtd_matricula), 4)
                    AS fracao_escola_sintetica
         FROM dw.fato_matricula f JOIN dw.dim_ano_letivo a USING (chave_ano_letivo)
+        JOIN dw.meta_microdado_ano m ON m.ano = a.ano
         JOIN dw.dim_escola e USING (chave_escola) GROUP BY 1, 2 ORDER BY 1""")
     det["fracao_escola_sintetica"] = det["fracao_escola_sintetica"].fillna(0)
     pior = det["fracao_escola_sintetica"].max() if len(det) else 0
@@ -245,11 +247,11 @@ def membros_desconhecidos(con) -> Verificacao:
 
 
 def observacoes_ano(con) -> Verificacao:
-    det = _df(con, "SELECT ano, qualidade_codigo_escola, observacao FROM dw.dim_ano_letivo ORDER BY ano")
+    det = _df(con, "SELECT ano, qualidade_codigo_escola, observacao FROM dw.meta_microdado_ano ORDER BY ano")
     com_ressalva = det["observacao"].notna().sum()
     return Verificacao("Q10", "Limitações do microdado por ano letivo", ALERTA if com_ressalva else OK,
-                       f"{com_ressalva} de {len(det)} anos com alguma limitação registrada na dimensão Ano Letivo.",
-                       det)
+                       f"{com_ressalva} de {len(det)} anos com alguma limitação registrada nos metadados do "
+                       "microdado (meta_microdado_ano).", det)
 
 
 def ocupacao_turmas(con) -> Verificacao:
@@ -350,6 +352,15 @@ _CONFORMIDADE = [
     ("Data -> Tempo: todo mês de Tempo existe em Data",
      """SELECT count(*) FROM dw.dim_tempo t
         WHERE NOT EXISTS (SELECT 1 FROM dw.dim_data d WHERE d.ano = t.ano AND d.mes = t.mes)""", True),
+    ("Data -> Tempo: bimestre, trimestre e semestre iguais no mesmo mês",
+     """SELECT count(*) FROM dw.dim_data d JOIN dw.dim_tempo t ON t.ano = d.ano AND t.mes = d.mes
+        WHERE d.bimestre <> t.bimestre OR d.trimestre <> t.trimestre OR d.semestre <> t.semestre""", True),
+    ("Idade -> Faixa Etária: faixa agregada igual na mesma faixa IBGE",
+     """SELECT count(*) FROM dw.dim_idade i JOIN dw.dim_faixa_etaria f USING (faixa_ibge)
+        WHERE i.faixa_agregada <> f.faixa_agregada""", True),
+    ("Setor Censitário -> Território: município, UF, região e país iguais no mesmo distrito",
+     """SELECT count(*) FROM dw.dim_setor_censitario s JOIN dw.dim_territorio t USING (distrito)
+        WHERE s.municipio <> t.municipio OR s.uf <> t.uf OR s.regiao <> t.regiao OR s.pais <> t.pais""", True),
     ("Escola -> Território: todo distrito de escola existe em Território",
      """SELECT count(*) FROM dw.dim_escola e WHERE e.distrito IS NOT NULL
         AND e.distrito NOT IN (SELECT distrito FROM dw.dim_territorio)""", True),

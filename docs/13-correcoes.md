@@ -37,17 +37,17 @@ A pergunta, atributo por atributo: *ele descreve a dimensão?* Os atributos que 
 
 | Dimensão | Atributo | Decisão | Justificativa | Aplicada |
 |---|---|---|---|---|
-| Ano Letivo | `qualidade_codigo_escola` | **sai** para metadados | descreve o par escola × ano, que é muitos-para-muitos; não descreve o ano | não, pendente |
-| Ano Letivo | `observacao` | **sai** para metadados | descreve o arquivo publicado daquele ano, não o ano letivo | não, pendente |
-| Tempo | `fila_publicada` | **sai** | descreve a publicação da fila; a ausência de planilha já é ausência de linhas no fato | não, pendente |
-| Tempo | `observacao` | **sai** para metadados | nota técnica da planilha do mês: pertence à fonte, não ao mês | não, pendente |
+| Ano Letivo | `qualidade_codigo_escola` | **sai** para metadados | descreve o par escola × ano, que é muitos-para-muitos; não descreve o ano | **sim** (`meta_microdado_ano`) |
+| Ano Letivo | `observacao` | **sai** para metadados | descreve o arquivo publicado daquele ano, não o ano letivo | **sim** (`meta_microdado_ano`) |
+| Tempo | `fila_publicada` | **sai** | descreve a publicação da fila; a ausência de planilha já é ausência de linhas no fato | **sim** |
+| Tempo | `observacao` | **sai** para metadados | nota técnica da planilha do mês: pertence à fonte, não ao mês | **sim** (`meta_publicacao_mes`) |
 | Território | `participacao_dre` | **sai** para `meta_dre_distrito` | é uma fração medida na carga (uma medida), não um atributo descritivo do distrito | **sim** |
 | Turno | `origem_turno` | **fica** | é parte da chave natural da dimensão (`UNIQUE (turno, origem_turno)`): tirar muda o grão, porque o mesmo turno deduzido do código de 2021 e o publicado viram a mesma linha | **sim** |
 | Perfil do Aluno | `idade_estimada` | **fica** | a bugiganga agrupa indicadores de baixa cardinalidade do próprio aluno, e este diz que a idade daquele aluno veio só do ano de nascimento | **sim** |
 | Escola | `codigo_sintetico` | **fica** | distingue a escola que nunca teve código confiável publicado da que tem: é uma propriedade da unidade, e sem ele não dá para ler `cod_escola` | **sim** |
 | Faixa Etária | `variavel_ibge` | **fica** | identifica de qual variável publicada (V01031 a V01041) a faixa vem; é a única rastreabilidade das onze linhas do catálogo | **sim** |
 
-As quatro saídas pendentes (Ano Letivo e Tempo) estão na seção 4 e aguardam a próxima alteração do banco, porque mexem na carga, nas verificações Q07, Q08 e Q10 e nas consultas C1, C5 e C7. No relatório e em [03 Modelo dimensional](03-modelo-dimensional.md) elas aparecem marcadas **em revisão**.
+As quatro saídas de Ano Letivo e Tempo foram aplicadas depois, numa alteração própria do banco (seção 4): mexeram na carga, nas verificações Q07, Q08 e Q10 e nas consultas C1, C5 e C7, que dão os mesmos resultados de antes. A qualidade do código da escola é medida por arquivo publicado (um valor por ano), por isso foi para `meta_microdado_ano`, com uma linha por ano, junto com a observação; o detalhe por escola continua em `dim_escola.codigo_sintetico`.
 
 ### Ano Letivo: dimensão própria ou papel de uma dimensão de tempo
 
@@ -62,7 +62,7 @@ Depois de tirar os dois atributos, `dim_ano_letivo` fica com chave e ano. Uma di
 
 ## 3. Hierarquias (lista fechada)
 
-Cada `A ≤ B` vale como dependência funcional: todo membro de A pertence a um único membro de B. A verificação **Q13** confere as 30 relações a cada carga.
+Cada `A ≤ B` vale como dependência funcional: todo membro de A pertence a um único membro de B. A verificação **Q13** confere as 29 relações a cada carga.
 
 | Dimensão | Hierarquias | Mudou? |
 |---|---|---|
@@ -81,14 +81,14 @@ Cada `A ≤ B` vale como dependência funcional: todo membro de A pertence a um 
 
 Propostas estudadas e **não** adotadas:
 
-- **Subprefeitura em Território** (`distrito ≤ subprefeitura`): não há fonte publicada que ligue distrito a subprefeitura. Fica fora até existir o dado.
+- **Subprefeitura em Território** (`distrito ≤ subprefeitura`): a relação existe (Lei 13.399/2002 e camadas do GeoSampa), mas não entra. A rede municipal de educação é administrada pelas DREs, e a decisão sobre onde abrir vagas, que é o objetivo do modelo, passa por distrito e DRE, já presentes em Território. Nenhuma das consultas agrupa por subprefeitura.
 - **Subdistrito do IBGE em Setor Censitário**: em São Paulo é sempre `00`, 96 subdistritos para 96 distritos. Não acrescenta nível.
 - **Hierarquia geográfica dentro de `dim_escola`**: quatro distritos (Lajeado, Vila Andrade, Cidade Líder e Vila Maria) têm escolas em duas DREs, então `distrito ≤ DRE` **não** vale dentro da dimensão Escola. `escola ≤ distrito` e `escola ≤ DRE` valem separadas, e quem sobe de distrito para DRE usa a dimensão Território, onde a DRE é a predominante do distrito.
 - **Grupo etário como nível acima da faixa do IBGE**: não serve. As faixas de 10 a 14 e de 15 a 19 atravessam os cortes de criança (até 11), adolescente (12 a 17) e adulto (18 a 59). Por isso a faixa agregada usa 0 a 14, 15 a 29, 30 a 59 e 60 ou mais, que caem nas fronteiras das faixas quinquenais.
 
 ## 4. Especificação das mudanças no banco
 
-Uma linha por mudança. As linhas marcadas **aplicada** já estão no DDL, na carga e nos testes; as marcadas **pendente** aguardam a próxima alteração do banco.
+Uma linha por mudança. Todas estão aplicadas no DDL, na carga, nas verificações, nas consultas e nos testes.
 
 | Tabela | Coluna | Ação | De onde vem o valor | Observação | Situação |
 |---|---|---|---|---|---|
@@ -103,15 +103,17 @@ Uma linha por mudança. As linhas marcadas **aplicada** já estão no DDL, na ca
 | `dw.meta_dre_distrito` | tabela nova | criar | distrito, DRE predominante e fração, calculados na carga | metadados fora das estrelas; nenhum fato aponta para ela | aplicada |
 | `fato_turma` | `qtd_matriculas_ativas_junho` | reclassificar | não muda | comentário do DDL e relatório: semiaditiva | aplicada |
 | `fato_turma` | `qtd_turmas_ativas_junho` | reclassificar | não muda | idem | aplicada |
-| `dim_ano_letivo` | `qualidade_codigo_escola` | remover | — | vai para metadados escola × ano; muda a carga do fato Matrícula e Q08 e Q10 | pendente |
-| `dim_ano_letivo` | `observacao` | remover | — | vai para metadados do ano publicado | pendente |
-| `dim_tempo` | `fila_publicada` | remover | — | a ausência de planilha é ausência de linhas no fato; muda Q07 e as consultas C1, C5 e C7 | pendente |
-| `dim_tempo` | `observacao` | remover | — | vai para metadados da publicação da fila | pendente |
+| `dim_ano_letivo` | `qualidade_codigo_escola` | remover | — | vai para `meta_microdado_ano` (um valor por ano publicado); a carga do fato Matrícula e Q08 e Q10 leem de lá | aplicada |
+| `dim_ano_letivo` | `observacao` | remover | — | vai para `meta_microdado_ano`; Q10 lê de lá | aplicada |
+| `dim_tempo` | `fila_publicada` | remover | — | o mês publicado é o que tem linhas em `fato_fila`; Q07 e as consultas C1, C5 e C7 leem de lá | aplicada |
+| `dim_tempo` | `observacao` | remover | — | vai para `meta_publicacao_mes` (fonte FILA, notas do rodapé; fonte CENSO, data de referência) | aplicada |
+| `dw.meta_microdado_ano` | tabela nova | criar | ano, qualidade do código da escola e observação, calculados na carga | metadados fora das estrelas | aplicada |
+| `dw.meta_publicacao_mes` | tabela nova | criar | fonte, mês e nota técnica | metadados fora das estrelas | aplicada |
 
-As mudanças pendentes atingem, no mesmo passo: `carregar.py`, as verificações Q07, Q08 e Q10, as consultas C1, C5 e C7, as caixas dos esquemas (`estrela-fila`, `estrela-populacao`, `estrela-matricula`, `estrela-desfecho`, `estrela-turma` e `constelacao`), o relatório e este documento. O teste `tests/test_modelo.py` cobra que desenho, DDL, relatório e documentação contem a mesma história, então ele mostra o que ficou para trás.
+As quatro remoções atingiram, no mesmo passo: `carregar.py`, as verificações Q07, Q08 e Q10, as consultas C1, C5 e C7, as caixas dos esquemas (`estrela-fila`, `estrela-populacao`, `estrela-matricula`, `estrela-desfecho`, `estrela-turma` e `constelacao`), o relatório e este documento. A Q14 ganhou três regras para os atributos repetidos em duas dimensões: bimestre, trimestre e semestre entre Data e Tempo; faixa agregada entre Idade e Faixa Etária; município, UF, região e país entre Setor Censitário e Território. O teste `tests/test_modelo.py` cobra que desenho, DDL, relatório e documentação contem a mesma história, então ele mostra o que ficou para trás.
 
 ## O que conferir na próxima carga
 
-1. `dw-sme verificar` com os dados reais: Q13 passa a conferir 30 relações (eram 23) e Q14 continua OK.
+1. `dw-sme verificar` com os dados reais: Q13 confere 29 relações (eram 23) e Q14 confere 11 regras (eram 8), todas OK.
 2. `dim_territorio` tem 97 linhas com `regiao = 'SUDESTE'` e `pais = 'BRASIL'`, e `meta_dre_distrito` tem uma linha por distrito.
 3. Nenhuma consulta soma `qtd_matriculas_ativas_junho` ou `qtd_turmas_ativas_junho` entre anos.
