@@ -36,7 +36,7 @@ mes_fila AS (
     -- a fila é estoque: um único mês, o último publicado até a data do Censo
     SELECT max(t.chave_tempo) AS chave_tempo
     FROM dw.dim_tempo t JOIN censo c ON t.data_referencia <= c.data_referencia
-    WHERE t.fila_publicada
+    WHERE t.chave_tempo IN (SELECT chave_tempo FROM dw.fato_fila)              -- mês com fila publicada
 ),
 fila AS (
     SELECT d.distrito, t.ano_mes AS mes_fila, sum(f.qtd_demanda_total) AS fila_creche_pre

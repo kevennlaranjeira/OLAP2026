@@ -176,7 +176,7 @@ No processo de matrícula, o grão é o mais fino que a fonte permite. Isso pres
 Todas as dimensões têm chave primária artificial (inteiro sequencial gerado na carga). As chaves naturais da origem são guardadas como atributos. Nas tabelas, a coluna ``Papel'' indica se o atributo é chave, se participa de uma hierarquia ou se é apenas descritivo, e a coluna ``Povoamento'' indica de qual fonte e de qual coluna o valor vem e se há integração. Os nomes de coluna da origem estão em \cod{fonte monoespaçada}. As hierarquias de cada dimensão estão na Seção~\ref{sec:esquemas}.
 
 \subsubsection{Dimensão Tempo}
-Representa o mês de referência. É usada pelo fato Fila, que a prefeitura publica por mês, e pelo fato População, no mês do Censo. Grão: mês. Os dois atributos marcados ``em revisão'' descrevem a publicação da fila, e não o mês: a decisão de tirá-los está na Seção~\ref{sec:esquemas} e ainda não foi aplicada, porque muda a carga, a verificação Q07 e as consultas C1, C5 e C7. Os atributos de calendário se relacionam em duas hierarquias (mês, trimestre, semestre e ano; mês, bimestre e ano); os demais são descritivos.
+Representa o mês de referência. É usada pelo fato Fila, que a prefeitura publica por mês, e pelo fato População, no mês do Censo. Grão: mês. A indicação de que a fila foi publicada no mês e as notas técnicas de cada planilha saíram da dimensão, porque descrevem a publicação e não o mês: o mês com fila publicada é o que tem linhas no fato Fila, e as notas ficam na tabela de metadados \cod{meta_publicacao_mes}, fora das estrelas. Os atributos de calendário se relacionam em duas hierarquias (mês, trimestre, semestre e ano; mês, bimestre e ano); os demais são descritivos.
 
 \begin{atributos}
 chave tempo & chave artificial & chave & gerada na carga \\
@@ -184,8 +184,6 @@ data referência, ano mês & primeiro dia do mês e rótulo AAAA-MM & descritivo
 mês, nome mês & mês do ano & hierarquia & derivado da data \\
 bimestre, trimestre, semestre & agrupamentos do mês & hierarquia & derivado da data \\
 ano & ano civil & hierarquia & derivado da data \\
-fila publicada & há planilha de fila para o mês & descritivo (em revisão) & Demanda Registrada: mês e ano lidos do nome do arquivo ou de \cod{MES_ANO_REF} na série histórica \\
-observação & nota técnica do mês & descritivo (em revisão) & Demanda Registrada: notas de rodapé da planilha (por exemplo, a greve de março de 2018); no mês do Censo, a data de referência do IBGE \\
 \end{atributos}
 
 \subsubsection{Dimensão Data (visão para dois papéis)}
@@ -199,13 +197,11 @@ dia da semana, nome do dia, fim de semana & posição na semana & descritivo & d
 \end{atributos}
 
 \subsubsection{Dimensão Ano Letivo}
-Representa o ano letivo do microdado. É o rollup encolhido das dimensões Tempo e Data, conformada com elas pelo atributo ano. Dois atributos estão marcados ``em revisão'': a qualidade do código da escola descreve o par escola $\times$ ano, e a observação descreve o arquivo publicado daquele ano; nenhum dos dois descreve o ano letivo. A decisão de tirá-los está registrada na Seção~\ref{sec:esquemas} e ainda não foi aplicada ao banco, porque muda a carga do fato Matrícula e as verificações Q08 e Q10.
+Representa o ano letivo do microdado. É o rollup encolhido das dimensões Tempo e Data, conformada com elas pelo atributo ano. A qualidade do código da escola e as limitações do microdado de cada ano saíram da dimensão, porque descrevem o arquivo publicado para o ano e não o ano letivo: ficam na tabela de metadados \cod{meta_microdado_ano}, fora das estrelas, de onde a carga do fato Matrícula e as verificações Q08 e Q10 as leem.
 
 \begin{atributos}
 chave ano letivo & chave artificial & chave & gerada na carga \\
 ano & ano letivo & hierarquia (topo) & Microdados: \cod{AN_LETIVO} e ano do arquivo \\
-qualidade código escola & confiável, consistente só no ano ou corrompido & descritivo (em revisão) & medida no próprio microdado: proporção de códigos em notação científica e de códigos compartilhados por escolas diferentes \\
-observação & limitações do microdado do ano & descritivo (em revisão) & escrita pela carga a partir de métricas do dado (turno não publicado, datas ausentes, retrato antes do fim do ano) \\
 \end{atributos}
 
 \subsubsection{Dimensão Território}
@@ -372,7 +368,7 @@ Fatos Desfecho e Ocupação de Turma & agregados a partir do fato Matrícula \\
 Fato População; dimensão Setor Censitário & Censo 2022, Agregados por Setores (temas Demografia e Básico) \\
 Dimensão Território & distritos das três fontes; DRE predominante calculada a partir do microdado \\
 Dimensões Etapa e Faixa Etária & catálogos do projeto, conformados com o vocabulário das fontes \\
-Dimensão Ano Letivo & anos do microdado; qualidade e observações medidas no próprio dado \\
+Dimensão Ano Letivo & anos do microdado \\
 \bottomrule\end{tabularx}
 \end{table}
 

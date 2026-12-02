@@ -79,7 +79,7 @@ Módulos: `carga/carregar.py`, `transformacao/*`.
 5. **Planilhas de fila** lidas pelo parser de `fila.py` e filtradas pelo recorte.
 6. **Dimensões e fatos** inseridos com chave artificial. O fato de turma é agregado do fato de matrícula, agrupando pelo `id_turma`.
 7. **População do Censo 2022**, lida por `transformacao/populacao.py` quando os dois temas estão em `data/raw/ibge/`: só os setores do município, ligados ao distrito pelo nome normalizado e gravados no mês de referência do Censo (julho de 2022).
-8. **Observações por ano** escritas na dimensão Ano Letivo a partir de métricas do próprio dado.
+8. **Observações por ano** escritas nos metadados do microdado (`meta_microdado_ano`) a partir de métricas do próprio dado. As notas de cada planilha da fila e a data de referência do Censo vão para `meta_publicacao_mes`.
 
 Por que assim:
 

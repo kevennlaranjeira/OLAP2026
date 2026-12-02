@@ -25,10 +25,10 @@
 % ----------------------------------------------------------------- dimensões de cima (base em y = 5.6)
 \node[dim, anchor=south] (PA) at (-13,5.6) {\textbf{Dimensão Perfil Aluno}\nodepart{two}(PK) chave perfil aluno\\código combinação\\sexo, raça e cor\\altas habilidades, idade estimada};
 \node[dim, anchor=south] (DA) at (-7.8,5.6) {\textbf{Dimensão Data}\nodepart{two}(PK) chave data\\data, dia, dia da semana, nome do dia\\mês, nome mês\\\novo{bimestre}, trimestre, semestre, ano\\fim de semana};
-\node[dim, anchor=south] (AL) at (-2.6,5.6) {\textbf{Dimensão Ano Letivo}\nodepart{two}(PK) chave ano letivo\\ano\\qualidade código escola\\observação};
+\node[dim, anchor=south] (AL) at (-2.6,5.6) {\textbf{Dimensão Ano Letivo}\nodepart{two}(PK) chave ano letivo\\ano};
 \node[dim, anchor=south] (ES) at (2.6,5.6) {\textbf{Dimensão Escola}\nodepart{two}(PK) chave escola\\código escola, código sintético\\versão, ano início, ano fim, versão atual\\nome escola, tipo escola, rede\\distrito, DRE, setor SME, situação};
 \node[dim, anchor=south] (SE) at (7.8,5.6) {\textbf{Dimensão Série}\nodepart{two}(PK) chave série\\modalidade, segmento, série\\ciclo, ordem, educação especial\\código etapa, etapa, nível};
-\node[dim, anchor=south] (TE) at (13,5.6) {\textbf{Dimensão Tempo}\nodepart{two}(PK) chave tempo\\data referência, ano mês\\mês, nome mês\\bimestre, trimestre, semestre\\ano\\fila publicada, observação};
+\node[dim, anchor=south] (TE) at (13,5.6) {\textbf{Dimensão Tempo}\nodepart{two}(PK) chave tempo\\data referência, ano mês\\mês, nome mês\\bimestre, trimestre, semestre\\ano};
 
 % ----------------------------------------------------------------- dimensões de baixo (topo em y = -5.6)
 \node[dim, anchor=north] (DE) at (-18.2,-5.6) {\textbf{Dimensão Deficiência}\nodepart{two}(PK) chave deficiência\\código combinação\\possui deficiência, quantidade\\17 indicadores (autismo, ...)};

@@ -53,7 +53,7 @@ O mesmo dado aparece com representações diferentes nas bases da SME e no IBGE.
 |---|---|---|---|
 | Distrito | nome em maiúsculas, sem acento (`AGUA RASA`) | código de 9 dígitos no início do setor e nome com acento e caixa mista (`Água Rasa`) | nome normalizado pela mesma regra (`normalizacao.distrito`), chave natural de `dim_territorio`; o código e a grafia do IBGE ficam em `dim_setor_censitario` |
 | Idade | idade simples em 31 de março do ano letivo | grupo de idade (0 a 4, 5 a 9, ...) na data do Censo | faixa do IBGE como atributo `faixa_ibge` de `dim_idade`, conformado com `dim_faixa_etaria` |
-| Data | ano letivo e datas de matrícula | noite de 31/07 para 01/08/2022 | mês de julho de 2022 em `dim_tempo`, com a nota na `observacao`; a consulta C7 conta as matrículas ativas em 31/07/2022 |
+| Data | ano letivo e datas de matrícula | noite de 31/07 para 01/08/2022 | mês de julho de 2022 em `dim_tempo`, com a nota em `meta_publicacao_mes` (fonte CENSO); a consulta C7 conta as matrículas ativas em 31/07/2022 |
 | Território abaixo do distrito | `CD_SETOR` da SME: setor administrativo de 4 dígitos | `CD_SETOR` do IBGE: setor censitário de 15 dígitos | atributos com nomes distintos (`setor_sme` em Escola, `cd_setor` em Setor Censitário), nunca cruzados |
 
 Duas regras de integração merecem destaque:
@@ -103,7 +103,7 @@ Valor não numérico numa variável do IBGE vira nulo e é contado; se a maior p
 | Indicadores com valor `2` | 5 linhas em dez anos | tratado como não informado |
 | Indicadores com vírgula | `0,00` e `1,00` em 2020 | lidos como 0 e 1 |
 | Desfecho conflitante | 8.491 matrículas aprovadas e reprovadas ao mesmo tempo | resumo exclusivo com prioridade explícita: falecido, transferido, abandono, reprovado, aprovado, concluído, outra saída, em curso |
-| Retrato publicado antes do fim do ano | 41% das matrículas de 2020 e 50% das de 2023 ainda em curso no arquivo | registrado na observação do ano letivo; taxas de rendimento de 2020 e 2023 não são comparáveis com os demais anos |
+| Retrato publicado antes do fim do ano | 41% das matrículas de 2020 e 50% das de 2023 ainda em curso no arquivo | registrado na observação do ano em `meta_microdado_ano`; taxas de rendimento de 2020 e 2023 não são comparáveis com os demais anos |
 | Raça e cor com grafias diferentes | `NAO DECLARADA`, `NÃO DECLARADA`, `RECUSOU INFORMA` | normalizadas |
 | DRE e tipo de escola com grafias diferentes | DRE com e sem prefixo, `PIRITUBA` x `PIRITUBA/JARAGUA`, `CCI/CIPS` x `CCI-CIPS` | normalizadas por regra testada |
 

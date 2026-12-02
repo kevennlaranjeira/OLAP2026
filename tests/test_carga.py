@@ -37,7 +37,9 @@ def test_dimensoes_basicas(dw):
     con, _ = dw
     assert um(con, "select count(*) from dw.dim_etapa") == 10
     assert um(con, "select count(*) from dw.dim_tempo") == 120             # jan/2015 a dez/2024
-    assert um(con, "select count(*) from dw.dim_tempo where fila_publicada") == 8
+    # o mês com fila publicada é o mês que tem linhas no fato; a nota da planilha fica nos metadados
+    assert um(con, "select count(distinct chave_tempo) from dw.fato_fila") == 8
+    assert um(con, "select count(*) from dw.meta_publicacao_mes where fonte = 'FILA'") == 8
     assert um(con, "select count(*) from dw.dim_idade") == 101              # 0 a 99 e 'não informada'
     assert con.execute("select ano from dw.dim_ano_letivo order by ano").fetchall() == [(2019,), (2021,), (2023,)]
 
@@ -47,6 +49,26 @@ def test_territorio_com_dre_predominante_e_membro_desconhecido(dw):
     dres = dict(con.execute("select distrito, dre from dw.dim_territorio").fetchall())
     assert dres == {"AGUA RASA": "PENHA", "ANHANGUERA": "PIRITUBA/JARAGUA",
                     "ALTO DE PINHEIROS": "BUTANTA", "NAO INFORMADO": None}
+
+
+@pytest.mark.parametrize("dimensao", ["dim_territorio", "dim_setor_censitario"])
+def test_todo_membro_tem_municipio_uf_regiao_e_pais(dw, dimensao):
+    # inclusive o membro NAO INFORMADO de Território; os mesmos valores nas duas dimensões (conformidade)
+    con, _ = dw
+    topo = con.execute(f"select distinct municipio, uf, regiao, pais from dw.{dimensao}").fetchall()
+    assert topo == [("SAO PAULO", "SP", "SUDESTE", "BRASIL")]
+
+
+def test_atributos_que_nao_descrevem_a_dimensao_ficam_nos_metadados(dw):
+    con, _ = dw
+    colunas = {t: {r[0] for r in con.execute(
+        "select column_name from information_schema.columns where table_schema = 'dw' and table_name = ?",
+        [t]).fetchall()} for t in ("dim_tempo", "dim_ano_letivo")}
+    assert not {"fila_publicada", "observacao"} & colunas["dim_tempo"]
+    assert colunas["dim_ano_letivo"] == {"chave_ano_letivo", "ano"}
+    # um ano de metadados para cada ano letivo carregado
+    anos_meta = con.execute("select ano from dw.meta_microdado_ano order by 1").fetchall()
+    assert anos_meta == con.execute("select ano from dw.dim_ano_letivo order by 1").fetchall()
 
 
 def test_escola_scd2_e_codigo_recuperado(dw):
@@ -120,12 +142,13 @@ def test_fato_fila_preserva_nulo_e_formato(dw):
     assert um(con, """select f.qtd_demanda_sem_opcao from dw.fato_fila f join dw.dim_tempo t using (chave_tempo)
                       join dw.dim_territorio d using (chave_territorio) join dw.dim_etapa e using (chave_etapa)
                       where t.ano_mes = '2018-06' and d.distrito = 'AGUA RASA' and e.codigo = 'CRECHE'""") is None
-    assert um(con, "select observacao from dw.dim_tempo where ano_mes = '2018-03'").upper().count("GREVE") == 1
+    assert um(con, """select observacao from dw.meta_publicacao_mes
+                      where fonte = 'FILA' and ano_mes = '2018-03'""").upper().count("GREVE") == 1
 
 
 def test_observacoes_do_ano_letivo_vem_do_dado(dw):
     con, _ = dw
-    obs = dict(con.execute("select ano, observacao from dw.dim_ano_letivo").fetchall())
+    obs = dict(con.execute("select ano, observacao from dw.meta_microdado_ano").fetchall())
     assert "turno" in obs[2021].lower() and "datas" in obs[2021].lower()
     assert "código" in obs[2023].lower() and "em curso" in obs[2023].lower()
     assert obs[2019] is None
@@ -195,10 +218,11 @@ def test_populacao_do_censo(dw):
     assert resumo["fato_populacao"] == 6 * 11
     assert um(con, "select count(*) from dw.dim_faixa_etaria") == 11
     assert um(con, "select count(*) from dw.dim_setor_censitario") == 6
-    # um único mês de referência, julho de 2022, anotado na dimensão Tempo
+    # um único mês de referência, julho de 2022, anotado nos metadados de publicação
     assert con.execute("""select distinct t.ano_mes from dw.fato_populacao p
                           join dw.dim_tempo t using (chave_tempo)""").fetchall() == [("2022-07",)]
-    assert "Censo" in um(con, "select observacao from dw.dim_tempo where ano_mes = '2022-07'")
+    assert "Censo" in um(con, """select observacao from dw.meta_publicacao_mes
+                                 where fonte = 'CENSO' and ano_mes = '2022-07'""")
     por_distrito = dict(con.execute("""
         select d.distrito, sum(p.qtd_pessoas) from dw.fato_populacao p
         join dw.dim_territorio d using (chave_territorio) join dw.dim_faixa_etaria f using (chave_faixa_etaria)
@@ -255,7 +279,7 @@ def test_ano_com_idade_so_pelo_ano_de_nascimento_ganha_observacao(dados_sintetic
     cfg = Configuracao(dir_dados=dados_sinteticos, log=lambda *_: None)
     carregar.carregar_tudo(cfg)
     con = duckdb.connect(str(cfg.banco), read_only=True)
-    obs = con.execute("SELECT observacao FROM dw.dim_ano_letivo WHERE ano = 2020").fetchone()[0]
+    obs = con.execute("SELECT observacao FROM dw.meta_microdado_ano WHERE ano = 2020").fetchone()[0]
     con.close()
     assert "100.0% das idades estimadas só pelo ano de nascimento" in obs
 

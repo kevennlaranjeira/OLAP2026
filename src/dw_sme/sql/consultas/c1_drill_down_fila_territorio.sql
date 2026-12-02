@@ -5,8 +5,8 @@
 -- justificativa: A DRE é a instância que administra a rede; o distrito é a menor unidade em que a fila é publicada, e por isso a mais fina para localizar onde falta vaga. A consulta parte do total do município, desce para a DRE e depois para o distrito, seguindo a hierarquia distrito ≤ DRE ≤ município da dimensão Território. Essa hierarquia não existe na planilha de fila, que só traz o distrito: ela vem da integração com o microdado (DRE predominante de cada distrito).
 -- fatos: fato_fila
 WITH referencia AS (
-    -- a fila é estoque: usa-se um único mês, nunca a soma de meses
-    SELECT max(chave_tempo) AS chave_tempo FROM dw.dim_tempo WHERE fila_publicada
+    -- a fila é estoque: usa-se um único mês, nunca a soma de meses; o mês publicado é o que tem linhas no fato
+    SELECT max(chave_tempo) AS chave_tempo FROM dw.fato_fila
 )
 SELECT
     CASE
