@@ -44,39 +44,63 @@
 \centering
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=125, title={Por DRE},
+\begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=125,
+             title={Fila de creche por DRE (dez/2024)},
              yticklabels from table={graficos/c1-dre.csv}{rotulo}]
 \addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-dre.csv};
+\addplot[fill=graf2, draw=none, nodes near coords={}] coordinates {(103,12)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=30, title={Distritos da DRE Ipiranga},
+\begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=30,
+             title={Distritos da DRE Ipiranga},
              yticklabels from table={graficos/c1-distritos.csv}{rotulo}]
 \addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-distritos.csv};
+\addplot[fill=graf2, draw=none, nodes near coords={}] coordinates {(22,15)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
-\caption{Consulta C1 (drill-down): crianças na fila por vaga em creche em dezembro de 2024, último mês publicado, por DRE (à esquerda) e nos distritos da DRE Ipiranga, a de maior fila (à direita). Fonte: fato Fila. Discutida na seção~\ref{sec:consultas}.}
+\caption{Consulta C1 (drill-down): DRE Ipiranga concentra quase 20\% das 528 crianças na fila por vaga em creche em dezembro de 2024, último mês publicado, por DRE (à esquerda) e nos distritos da DRE líder (à direita). Fonte: fato Fila. Discutida na seção~\ref{sec:consultas}.}
 \label{fig:c1}
 \end{figure}
 
 \begin{figure}[H]
 \centering
+\begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[base, anos, width=13cm, height=6.2cm, ymin=0, ymax=1000, ymajorgrids,
-             ylabel={matrículas (milhares)},
-             legend style={at={(0.5,1.03)}, anchor=south}, legend columns=3]
-\addplot[graf1, thick, mark=*, mark size=1.6pt] table[x=ano, y=infantil] {graficos/c2-niveis.csv};
-\addlegendentry{Educação Infantil}
-\addplot[graf2, thick, mark=square*, mark size=1.6pt] table[x=ano, y=fundamental] {graficos/c2-niveis.csv};
-\addlegendentry{Ensino Fundamental}
-\addplot[graf3, thick, mark=triangle*, mark size=2.2pt] table[x=ano, y=eja] {graficos/c2-niveis.csv};
-\addlegendentry{Educação de Jovens e Adultos}
+\begin{axis}[base, anos, scale only axis, width=5.3cm, height=5.2cm, ymin=0, ymax=550, ymajorgrids,
+             ylabel={matrículas (milhares)}, title={1. Detalhe por etapa de ensino},
+             legend style={at={(0.5,1.16)}, anchor=south, font=\scriptsize}, legend columns=2]
+\addplot[graf2, very thick, mark=*, mark size=1.4pt] table[x=ano, y=creche] {graficos/c2-etapas.csv};
+\addlegendentry{Creche}
+\addplot[graf1, thick, mark=square*, mark size=1.4pt] table[x=ano, y=pre] {graficos/c2-etapas.csv};
+\addlegendentry{Pré-escola}
+\addplot[black!75, thick, mark=diamond*, mark size=1.5pt] table[x=ano, y=fund_ini] {graficos/c2-etapas.csv};
+\addlegendentry{Fund. Iniciais}
+\addplot[graf1!55!black, dashed, thick] table[x=ano, y=fund_fin] {graficos/c2-etapas.csv};
+\addlegendentry{Fund. Finais}
+\addplot[graf3, thick, mark=triangle*, mark size=1.8pt] table[x=ano, y=eja_fin] {graficos/c2-etapas.csv};
+\addlegendentry{EJA Finais}
 \end{axis}
 \end{tikzpicture}
-\caption{Consulta C2 (roll-up): matrículas da rede municipal por nível de ensino, de 2015 a 2024, em milhares, obtidas pela subida da etapa para o nível. O Ensino Médio e a Educação Profissional, com no máximo 4.634 matrículas por ano, não são visíveis nessa escala e foram omitidos. Fonte: fato Matrícula. Discutida na seção~\ref{sec:consultas}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[base, anos, scale only axis, width=5.3cm, height=5.2cm, ymin=0, ymax=1000, ymajorgrids,
+             title={2. Consolidado por nível (roll-up)},
+             legend style={at={(0.5,1.16)}, anchor=south, font=\scriptsize}, legend columns=2]
+\addplot[graf2, very thick, mark=*, mark size=1.4pt] table[x=ano, y=infantil] {graficos/c2-niveis.csv};
+\addlegendentry{Ed. Infantil}
+\addplot[black!75, thick, mark=square*, mark size=1.4pt] table[x=ano, y=fundamental] {graficos/c2-niveis.csv};
+\addlegendentry{Fundamental}
+\addplot[graf3, thick, mark=triangle*, mark size=1.8pt] table[x=ano, y=eja] {graficos/c2-niveis.csv};
+\addlegendentry{EJA}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Consulta C2 (roll-up): matrículas em creche cresceram 48\% em dez anos, sustentando a Educação Infantil. Abertura por etapa (à esquerda) e consolidação por nível de ensino (à direita), de 2015 a 2024, em milhares. O Ensino Médio e a Educação Profissional, com no máximo 4.634 matrículas por ano, foram omitidos. Fonte: fato Matrícula. Discutida na seção~\ref{sec:consultas}.}
 \label{fig:c2}
 \end{figure}
 
@@ -178,17 +202,25 @@
 
 \begin{figure}[H]
 \centering
+\begin{minipage}[t]{0.48\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[barras, decimal=1, width=13cm, height=10cm, bar width=5pt, xmax=14,
-             xlabel={alunos por turma de creche em 30 de junho},
-             yticklabels from table={graficos/c8.csv}{rotulo}, enlarge y limits={abs=0.7},
-             legend style={at={(0.5,1.02)}, anchor=south}, legend columns=2]
-\addplot[fill=graf1, draw=none] table[x=inicio, y expr=\coordindex] {graficos/c8.csv};
-\addlegendentry{2019}
-\addplot[fill=graf2, draw=none] table[x=fim, y expr=\coordindex] {graficos/c8.csv};
-\addlegendentry{2024}
+\begin{axis}[barras, decimal=1, scale only axis, width=3.6cm, height=5.8cm, xmax=36,
+             title={Média por etapa no município (2024)},
+             yticklabels from table={graficos/c8-etapas.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=media, y expr=\coordindex] {graficos/c8-etapas.csv};
+\addplot[fill=graf2, draw=none, nodes near coords={}] coordinates {(11.0,0)};
 \end{axis}
 \end{tikzpicture}
-\caption{Consulta C8 (drill-down): alunos por turma de creche em funcionamento em 30 de junho, por DRE, em 2019 e em 2024; no município, 11,5 e 11,0. A média é recalculada em cada nível como a soma dos alunos dividida pela soma das turmas. Fonte: fato Ocupação de Turma. Discutida na seção~\ref{sec:consultas}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[barras, decimal=1, scale only axis, width=3.8cm, height=5.8cm, xmax=14,
+             title={Creche por DRE (jun/2024)},
+             yticklabels from table={graficos/c8.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=fim, y expr=\coordindex] {graficos/c8.csv};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Consulta C8 (drill-down): creches operam com média de 11,0 crianças por turma em junho de 2024 (frente a cerca de 29--31 nas demais etapas), variando de 10,1 a 11,4 entre as DREs. Fonte: fato Ocupação de Turma. Discutida na seção~\ref{sec:consultas}.}
 \label{fig:c8}
 \end{figure}
