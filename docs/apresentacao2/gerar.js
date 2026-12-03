@@ -211,8 +211,8 @@ function barrasH(s, itens, x, y, w, h, o = {}) {
   texto(s, "CrecheMap", 0.6, 1.7, 8, 1.3, { fonte: F.titulo, tam: 72, cor: COR.papel, ordem: 1 });
   texto(s, "Onde abrir a próxima vaga de creche, com os dados que a prefeitura já publica",
     0.6, 3.1, 7.2, 1.0, { tam: 24, cor: COR.claroNoite, entrelinha: 1.05, ordem: 2 });
-  texto(s, "Testado com os dados abertos de São Paulo. Pensado para São Carlos.", 0.6, 4.2, 8.0, 0.45,
-    { fonte: F.forte, tam: 17, cor: COR.tijoloNoite, ordem: 3 });
+  texto(s, "Testado com os dados abertos de São Paulo. Válido em São Carlos.", 0.6, 4.2, 8.0, 0.45,
+    { tam: 17, cor: COR.claroNoite, ordem: 3 });
   // mapa de pontos: uma mancha irregular, como a cidade vista de cima
   const [cx, cy, a, b] = [10.7, 3.15, 2.15, 2.35];
   for (let lin = 0; lin < 13; lin += 1) {
