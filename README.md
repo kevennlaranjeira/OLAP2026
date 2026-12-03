@@ -86,7 +86,7 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 | [03 Modelo dimensional](docs/03-modelo-dimensional.md) | grãos, dimensões, hierarquias, fatos, aditividade e a constelação |
 | [04 Integração e qualidade](docs/04-integracao-e-qualidade.md) | cada problema encontrado nos dados, com evidência e tratamento |
 | [05 Consultas](docs/05-consultas.md) | as oito consultas analíticas, com pergunta, justificativa e resultado |
-| [06 Decisões](docs/06-decisoes.md) | 27 decisões de projeto, com alternativa descartada e argumento |
+| [06 Decisões](docs/06-decisoes.md) | 29 decisões de projeto, com alternativa descartada e argumento |
 | [07 Como executar](docs/07-como-executar.md) | instalação, comandos, testes e problemas comuns |
 | [08 Pendências da entrega](docs/08-pendencias-da-entrega.md) | o que ainda falta a gente fazer antes de entregar e quem apresenta cada parte |
 | [09 Verificação da modelagem](docs/09-verificacao-da-modelagem.md) | como a modelagem foi conferida, o que foi corrigido e os pontos de atenção |

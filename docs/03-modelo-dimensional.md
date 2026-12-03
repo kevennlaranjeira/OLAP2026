@@ -103,7 +103,7 @@ Hierarquias: `dia ≤ mês ≤ trimestre ≤ semestre ≤ ano` e, em paralelo, `
 | `chave_ano_letivo` | chave artificial |
 | `ano` | ano letivo |
 
-A decisão de tirar os dois está registrada em [06 Decisões](06-decisoes.md) (D26) e ainda não foi aplicada ao banco: muda a carga do fato de matrícula e as verificações Q08 e Q10.
+A qualidade do código da escola e as limitações do microdado de cada ano saíram daqui para `meta_microdado_ano`, fora das estrelas (D26 e D28): descrevem o arquivo publicado para o ano, e não o ano letivo. A carga do fato de matrícula e as verificações Q08 e Q10 leem de lá.
 
 ### dim_territorio (grão: distrito)
 

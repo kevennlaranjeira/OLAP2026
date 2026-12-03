@@ -1,6 +1,6 @@
 # Decisões de projeto
 
-Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumento. D19 a D23 vieram quando incluímos o fato de turma e a população do Censo 2022; D24 a D27, do retorno da professora na apresentação do Projeto 1 (ver [13](13-correcoes.md)). As que dependem de medição citam o número que medimos.
+Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumento. D19 a D23 vieram quando incluímos o fato de turma e a população do Censo 2022; D24 a D29, do retorno da professora na apresentação do Projeto 1 e das anotações dela nos slides (ver [13](13-correcoes.md)). As que dependem de medição citam o número que medimos.
 
 ## D01. Tema: oferta, fila e desfecho na rede municipal de São Paulo
 
@@ -144,7 +144,7 @@ Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumen
 
 **Alternativas descartadas.** Subprefeitura em Território (a relação existe, mas a rede de educação é administrada pelas DREs, já presentes no modelo, e nenhuma consulta usa a subprefeitura); subdistrito do IBGE em Setor Censitário (em São Paulo é sempre 00, 96 subdistritos para 96 distritos); grupo etário como nível acima da faixa do IBGE (as faixas de 10 a 14 e de 15 a 19 atravessam os cortes de criança, adolescente e adulto); hierarquia geográfica dentro de `dim_escola` (quatro distritos têm escolas em duas DREs, então `distrito ≤ DRE` não vale ali).
 
-**Argumento.** Região e país são constantes no recorte de hoje, mas fecham a hierarquia geográfica e deixam o modelo pronto para receber outro município sem mudar de estrutura. Os cortes da faixa agregada (0 a 14, 15 a 29, 30 a 59, 60 ou mais) caem exatamente nas fronteiras das faixas quinquenais publicadas, que é o que a dependência funcional exige. Toda relação nova é conferida pela verificação Q13 a cada carga: são 30 relações, eram 23.
+**Argumento.** Região e país são constantes no recorte de hoje, mas fecham a hierarquia geográfica e deixam o modelo pronto para receber outro município sem mudar de estrutura. Os cortes da faixa agregada (0 a 14, 15 a 29, 30 a 59, 60 ou mais) caem exatamente nas fronteiras das faixas quinquenais publicadas, que é o que a dependência funcional exige. Toda relação nova é conferida a cada carga: a verificação Q13 confere 29 relações (eram 23), e a Q14 confere que Setor Censitário e Faixa Etária têm, nos níveis novos, os mesmos valores de Território e de Idade.
 
 ## D26. Atributos que descrevem a fonte saem das dimensões
 
@@ -154,7 +154,7 @@ Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumen
 
 **Ficam, com justificativa.** `origem_turno` (é parte da chave natural de `dim_turno`: tirar muda o grão da dimensão), `idade_estimada` (indicador de baixa cardinalidade do próprio aluno, que é o que a bugiganga agrupa), `codigo_sintetico` (propriedade da unidade escolar, sem a qual `cod_escola` não se lê) e `variavel_ibge` (única rastreabilidade das onze linhas do catálogo de faixas).
 
-**Argumento.** A fração coberta pela regra da DRE predominante é uma medida calculada na carga, não uma descrição do distrito; os outros quatro descrevem o arquivo publicado (o ano do microdado, a planilha do mês) ou o par escola × ano, não a linha da dimensão em que estavam. Tirar os dois de `dim_tempo` não perde informação: a ausência de planilha já é ausência de linhas no fato de fila.
+**Argumento.** A fração coberta pela regra da DRE predominante é uma medida calculada na carga, não uma descrição do distrito; os outros quatro descrevem o arquivo publicado (o microdado do ano, a planilha do mês), não a linha da dimensão em que estavam. A qualidade do código não descreve o par escola × ano: ela é medida uma vez por ano, para o arquivo inteiro (D28). Tirar os dois de `dim_tempo` não perde informação: a ausência de planilha já é ausência de linhas no fato de fila.
 
 ## D27. Ano Letivo continua dimensão própria
 
@@ -165,3 +165,21 @@ Anotamos cada decisão com o contexto, a alternativa que descartamos e o argumen
 **Alternativa descartada.** Papel de `dim_tempo` no nível ano.
 
 **Argumento.** A alternativa muda a chave de três fatos (Matrícula, Desfecho e Ocupação de Turma) e as junções das consultas C2 a C8, e não resolve nada a mais: o problema apontado é o atributo que não descreve a dimensão, e isso a D26 corrige. `dim_tempo` tem grão de mês; usá-la no nível ano misturaria grãos na mesma tabela. Ano Letivo já é o rollup encolhido de Data e de Tempo, conformado pelo atributo `ano`, exatamente o papel que a alternativa queria dar a ela, com o grão certo. Uma dimensão de dois atributos é pequena, mas é a mesma situação de `dim_etapa` e `dim_faixa_etaria`: o rollup encolhido existe para oferecer um grão conformado, não para ter muitos atributos.
+
+## D28. Qualidade do código da escola sem tabela ponte
+
+**Contexto.** A anotação "modelagem em ponte sobre qualidade da escola, provavelmente novo esquema", no esquema Matrícula, propôs ligar escola e ano por uma tabela ponte que guardasse a qualidade do código.
+
+**Decisão.** Sem ponte e sem esquema novo. A qualidade fica em `dw.meta_microdado_ano`, uma linha por ano (D26), e o que é de cada escola continua em `dim_escola`.
+
+**Alternativa descartada.** Tabela ponte escola × ano com a qualidade do código.
+
+**Argumento.** A qualidade é medida uma vez por ano, para o arquivo inteiro: `avaliar_codigos` (`transformacao/escolas.py`) classifica o ano como CORROMPIDO quando há código em notação científica ou um mesmo código para escolas diferentes, CONFIAVEL quando todo código é numérico, tem até 8 dígitos e identifica uma única escola, e CONSISTENTE_NO_ANO nos demais casos. Todas as escolas de um ano têm o mesmo valor, então não existe relação muitos-para-muitos entre escola e ano para uma ponte resolver. O que varia por escola é o vínculo do código (publicado, recuperado pelo nome, tipo e distrito, ou sintético), e ele já está em `dim_escola` (`codigo_sintetico`), que guarda uma versão por período (tipo 2), com `ano_inicio` e `ano_fim`.
+
+## D29. Grão mantido em todos os esquemas
+
+**Contexto.** A anotação "manter a granularidade em todos os esquemas".
+
+**Decisão.** Nenhuma correção mudou o grão de um fato. O grão de cada esquema está escrito no DDL (`02_fatos.sql`) e na legenda de cada figura do apêndice A do relatório do Projeto 2.
+
+**Argumento.** Matrícula: um vínculo aluno-turma em um ano letivo. Fila: distrito × etapa × mês de referência. Desfecho: escola (versão) × série × ano letivo. Ocupação de Turma: uma turma em um ano letivo. População: setor censitário × faixa etária × data do Censo. As três dimensões de tempo mantêm cada uma o seu grão (dia em Data, mês em Tempo, ano em Ano Letivo) e se conformam pelo atributo `ano`; por isso Ano Letivo não virou Tempo no nível ano (D27). Os níveis novos (D25) e os atributos retirados (D26) não mudam o grão de nenhuma dimensão, e `origem_turno`, cuja retirada mudaria o grão de Turno, ficou.

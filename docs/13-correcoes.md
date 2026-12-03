@@ -1,6 +1,6 @@
 # Modelagem e correções do Projeto 1
 
-O registro das correções do Projeto 1 para o Projeto 2: as quatro respostas ao retorno da professora, a tabela de medidas (1), a decisão sobre cada atributo em revisão e sobre o Ano Letivo (2), a lista fechada de hierarquias (3) e a especificação das mudanças no banco (4).
+O registro das correções do Projeto 1 para o Projeto 2: as quatro respostas ao retorno da professora, a tabela de medidas (1), a decisão sobre cada atributo revisto e sobre o Ano Letivo (2), a lista fechada de hierarquias (3), a especificação das mudanças no banco (4) e a resposta às anotações da professora nos slides.
 
 As decisões com número (D24 em diante) ficam em [06 Decisões](06-decisoes.md); aqui está o trabalho que levou a elas.
 
@@ -112,8 +112,22 @@ Uma linha por mudança. Todas estão aplicadas no DDL, na carga, nas verificaç�
 
 As quatro remoções atingiram, no mesmo passo: `carregar.py`, as verificações Q07, Q08 e Q10, as consultas C1, C5 e C7, as caixas dos esquemas (`estrela-fila`, `estrela-populacao`, `estrela-matricula`, `estrela-desfecho`, `estrela-turma` e `constelacao`), o relatório e este documento. A Q14 ganhou três regras para os atributos repetidos em duas dimensões: bimestre, trimestre e semestre entre Data e Tempo; faixa agregada entre Idade e Faixa Etária; município, UF, região e país entre Setor Censitário e Território. O teste `tests/test_modelo.py` cobra que desenho, DDL, relatório e documentação contem a mesma história, então ele mostra o que ficou para trás.
 
-## O que conferir na próxima carga
+## Anotações da professora nos slides do Projeto 1
 
-1. `dw-sme verificar` com os dados reais: Q13 confere 29 relações (eram 23) e Q14 confere 11 regras (eram 8), todas OK.
-2. `dim_territorio` tem 97 linhas com `regiao = 'SUDESTE'` e `pais = 'BRASIL'`, e `meta_dre_distrito` tem uma linha por distrito.
-3. Nenhuma consulta soma `qtd_matriculas_ativas_junho` ou `qtd_turmas_ativas_junho` entre anos.
+Além dos quatro comentários do e-mail, a professora deixou cinco anotações nos slides. A resposta de cada uma:
+
+| Anotação | Resposta | Onde |
+|---|---|---|
+| Matrícula: "modelagem em ponte sobre qualidade da escola, provavelmente novo esquema" | sem ponte: a qualidade do código é medida uma vez por ano, para o arquivo inteiro, e foi para `meta_microdado_ano`; o que é de cada escola (código sintético) está em `dim_escola` | D28; seção 2 do relatório do Projeto 2 |
+| "ano letivo atrelado ao início e fim, desnecessário, propor solução para todos os esquemas" | Ano Letivo continua dimensão própria, só com o ano, como rollup encolhido de Data e de Tempo | D27; seção 2 |
+| "fila publicada não é atributo do tempo" | `fila_publicada` saiu de Tempo: o mês publicado é o que tem linhas no fato | D26; seção 2 |
+| "manter a granularidade em todos os esquemas" | nenhuma correção mudou o grão; o grão de cada esquema está no DDL e na legenda de cada figura | D29; seção 2 e apêndice A |
+| ETL: "dois gráficos: um geral e uma ampliação" | visão geral no nível de contêineres do C4 e ampliação no nível de componentes | seção 3 e apêndice B do relatório do Projeto 2 |
+
+## Conferido na carga real
+
+Na carga de 1º de dezembro (relatório de qualidade em `docs/relatorios/qualidade.md`) e de novo na de 2 de dezembro, com o mesmo resultado:
+
+1. `dw-sme verificar` com os dados reais: Q13 confere 29 relações (eram 23) e Q14 confere 11 regras (eram 8), todas OK; nenhuma das 14 verificações falha, e os cinco alertas (Q05, Q06, Q07, Q10 e Q12) são os de antes.
+2. `dim_territorio` tem 97 linhas com `regiao = 'SUDESTE'` e `pais = 'BRASIL'`, e `meta_dre_distrito` tem uma linha para cada um dos 96 distritos.
+3. Nenhuma consulta soma `qtd_matriculas_ativas_junho` ou `qtd_turmas_ativas_junho` entre anos (teste `test_consulta_com_medida_de_junho_agrupa_por_ano`), e os CSV das oito consultas são idênticos aos da carga de 22 de outubro.

@@ -10,35 +10,35 @@
 \begin{figure}[htbp]
 \centering
 \resizebox{0.86\linewidth}{!}{\input{esquemas/estrela-matricula}}
-\caption{Esquema estrela Matrícula. Novos: bimestre em Data, região e país em Território, período do dia em Turno, faixa agregada em Idade. A participação da DRE saiu de Território.}
+\caption{Esquema estrela Matrícula. Grão: um vínculo entre aluno e turma em um ano letivo. Novos: bimestre em Data, região e país em Território, período do dia em Turno, faixa agregada em Idade. A participação da DRE saiu de Território, e a qualidade do código da escola e as limitações do microdado saíram de Ano Letivo.}
 \label{fig:estrela-matricula}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \resizebox{0.66\linewidth}{!}{\input{esquemas/estrela-turma}}
-\caption{Esquema estrela Ocupação de Turma. As duas medidas de 30 de junho passaram a semiaditivas.}
+\caption{Esquema estrela Ocupação de Turma. Grão: uma turma em um ano letivo. As duas medidas de 30 de junho passaram a semiaditivas, e Ano Letivo passou a ter apenas o ano.}
 \label{fig:estrela-turma}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \resizebox{0.66\linewidth}{!}{\input{esquemas/estrela-desfecho}}
-\caption{Esquema estrela Desfecho.}
+\caption{Esquema estrela Desfecho. Grão: uma escola, uma série e um ano letivo. Ano Letivo passou a ter apenas o ano.}
 \label{fig:estrela-desfecho}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \resizebox{0.62\linewidth}{!}{\input{esquemas/estrela-fila}}
-\caption{Esquema estrela Fila por vaga. Os dois atributos da publicação da fila continuam em Tempo até a próxima carga.}
+\caption{Esquema estrela Fila por vaga. Grão: um distrito, uma etapa e um mês de referência. Os dois atributos da publicação da fila saíram de Tempo para a tabela de metadados \cod{meta_publicacao_mes}.}
 \label{fig:estrela-fila}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \resizebox{0.62\linewidth}{!}{\input{esquemas/estrela-populacao}}
-\caption{Esquema estrela População residente. Novos: região e país em Setor Censitário, faixa agregada em Faixa Etária.}
+\caption{Esquema estrela População residente. Grão: um setor censitário e uma faixa etária na data de referência do Censo 2022. Novos: região e país em Setor Censitário, faixa agregada em Faixa Etária.}
 \label{fig:estrela-populacao}
 \end{figure}
 
