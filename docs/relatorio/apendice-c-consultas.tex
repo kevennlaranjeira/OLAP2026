@@ -139,7 +139,7 @@
 \centering
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[barras, decimal=1, scale only axis, width=3.9cm, height=5.4cm, xmax=19,
+\begin{axis}[barras, decimal=1, scale only axis, width=3.4cm, height=5.4cm, xmax=19,
              title={Fila por mil matrículas de creche},
              yticklabels from table={graficos/c6.csv}{rotulo}]
 \addplot[fill=graf1, draw=none] table[x=filapormil, y expr=\coordindex] {graficos/c6.csv};
@@ -148,7 +148,7 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[barras, decimal=2, scale only axis, width=3.9cm, height=5.4cm, xmax=1,
+\begin{axis}[barras, decimal=2, scale only axis, width=3.4cm, height=5.4cm, xmax=1,
              title={Abandono no ensino fundamental (\%)},
              yticklabels from table={graficos/c6.csv}{rotulo}]
 \addplot[fill=graf2, draw=none] table[x=abandono, y expr=\coordindex] {graficos/c6.csv};
