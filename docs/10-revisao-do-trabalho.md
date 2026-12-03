@@ -6,8 +6,8 @@ Revisão de ponta a ponta do repositório: código, processo, documentação, re
 
 | Frente | Como | Resultado |
 |---|---|---|
-| Testes e lint | `pytest` (537 testes) e `ruff`, a cada push no GitHub, com Python 3.11 e 3.13 | todos passam; cobertura de 99% |
-| Coerência entre documentos | [tests/test_coerencia.py](../tests/test_coerencia.py), 56 testes | contagens, consultas, integrantes, links, textos pendentes, hierarquias e números iguais em README, docs/, relatório e nas duas versões da apresentação (`.pptx` e HTML); o PDF com uma página por slide; o tempo combinado de cada bloco |
+| Testes e lint | `pytest` (535 testes) e `ruff`, a cada push no GitHub, com Python 3.11 e 3.13 | todos passam; cobertura de 99% |
+| Coerência entre documentos | [tests/test_coerencia.py](../tests/test_coerencia.py), 54 testes | contagens, consultas, integrantes, links, textos pendentes, hierarquias e números iguais em README, docs/, relatório e nas duas versões da apresentação (`.pptx` e HTML); o PDF com uma página por slide; o tempo combinado de cada bloco |
 | Modelo dimensional | [tests/test_modelo.py](../tests/test_modelo.py), 22 testes, e as verificações Q13 e Q14 | ver [09](09-verificacao-da-modelagem.md) |
 | Funcionamento | [tests/test_funcionamento.py](../tests/test_funcionamento.py), 14 testes | recarga sem duplicar; `verificar` e `tudo` saem com 1 em FALHA; 72.900 matrículas sintéticas conservam as contagens entre os fatos; consultas iguais quando repetidas e quando o dado entra em outra ordem; caminho com apóstrofo; carga que falha no meio preserva o banco anterior |
 | Checagem de tipos | `pyright` | nenhum erro de tipo real; os avisos restantes vêm dos stubs do pandas e do DuckDB (ver [07](07-como-executar.md)) |

@@ -49,7 +49,7 @@ O que cada enunciado pede, onde está cada item e quem apresenta cada bloco est�
 | Volume | 13,4 milhões de matrículas, 551 mil turmas, 44 meses de fila × 96 distritos × 8 etapas, 26.889 setores censitários com 11,4 milhões de moradores |
 | Modelo | constelação com 5 tabelas de fatos e 14 dimensões |
 | Banco | DuckDB, um arquivo de ~335 MB, carregado em ~3,5 minutos |
-| Testes | 537 testes unitários, de integração e de funcionamento (22 conferem a modelagem, 56 a coerência entre código, documentos, slides e imagens, 14 o uso pela linha de comando e em volume), cobertura de 99%, sem depender de internet nem dos dados reais |
+| Testes | 535 testes unitários, de integração e de funcionamento (22 conferem a modelagem, 54 a coerência entre código, documentos, slides e imagens, 14 o uso pela linha de comando e em volume), cobertura de 99%, sem depender de internet nem dos dados reais |
 | Consultas | dois drill-down, um roll-up, slice and dice, pivot e três drill-across |
 
 ## O que os dados mostram
@@ -103,7 +103,6 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 | [09 Verificação da modelagem](docs/09-verificacao-da-modelagem.md) | como a modelagem foi conferida, o que foi corrigido e os pontos de atenção |
 | [10 Revisão do trabalho](docs/10-revisao-do-trabalho.md) | revisão de ponta a ponta: código, processo, documentos, slides e imagens, com os erros encontrados e corrigidos |
 | [11 Como colaborar](docs/11-como-colaborar.md) | acesso ao repositório, onde fica o texto-fonte de cada relatório, como sugerir mudanças, editar o relatório e os slides, testar e enviar pelo GitHub |
-| [12 Perguntas frequentes](docs/12-perguntas-frequentes.md) | o trabalho em um minuto, os números principais e as respostas às perguntas mais comuns sobre o modelo e os resultados |
 | [13 Modelagem e correções](docs/13-correcoes.md) | as quatro respostas ao retorno da professora: medidas, atributos de cada dimensão, hierarquias fechadas e a especificação das mudanças no banco |
 
 ## Estrutura
