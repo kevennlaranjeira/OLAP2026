@@ -94,7 +94,7 @@ Uma linha por mudança. Todas estão aplicadas no DDL, na carga, nas verificaç�
 |---|---|---|---|---|---|
 | `dim_territorio` | `regiao` | criar | constante `SUDESTE` | hierarquia sobe até região | aplicada |
 | `dim_territorio` | `pais` | criar | constante `BRASIL` | topo da hierarquia | aplicada |
-| `dim_territorio` | `participacao_dre` | remover | — | vai para `meta_dre_distrito` | aplicada |
+| `dim_territorio` | `participacao_dre` | remover | não se aplica | vai para `meta_dre_distrito` | aplicada |
 | `dim_setor_censitario` | `regiao`, `pais` | criar | constantes, as mesmas de `dim_territorio` | conformidade do território | aplicada |
 | `dim_turno` | `periodo_dia` | criar | derivado da jornada (`normalizacao.periodo_dia`) | DIURNO, NOTURNO ou NAO INFORMADO | aplicada |
 | `dim_idade` | `faixa_agregada` | criar | derivado da idade (`idade.faixa_agregada`) | 0 a 14, 15 a 29, 30 a 59, 60 ou mais | aplicada |
@@ -103,10 +103,10 @@ Uma linha por mudança. Todas estão aplicadas no DDL, na carga, nas verificaç�
 | `dw.meta_dre_distrito` | tabela nova | criar | distrito, DRE predominante e fração, calculados na carga | metadados fora das estrelas; nenhum fato aponta para ela | aplicada |
 | `fato_turma` | `qtd_matriculas_ativas_junho` | reclassificar | não muda | comentário do DDL e relatório: semiaditiva | aplicada |
 | `fato_turma` | `qtd_turmas_ativas_junho` | reclassificar | não muda | idem | aplicada |
-| `dim_ano_letivo` | `qualidade_codigo_escola` | remover | — | vai para `meta_microdado_ano` (um valor por ano publicado); a carga do fato Matrícula e Q08 e Q10 leem de lá | aplicada |
-| `dim_ano_letivo` | `observacao` | remover | — | vai para `meta_microdado_ano`; Q10 lê de lá | aplicada |
-| `dim_tempo` | `fila_publicada` | remover | — | o mês publicado é o que tem linhas em `fato_fila`; Q07 e as consultas C1, C5 e C7 leem de lá | aplicada |
-| `dim_tempo` | `observacao` | remover | — | vai para `meta_publicacao_mes` (fonte FILA, notas do rodapé; fonte CENSO, data de referência) | aplicada |
+| `dim_ano_letivo` | `qualidade_codigo_escola` | remover | não se aplica | vai para `meta_microdado_ano` (um valor por ano publicado); a carga do fato Matrícula e Q08 e Q10 leem de lá | aplicada |
+| `dim_ano_letivo` | `observacao` | remover | não se aplica | vai para `meta_microdado_ano`; Q10 lê de lá | aplicada |
+| `dim_tempo` | `fila_publicada` | remover | não se aplica | o mês publicado é o que tem linhas em `fato_fila`; Q07 e as consultas C1, C5 e C7 leem de lá | aplicada |
+| `dim_tempo` | `observacao` | remover | não se aplica | vai para `meta_publicacao_mes` (fonte FILA, notas do rodapé; fonte CENSO, data de referência) | aplicada |
 | `dw.meta_microdado_ano` | tabela nova | criar | ano, qualidade do código da escola e observação, calculados na carga | metadados fora das estrelas | aplicada |
 | `dw.meta_publicacao_mes` | tabela nova | criar | fonte, mês e nota técnica | metadados fora das estrelas | aplicada |
 

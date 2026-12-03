@@ -1,7 +1,7 @@
 """Conferências sobre o banco carregado com os dados reais (data/dw/dw_sme.duckdb).
 
 Os outros testes usam dados sintéticos e rodam em qualquer lugar. Estes conferem o resultado da carga real contra
-a linha de base registrada (T1 do Projeto 2) e são pulados quando o banco não existe, como no CI:
+a linha de base registrada no Projeto 2 e são pulados quando o banco não existe, como no CI:
 
     python -m dw_sme tudo
     python -m pytest -m dados_reais

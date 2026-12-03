@@ -125,7 +125,7 @@ def test_vinte_e_oito_slides_em_quatro_blocos():
     with zipfile.ZipFile(SLIDES) as z:
         slides = [n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]
     assert len(slides) == 28
-    assert "28 slides" in ler(DOCS / "08-pendencias-da-entrega.md")
+    assert "28 slides" in ler(DOCS / "08-entregas.md")
     notas = " ".join(notas_dos_slides())
     for bloco in range(1, 5):
         assert f"(bloco {bloco} de 4)" in notas
@@ -147,7 +147,7 @@ TEMPO_COMBINADO = {1: 7.0, 2: 5.0, 3: 5.0, 4: 5.0}
 
 def test_cada_integrante_apresenta_no_tempo_combinado():
     """Enunciado: todos apresentam, com tempo homogêneo. Os blocos 2 a 4 têm 5 minutos; o bloco 1 tem 2 a mais porque
-    abre a apresentação e vende a proposta, escolha registrada em docs/08 com o que fazer se a professora segurar os 20."""
+    abre a apresentação e vende a proposta, escolha registrada em docs/08."""
     tempos = {}
     for nota in notas_dos_slides():
         achado = re.search(r"Apresenta: ([^(]+) \(bloco (\d) de 4\)\. Tempo previsto: ([\d,]+) min", nota)
@@ -156,7 +156,7 @@ def test_cada_integrante_apresenta_no_tempo_combinado():
         assert nome == INTEGRANTES[bloco - 1][0]
         tempos[bloco] = tempos.get(bloco, 0) + minutos
     assert tempos == TEMPO_COMBINADO, f"tempos por integrante: {tempos}"
-    assert "7 minutos" in ler(DOCS / "08-pendencias-da-entrega.md")
+    assert "7 minutos" in ler(DOCS / "08-entregas.md")
 
 
 # ----------------------------------------------------------------------------- versão em HTML
