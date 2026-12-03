@@ -41,7 +41,7 @@ Os números do relatório, da documentação e dos slides vêm da carga com os d
 
 ## Projeto 2
 
-O Projeto 2 pede o pitch para gestores municipais (15 minutos de apresentação e 25 de perguntas), o relatório com até 7 páginas sem capa e índice, com as figuras no apêndice, e o documento do Projeto 1 corrigido, entregue junto. O retorno da apresentação de 29 de outubro e a resposta a cada ponto estão em [13 Modelagem e correções](13-correcoes.md).
+O Projeto 2 pede o pitch para gestores municipais (15 minutos de apresentação e 25 de perguntas), o relatório com até 7 páginas sem capa e índice, com as figuras no apêndice, e o documento do Projeto 1 corrigido, entregue junto. A entrega é na quinta-feira, 3 de dezembro de 2026, e a apresentação, na sexta-feira, 4 de dezembro. O retorno da apresentação de 29 de outubro e a resposta a cada ponto estão em [13 Modelagem e correções](13-correcoes.md).
 
 | Item | Onde está | Situação |
 |---|---|---|
@@ -51,7 +51,7 @@ O Projeto 2 pede o pitch para gestores municipais (15 minutos de apresentação 
 | Seção 3: ETL | [relatorio/secao-c-etl.tex](relatorio/secao-c-etl.tex) | pronta |
 | Seção 4: pipeline em C4 (contexto, contêineres e componentes) e tecnologias | [relatorio/relatorio-projeto2.tex](relatorio/relatorio-projeto2.tex) e [relatorio/secao-d-componentes.tex](relatorio/secao-d-componentes.tex), com as figuras no apêndice B | pronta |
 | Seção 5: consultas, com a operação de cada uma | [relatorio/secao-e-consultas.tex](relatorio/secao-e-consultas.tex), com um gráfico por consulta no apêndice C | pronta |
-| PDF do relatório do Projeto 2 | [relatorio/relatorio-projeto2.pdf](relatorio/relatorio-projeto2.pdf) | gerado em 2 de dezembro: corpo nas páginas 2 a 8 (7 páginas, sem capa e índice), 19 páginas com o apêndice |
+| PDF do relatório do Projeto 2 | [relatorio/relatorio-projeto2.pdf](relatorio/relatorio-projeto2.pdf) | pronto, com a data de entrega na capa (3 de dezembro): corpo nas páginas 2 a 8 (7 páginas, sem capa e índice), 19 páginas com o apêndice |
 | Projeto 1 corrigido | [relatorio/relatorio-projeto1.pdf](relatorio/relatorio-projeto1.pdf), gerado de [relatorio-projeto1.tex](relatorio/relatorio-projeto1.tex) | gerado em 2 de dezembro, com as correções (27 páginas) |
 | Pitch | [apresentacao2/](apresentacao2/), 15 slides em quatro blocos de 3 min 45 s | pronto; os números continuam valendo, porque as consultas deram o mesmo resultado na recarga |
 | Banco de perguntas para os 25 minutos | fora do repositório, com o Kevenn | atualizado em 2 de dezembro |
@@ -60,8 +60,8 @@ As imagens de [modelagem/](modelagem/) e os slides do Projeto 1 (pptx, HTML e PD
 
 ## O que ainda falta a gente fazer no Projeto 2
 
-1. **Ensaiar o pitch** com cronômetro e 10 minutos de perguntas sorteadas do banco.
-2. **Entregar** no local definido pela disciplina e deixar o comprovante no grupo.
+1. **Entregar** na quinta-feira, 3 de dezembro, no local definido pela disciplina, e deixar o comprovante no grupo.
+2. **Ensaiar o pitch** antes da apresentação de sexta-feira, 4 de dezembro, com cronômetro e 10 minutos de perguntas sorteadas do banco.
 
 ## Regenerar a apresentação
 
