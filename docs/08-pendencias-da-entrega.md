@@ -60,7 +60,7 @@ O Projeto 2 pede o pitch para gestores municipais (15 minutos de apresentação 
 
 1. **Gerar o PDF do relatório do Projeto 2** e conferir se o texto, sem a capa e o índice, não passa de 7 páginas.
 2. **Gerar o PDF do Projeto 1 corrigido.** O `.tex` foi atualizado nos PRs #21 e #22, mas o PDF é de 28 de novembro.
-3. **Gerar de novo as imagens de [modelagem/](modelagem/)**, se os slides do Projeto 1 tiverem de mostrar os esquemas corrigidos. Os PNG e o PDF são de 8 de outubro, e os testes de coerência exigem que o pptx e o HTML do Projeto 1 usem as mesmas imagens, então os três são gerados juntos.
+3. **Gerar de novo as imagens de [modelagem/](modelagem/) e os slides do Projeto 1.** Os PNG e o PDF são de 8 de outubro, e os testes de coerência exigem que o pptx e o HTML do Projeto 1 usem as mesmas imagens, então tudo é gerado junto. O texto dos slides do Projeto 1 já foi corrigido no `gerar.js` e no HTML: Ocupação de Turma com as medidas de junho semiaditivas e Território e Setor Censitário até região e país. A ordem é: `xelatex figuras.tex` e `pdftoppm -r 300` em `modelagem/`, `latexmk -xelatex modelagem.tex`, `node apresentacao/gerar.js`, `python apresentacao/embutir_figuras.py` e o PDF impresso do HTML com `?imprimir`.
 4. **Ensaiar o pitch** com cronômetro e 10 minutos de perguntas sorteadas do banco.
 5. **Entregar** no local definido pela disciplina e deixar o comprovante no grupo.
 

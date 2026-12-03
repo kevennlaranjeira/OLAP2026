@@ -15,7 +15,7 @@
 \section{Novos esquemas estrela e as mudanças da modelagem}
 \label{sec:esquemas-novos}
 
-O retorno da professora na apresentação do Projeto 1 incluiu quatro comentários sobre a modelagem. Esta seção registra as alterações feitas em cada um, as que não foram feitas e a justificativa; os esquemas redesenhados estão no Apêndice~\ref{ap:esquemas}. Os atributos acrescentados estão destacados em \textcolor{ambar}{âmbar}. Nas hierarquias, $A \leq B$ indica que cada valor de $A$ pertence a um único valor de $B$, e UF é a unidade da federação.
+O retorno da professora na apresentação do Projeto 1 incluiu quatro comentários sobre a modelagem. Esta seção está dividida em três partes: as alterações feitas e não feitas em cada comentário, com a justificativa e a resposta às anotações dos slides; a aditividade e a função de agregação de cada medida; e as hierarquias de cada dimensão. Os esquemas redesenhados estão no Apêndice~\ref{ap:esquemas}. Os atributos acrescentados estão destacados em \textcolor{ambar}{âmbar}. Nas hierarquias, $A \leq B$ indica que cada valor de $A$ pertence a um único valor de $B$, e UF é a unidade da federação.
 
 \subsection{Alterações feitas e não feitas}
 
@@ -42,7 +42,7 @@ O retorno da professora na apresentação do Projeto 1 incluiu quatro comentári
 \midrule
 ``Falta uma visão global da constelação de fatos, com as tabelas de dimensão completas.''
 & A constelação foi redesenhada com as cinco tabelas de fatos e as catorze dimensões, cada uma com nome, chave primária e atributos, e com o atributo de conformidade escrito em cada rollup encolhido
-& A notação continua a do artigo da disciplina, a mesma do Projeto 1: caixa por tabela, borda mais grossa no fato, (PK) e (FK) marcados, rollup encolhido em linha tracejada \\
+& A notação continua a do artigo da disciplina~\cite{ciferri-saude}, a mesma do Projeto 1: caixa por tabela, borda mais grossa no fato, (PK) e (FK) marcados, rollup encolhido em linha tracejada \\
 \end{longtable}
 }
 
@@ -87,4 +87,4 @@ População & quantidade de pessoas & semiaditiva & SOMA em Setor Censitário, T
 \item Ano Letivo, Perfil do Aluno, Deficiência e Situação da Matrícula: sem hierarquia
 \end{itemize}
 
-A constelação com tudo isso está na Figura~\ref{fig:constelacao-nova}, em paisagem, e os cinco esquemas estrela estão nas Figuras~\ref{fig:estrela-matricula} a~\ref{fig:estrela-populacao}, todas no Apêndice~\ref{ap:esquemas}. A cada carga, a verificação Q13 confere que as 29 relações declaradas são dependências funcionais nos dados: nenhum membro de $A$ pertence a mais de um membro de $B$. As relações de Setor Censitário acima do distrito e a de Faixa Etária são conferidas pela verificação Q14, que exige nessas dimensões os mesmos valores de Território e de Idade.
+A constelação com tudo isso está na Figura~\ref{fig:constelacao-nova}, em paisagem, e os esquemas estrela Matrícula, Ocupação de Turma, Desfecho, Fila e População estão nas Figuras~\ref{fig:estrela-matricula}, \ref{fig:estrela-turma}, \ref{fig:estrela-desfecho}, \ref{fig:estrela-fila} e~\ref{fig:estrela-populacao}, todas no Apêndice~\ref{ap:esquemas}. A cada carga, a verificação Q13 confere que as 29 relações declaradas são dependências funcionais nos dados: nenhum membro de $A$ pertence a mais de um membro de $B$. As relações de Setor Censitário acima do distrito e a de Faixa Etária são conferidas pela verificação Q14, que exige nessas dimensões os mesmos valores de Território e de Idade.
