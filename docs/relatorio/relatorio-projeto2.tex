@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+
+% Relatório do Projeto 2 (segundo trabalho prático). Regra da professora: até 7 páginas,
+% sem contar a capa e o índice; as figuras (esquemas, constelação, pipeline e gráficos das
+% consultas) ficam no apêndice, e o texto diz explicitamente qual figura discute.
+% Orçamento: (1) motivação 0,5; (2) esquemas 2,3; (3) ETL 1,2; (4) pipeline 1,2; (5) consultas 1,2;
+% referências 0,4. Total: 6,8 páginas.
+
+\usepackage{fontspec}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,positioning,calc,fit,backgrounds,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotstableset{col sep=comma}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+\usepackage{underscore}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SCC0245 Processamento Analítico de Dados}
+\fancyhead[R]{\small Segundo Trabalho Prático}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\cod}[1]{\texttt{#1}}
+\newcommand{\hier}[1]{$#1$}
+
+% Espaço reservado para a parte de cada integrante, visível no PDF até ser preenchido.
+\definecolor{ambarclaro}{HTML}{FFF4E0}
+\definecolor{ambarborda}{HTML}{F2A541}
+\newcommand{\apreencher}[2]{\par\medskip\noindent\fcolorbox{ambarborda}{ambarclaro}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\sloppy\small\textbf{A preencher por #1.} #2}}\par\medskip}
+
+\input{esquemas/estilo}
+\input{pipeline/c4-estilo}
+
+\begin{document}
+
+% ================================================================== CAPA
+\begin{titlepage}
+\centering
+{\large Universidade de São Paulo\\Instituto de Ciências Matemáticas e de Computação\\Departamento de Ciências de Computação\par}
+\vspace{1.6cm}
+{\large SCC0245 Processamento Analítico de Dados\par}
+{\normalsize Profa. Dra. Cristina Dutra de Aguiar\par}
+\vspace{2.4cm}
+{\LARGE\bfseries Segundo Trabalho Prático\par}
+\vspace{0.5cm}
+{\Large Rede Municipal Paulistana:\\oferta escolar e demanda não atendida\par}
+\vspace{0.3cm}
+{\normalsize Projeto temático: política pública municipal\par}
+\vspace{2.4cm}
+{\normalsize Grupo 7\par}
+\vspace{0.2cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Integrante} & \textbf{Nº USP} \\
+\midrule
+Kevenn Laranjeira de Oliveira & 18046529 \\
+Thiago Rodrigues Gouveia da Silva & 18066911 \\
+Daniel Afonso Borges dos Santos & 12608581 \\
+Luís Antônio Arruda Soares & 12559486 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.4cm}
+{\normalsize Cursos: Ciência de Dados, Ciência da Computação\\e Mestrado em Ciência da Computação\par}
+\vfill
+{\large São Carlos, 2 de dezembro de 2026\par}
+\end{titlepage}
+
+% ================================================================== ÍNDICE
+\tableofcontents
+\clearpage
+
+% ================================================================== 1
+\section{Motivação}
+\label{sec:motivacao}
+
+A Rede Municipal de Ensino de São Paulo reduziu a fila de espera por vaga em creche de 124.741 crianças, em junho de 2015, para 3.633 crianças, em junho de 2024, uma redução de 97\%. A fila remanescente tem uma composição particular: 2.502 dessas crianças (69\%) aguardavam uma unidade específica, escolhida pela família, enquanto as outras 1.131 aceitavam qualquer unidade, e nenhuma dessas 1.131 aguardava havia mais de 30 dias. Desse modo, a questão central para a Secretaria Municipal de Educação (SME) e para as 13 Diretorias Regionais de Educação (DRE) deixou de ser a quantidade de vagas e passou a ser a localização da próxima vaga.
+
+Responder a essa questão requer o cruzamento de três bases públicas que não compartilham chaves nem formatos. A primeira é a fila de espera por distrito, publicada pela SME em sete formatos de planilha ao longo dos anos~\cite{sme-fila}. A segunda reúne os microdados de matrícula da SME, com 13,4 milhões de registros entre 2015 e 2024~\cite{sme-microdados}. A terceira é a população residente por setor censitário do Censo Demográfico 2022 do Instituto Brasileiro de Geografia e Estatística (IBGE)~\cite{ibge-agregados}. O cruzamento manual dessas bases está sujeito a erros. Em junho de 2022, por exemplo, 38.869 matrículas de creche pareciam ativas sem estar, porque transferências foram publicadas sem data de fim.
+
+O Projeto 2 implementa o data warehouse modelado no Projeto 1, com as correções da modelagem descritas na seção~\ref{sec:esquemas-novos}. A seção~\ref{sec:etl} descreve o processo de extração, transformação e carga (ETL, do inglês \emph{Extract, Transform, Load}); a seção~\ref{sec:pipeline}, o pipeline de implementação; e a seção~\ref{sec:consultas}, as consultas. As figuras dos esquemas, do pipeline e dos resultados das consultas estão no apêndice, e cada seção indica as figuras que discute.
+
+% ================================================================== 2
+\input{secao-b-esquemas}
+
+% ================================================================== 3
+\input{secao-c-etl}
+
+% ================================================================== 4
+\section{Pipeline de implementação}
+\label{sec:pipeline}
+
+O pipeline de implementação é descrito com o modelo C4~\cite{c4model}, que representa a arquitetura de um sistema em níveis de detalhe. O nome do modelo se refere aos seus quatro níveis (contexto, contêineres, componentes e código), e este relatório usa os três primeiros. O nível de contexto mostra o sistema entre as pessoas e os sistemas externos com que se relaciona. Um contêiner é uma aplicação ou um repositório de dados que compõe o sistema, e um componente é um módulo dentro de um contêiner. As figuras desta seção estão no Apêndice~\ref{ap:pipeline}: a Figura~\ref{fig:c4-contexto} situa o sistema, a Figura~\ref{fig:c4-conteineres} é a visão geral do fluxo de atividades e de dados, e a Figura~\ref{fig:c4-componentes} amplia o contêiner da aplicação.
+
+\paragraph{Contexto.} O sistema, chamado Radar da Vaga na apresentação, é o data warehouse da rede municipal, com cinco tabelas de fatos e catorze dimensões. Ele obtém os dados de dois sistemas externos. O primeiro é o Portal de Dados Abertos da Prefeitura de São Paulo, acessado pela API da plataforma CKAN~\cite{sme-microdados,sme-fila}. O segundo é o servidor de arquivos do IBGE, que publica os Agregados por Setores Censitários do Censo 2022~\cite{ibge-agregados}. O gestor da SME ou de uma DRE consulta os resultados, e o grupo executa e mantém o pipeline (Figura~\ref{fig:c4-contexto}).
+
+\paragraph{Contêineres e fluxo.} A aplicação de linha de comando é escrita em Python e executada pelo comando \cod{python -m dw_sme tudo}. Ela realiza cinco etapas em sequência, e cada etapa grava o seu resultado em um contêiner de dados (Figura~\ref{fig:c4-conteineres}):
+\begin{enumerate}
+\item \textbf{baixar:} os arquivos das duas fontes são gravados em \cod{data/raw}, e um manifesto registra o SHA-256 de cada arquivo, o que evita uma nova transferência de um arquivo íntegro;
+\item \textbf{preparar:} os arquivos CSV são convertidos para o formato colunar Parquet, com todas as colunas como texto; cerca de 8~GB de CSV resultam em cerca de 420~MB de Parquet;
+\item \textbf{carregar:} a área de preparação, um arquivo temporário do sistema gerenciador de banco de dados DuckDB, harmoniza os valores. As dimensões e os fatos são gravados no data warehouse (\cod{data/dw/dw_sme.duckdb}, com cerca de 335~MB), e a área de preparação é apagada ao fim da carga, que dura de 3 a 4 minutos;
+\item \textbf{verificar:} as 14 verificações de qualidade são executadas sobre o data warehouse e gravam um relatório;
+\item \textbf{consultar:} as oito consultas da seção~\ref{sec:consultas} gravam um arquivo CSV cada uma, em 0,42 segundo no total.
+\end{enumerate}
+Os arquivos CSV das consultas alimentam os gráficos do Apêndice~\ref{ap:consultas}, este relatório e os slides da apresentação. O serviço de integração contínua GitHub Actions executa os testes automatizados e compila este relatório a cada envio ao repositório.
+
+\input{secao-d-componentes}
+
+% ================================================================== 5
+\input{secao-e-consultas}
+
+% ================================================================== REFERÊNCIAS
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{Referências}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{ciferri-saude} C. D. A. Ciferri, R. R. Ciferri, R. J. Ogata, A. M. P. Lima e A. J. M. Traina. \emph{Data Warehousing na Saúde: Melhorando a Tomada de Decisão Médico-Analítica}. Artigo disponibilizado como material da disciplina SCC0245, ICMC-USP.
+
+\bibitem{sme-microdados} Prefeitura de São Paulo, Secretaria Municipal de Educação. \emph{Microdados da Rede Municipal de Educação: Matrículas}. Portal de Dados Abertos da Prefeitura de São Paulo. \url{https://dados.prefeitura.sp.gov.br/dataset/microdados-matriculas}. Acesso em 1º out. 2026.
+
+\bibitem{sme-fila} Prefeitura de São Paulo, Secretaria Municipal de Educação. \emph{Demanda Registrada e Matrículas}. Portal de Dados Abertos da Prefeitura de São Paulo. \url{https://dados.prefeitura.sp.gov.br/dataset/demanda-e-matriculas}. Acesso em 1º out. 2026.
+
+\bibitem{ibge-agregados} Instituto Brasileiro de Geografia e Estatística (IBGE). \emph{Censo Demográfico 2022: Agregados por Setores Censitários}. \url{https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/}. Acesso em 8 out. 2026.
+
+\bibitem{c4model} S. Brown. \emph{The C4 model for visualising software architecture}. \url{https://c4model.com/}.
+\end{thebibliography}
+
+% ================================================================== APÊNDICE
+\clearpage
+\appendix
+\counterwithin{figure}{section}
+\addcontentsline{toc}{section}{Apêndice}
+
+\input{apendice-a-esquemas}
+
+\section{Figuras do pipeline de implementação}
+\label{ap:pipeline}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{pipeline/c4-contexto}}
+\caption{Pipeline de implementação no nível de contexto do modelo C4: as pessoas que usam o sistema, os dois sistemas externos que fornecem os dados e o sistema. Discutida na seção~\ref{sec:pipeline}.}
+\label{fig:c4-contexto}
+\end{figure}
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{pipeline/c4-conteineres}}
+\caption{Visão geral do pipeline no nível de contêineres do modelo C4. Da esquerda para a direita, o fluxo de dados das fontes até os resultados; embaixo, a aplicação que executa as cinco etapas, cada uma ligada ao contêiner de dados que ela grava. Discutida na seção~\ref{sec:pipeline}.}
+\label{fig:c4-conteineres}
+\end{figure}
+\end{landscape}
+
+\input{apendice-b-componentes}
+
+\input{apendice-c-consultas}
+
+\end{document}

@@ -1,0 +1,15 @@
+% Nível de contexto do C4: quem usa o sistema e de onde vêm os dados.
+\begin{tikzpicture}
+\node[c4pessoa] (gestor) at (0,0) {\cquatro{Gestor da SME ou de uma DRE}{Pessoa}{Decide onde abrir vagas}};
+\node[c4pessoa] (grupo) at (7.2,0) {\cquatro{Grupo 7}{Pessoa}{Executa e mantém o pipeline}};
+\node[c4sistema, text width=5.6cm] (sistema) at (3.6,-3.4)
+  {\cquatro{Radar da Vaga}{Sistema de software}{Data warehouse da rede municipal: integra fila, matrícula e população em cinco tabelas de fatos e catorze dimensões}};
+\node[c4externo, text width=4.4cm] (portal) at (0,-7.0)
+  {\cquatro{Portal de Dados Abertos da Prefeitura de São Paulo}{Sistema externo}{API da plataforma CKAN: microdados de matrícula e planilhas da fila}};
+\node[c4externo, text width=4.4cm] (ibge) at (7.2,-7.0)
+  {\cquatro{IBGE}{Sistema externo}{Agregados por Setores Censitários do Censo Demográfico 2022}};
+\draw[c4seta] (gestor) -- node[c4rotulo]{consulta gráficos\\e respostas} (sistema);
+\draw[c4seta] (grupo) -- node[c4rotulo]{executa o comando\\\texttt{python -m dw\_sme tudo}} (sistema);
+\draw[c4seta] (sistema) -- node[c4rotulo]{baixa microdados\\e planilhas (HTTPS)} (portal);
+\draw[c4seta] (sistema) -- node[c4rotulo]{baixa a população\\por setor (HTTPS)} (ibge);
+\end{tikzpicture}

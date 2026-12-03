@@ -1,0 +1,41 @@
+% Nível de contêineres do C4: a visão geral do pipeline. Em cima, o fluxo de dados da esquerda
+% para a direita; embaixo, a aplicação que executa as cinco etapas, cada uma ligada ao
+% contêiner de dados que grava.
+\begin{tikzpicture}
+% fontes externas
+\node[c4externo, text width=3.0cm] (portal) at (0,1.5) {\cquatro{Portal de Dados Abertos}{Sistema externo}{API CKAN da Prefeitura de São Paulo}};
+\node[c4externo, text width=3.0cm] (ibge) at (0,-1.5) {\cquatro{IBGE}{Sistema externo}{Censo Demográfico 2022}};
+% contêineres de dados, na ordem do fluxo
+\node[c4dado, text width=2.7cm] (raw) at (4.6,0) {\cquatro{Arquivos baixados}{Contêiner: arquivos e manifesto}{\texttt{data/raw}, com o SHA-256 de cada arquivo}};
+\node[c4dado, text width=2.7cm] (bruto) at (8.3,0) {\cquatro{Camada bruta}{Contêiner: Parquet}{\texttt{data/interim/\allowbreak bruto}, colunas como texto}};
+\node[c4dado, text width=2.7cm] (stg) at (12.0,0) {\cquatro{Área de preparação}{Contêiner: DuckDB temporário}{Valores harmonizados; apagada ao fim da carga}};
+\node[c4dado, text width=2.7cm] (dw) at (15.7,0) {\cquatro{Data warehouse}{Contêiner: DuckDB}{Cinco fatos e catorze dimensões, cerca de 335~MB}};
+\node[c4dado, text width=2.7cm] (res) at (19.4,0) {\cquatro{Resultados}{Contêiner: Markdown e CSV}{Relatório de qualidade e oito consultas}};
+% aplicação que executa as etapas
+\node[c4conteiner, text width=8.4cm] (app) at (12.0,-3.7)
+  {\cquatro{Aplicação de linha de comando}{Contêiner: Python 3.11+}{Executa as cinco etapas com \texttt{python -m dw\_sme tudo}: baixar, preparar, carregar, verificar e consultar}};
+% fronteira do sistema
+\begin{scope}[on background layer]
+\node[c4limite, fit=(raw) (res) (app), label={[font=\footnotesize\bfseries, anchor=north west]north west:Radar da Vaga [Sistema de software]}] (limite) {};
+\end{scope}
+% saídas e pessoas
+\node[c4conteiner, text width=3.0cm] (docs) at (24.0,0) {\cquatro{Gráficos, relatório e slides}{Contêiner: LaTeX, pgfplots e pptxgenjs}{Respostas para o gestor}};
+\node[c4pessoa, text width=3.0cm] (gestor) at (24.0,3.4) {\cquatro{Gestor da SME ou de uma DRE}{Pessoa}{Decide onde abrir vagas}};
+\node[c4externo, text width=3.0cm] (ci) at (24.0,-3.7) {\cquatro{GitHub Actions}{Sistema externo}{Integração contínua do repositório}};
+% fluxo de dados
+\draw[c4seta] (portal) -- node[c4rotulo]{HTTPS} (raw);
+\draw[c4seta] (ibge) -- node[c4rotulo]{HTTPS} (raw);
+\draw[c4seta] (raw) -- node[c4rotulo, above=3pt]{CSV} (bruto);
+\draw[c4seta] (bruto) -- node[c4rotulo, above=3pt]{texto} (stg);
+\draw[c4seta] (stg) -- node[c4rotulo, above=3pt]{chaves} (dw);
+\draw[c4seta] (dw) -- node[c4rotulo, above=3pt]{SQL} (res);
+\draw[c4seta] (res) -- node[c4rotulo, above=3pt]{CSV} (docs);
+\draw[c4seta] (gestor) -- node[c4rotulo]{consulta} (docs);
+% etapas executadas pela aplicação
+\draw[c4executa] (app.north west) ++(0.3,0) -- node[c4rotulo, pos=0.45]{1 baixar} (raw.south);
+\draw[c4executa] (app.north) ++(-2.6,0) -- node[c4rotulo, pos=0.45]{2 preparar} (bruto.south);
+\draw[c4executa] (app.north) -- node[c4rotulo, pos=0.45]{3 carregar} (stg.south);
+\draw[c4executa] (app.north) ++(2.6,0) -- node[c4rotulo, pos=0.45]{3 carregar} (dw.south);
+\draw[c4executa] (app.north east) ++(-0.3,0) -- node[c4rotulo, pos=0.45]{4 verificar\\5 consultar} (res.south);
+\draw[c4seta] (ci) -- node[c4rotulo]{testes e compilação\\a cada envio} (app);
+\end{tikzpicture}

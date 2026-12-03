@@ -1,0 +1,24 @@
+% Notação do modelo C4 (c4model.com) para os diagramas do pipeline: cada elemento é uma caixa
+% com o nome, o tipo entre colchetes e uma descrição curta; as setas dizem o que passa de um
+% elemento para outro. Cores do C4: pessoa e sistema em azul, sistema externo em cinza.
+\definecolor{c4pessoa}{HTML}{08427B}
+\definecolor{c4sistema}{HTML}{1168BD}
+\definecolor{c4conteiner}{HTML}{438DD5}
+\definecolor{c4dado}{HTML}{2E5EAA}
+\definecolor{c4externo}{HTML}{7A7A7A}
+\definecolor{c4linha}{HTML}{444444}
+\tikzset{
+  c4caixa/.style={rectangle, rounded corners=5pt, text=white, align=center, inner sep=5pt,
+                  font=\footnotesize, text width=3.3cm, minimum height=1.55cm},
+  c4pessoa/.style={c4caixa, fill=c4pessoa, draw=c4pessoa},
+  c4sistema/.style={c4caixa, fill=c4sistema, draw=c4sistema},
+  c4conteiner/.style={c4caixa, fill=c4conteiner, draw=c4conteiner},
+  c4dado/.style={c4caixa, fill=c4dado, draw=c4dado},
+  c4externo/.style={c4caixa, fill=c4externo, draw=c4externo},
+  c4seta/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, c4linha},
+  c4executa/.style={c4seta, dashed},
+  c4rotulo/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center, text=black},
+  c4limite/.style={draw=c4linha, dashed, rounded corners=8pt, inner sep=12pt},
+}
+% \cquatro{nome}{tipo}{descrição}: o conteúdo padrão de uma caixa do C4
+\newcommand{\cquatro}[3]{\textbf{#1}\\[1pt]{\scriptsize [#2]}\\[2pt]{\scriptsize #3}}

@@ -14,10 +14,13 @@ Chegou agora no grupo? Leia o [Guia do grupo](docs/11-guia-do-grupo.md): ele exp
 
 | Procuro... | Está em |
 |---|---|
-| o relatório para ler (PDF de entrega) | [docs/relatorio/relatorio-projeto1.pdf](docs/relatorio/relatorio-projeto1.pdf) |
-| o texto-fonte do relatório, para editar (LaTeX) | [docs/relatorio/relatorio-projeto1.tex](docs/relatorio/relatorio-projeto1.tex) |
+| o relatório do Projeto 1 (PDF de entrega) | [docs/relatorio/relatorio-projeto1.pdf](docs/relatorio/relatorio-projeto1.pdf), com o texto-fonte em [relatorio-projeto1.tex](docs/relatorio/relatorio-projeto1.tex) |
+| o relatório do Projeto 2 | texto-fonte em [docs/relatorio/relatorio-projeto2.tex](docs/relatorio/relatorio-projeto2.tex), com uma seção por arquivo (`secao-b` a `secao-e`) e os apêndices (`apendice-a` a `apendice-c`); o PDF é [docs/relatorio/relatorio-projeto2.pdf](docs/relatorio/relatorio-projeto2.pdf) |
+| os gráficos das consultas do relatório do Projeto 2 | [docs/relatorio/graficos/](docs/relatorio/graficos/): `dados_graficos.py` grava um CSV por gráfico a partir do resultado de `dw-sme consultar`, e o pgfplots desenha na compilação |
+| o pitch do Projeto 2 | [docs/apresentacao2/apresentacao-projeto2.pptx](docs/apresentacao2/apresentacao-projeto2.pptx) e o PDF, gerados por [docs/apresentacao2/gerar.js](docs/apresentacao2/gerar.js) com os números de `dados.json` |
+| os notebooks do ETL e do perfil das fontes | [notebooks/etl/](notebooks/etl/) |
 | os desenhos dos esquemas estrela e da constelação | fonte em [docs/relatorio/esquemas/](docs/relatorio/esquemas/) (um `.tex` por desenho); imagens PNG e PDF em [docs/modelagem/](docs/modelagem/) |
-| a apresentação | [docs/apresentacao/apresentacao-projeto1.pptx](docs/apresentacao/apresentacao-projeto1.pptx), gerada por [docs/apresentacao/gerar.js](docs/apresentacao/gerar.js), e a mesma em HTML, [docs/apresentacao/apresentacao-projeto1.html](docs/apresentacao/apresentacao-projeto1.html), que abre no navegador, e em PDF, [docs/apresentacao/apresentacao-projeto1.pdf](docs/apresentacao/apresentacao-projeto1.pdf), que dá para ver no próprio GitHub |
+| a apresentação do Projeto 1 | [docs/apresentacao/apresentacao-projeto1.pptx](docs/apresentacao/apresentacao-projeto1.pptx), gerada por [docs/apresentacao/gerar.js](docs/apresentacao/gerar.js), e a mesma em HTML, [docs/apresentacao/apresentacao-projeto1.html](docs/apresentacao/apresentacao-projeto1.html), que abre no navegador, e em PDF, [docs/apresentacao/apresentacao-projeto1.pdf](docs/apresentacao/apresentacao-projeto1.pdf), que dá para ver no próprio GitHub |
 | o que falta para a entrega e quem apresenta cada parte | [docs/08-pendencias-da-entrega.md](docs/08-pendencias-da-entrega.md) |
 | as consultas OLAP em SQL | [src/dw_sme/sql/consultas/](src/dw_sme/sql/consultas/), uma por arquivo; explicadas em [docs/05-consultas.md](docs/05-consultas.md) |
 | a criação das tabelas do data warehouse | [src/dw_sme/sql/ddl/](src/dw_sme/sql/ddl/) |
@@ -86,7 +89,7 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 | [03 Modelo dimensional](docs/03-modelo-dimensional.md) | grãos, dimensões, hierarquias, fatos, aditividade e a constelação |
 | [04 Integração e qualidade](docs/04-integracao-e-qualidade.md) | cada problema encontrado nos dados, com evidência e tratamento |
 | [05 Consultas](docs/05-consultas.md) | as oito consultas analíticas, com pergunta, justificativa e resultado |
-| [06 Decisões](docs/06-decisoes.md) | 27 decisões de projeto, com alternativa descartada e argumento |
+| [06 Decisões](docs/06-decisoes.md) | 29 decisões de projeto, com alternativa descartada e argumento |
 | [07 Como executar](docs/07-como-executar.md) | instalação, comandos, testes e problemas comuns |
 | [08 Pendências da entrega](docs/08-pendencias-da-entrega.md) | o que ainda falta a gente fazer antes de entregar e quem apresenta cada parte |
 | [09 Verificação da modelagem](docs/09-verificacao-da-modelagem.md) | como a modelagem foi conferida, o que foi corrigido e os pontos de atenção |
@@ -98,11 +101,13 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 
 ```
 docs/
-  relatorio/       relatório do Projeto 1: texto-fonte (.tex), desenhos (esquemas/) e PDF
-  apresentacao/    slides (.pptx, .html e .pdf) e o script que gera o .pptx (gerar.js)
+  relatorio/       relatórios dos Projetos 1 e 2: texto-fonte (.tex), desenhos (esquemas/, pipeline/), gráficos (graficos/) e PDF
+  apresentacao/    slides do Projeto 1 (.pptx, .html e .pdf) e o script que gera o .pptx (gerar.js)
+  apresentacao2/   pitch do Projeto 2 (.pptx e .pdf), o script que o gera (gerar.js) e os números (dados.json)
   modelagem/       os esquemas em PNG e PDF
   relatorios/      relatório de qualidade da última carga com os dados reais
-  01 a 12 (.md)    documentação técnica, guia do grupo e ensaio
+  01 a 13 (.md)    documentação técnica, guia do grupo, ensaio e correções do Projeto 1
+notebooks/etl/     perfil de dados de cada fonte e resultados da carga real
 src/dw_sme/
   extracao/        cliente do portal CKAN e do diretório do IBGE, manifesto de downloads, pacotes .zip/.rar
   transformacao/   regras de normalização, parser da fila, etapas, idade, datas, escolas, população

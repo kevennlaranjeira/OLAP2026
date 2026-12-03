@@ -1,0 +1,194 @@
+% ============================================================================
+% Apêndice C do relatório do Projeto 2: os gráficos das consultas (tarefas L3 e L5).
+% Só figuras, cada uma citada na seção de consultas. Os números vêm dos CSV de graficos/,
+% gravados por graficos/dados_graficos.py a partir do resultado de `dw-sme consultar`;
+% o pgfplots desenha os gráficos quando o relatório é compilado.
+% Cores na ordem fixa (série 1, 2 e 3), validadas para daltonismo e contraste:
+% cobalto 2E5EAA, âmbar C27C0E e verde-azulado 1A9A7A.
+% ============================================================================
+
+\definecolor{graf1}{HTML}{2E5EAA}
+\definecolor{graf2}{HTML}{C27C0E}
+\definecolor{graf3}{HTML}{1A9A7A}
+\pgfplotsset{
+  base/.style={
+    font=\footnotesize,
+    axis lines*=left,
+    axis line style={draw=black!45},
+    tick style={draw=black!45},
+    major grid style={draw=black!12},
+    legend style={draw=none, fill=none, font=\footnotesize},
+    legend cell align=left,
+    /pgf/number format/use comma,
+    /pgf/number format/1000 sep={.},
+  },
+  anos/.style={
+    xtick={2015,2016,...,2024},
+    xticklabel={\pgfmathprintnumber[1000 sep=]{\tick}},
+    xmin=2014.6, xmax=2024.4,
+  },
+  barras/.style={
+    base, xbar, bar width=6pt, xmin=0, xmajorgrids,
+    ytick=data, y axis line style={draw=none}, ytick style={draw=none},
+    enlarge y limits={abs=0.6}, point meta=x,
+    nodes near coords, nodes near coords style={font=\scriptsize, color=black!80, anchor=west},
+  },
+  inteiro/.style={nodes near coords={\pgfmathprintnumber[fixed, precision=0]{\pgfplotspointmeta}}},
+  decimal/.style={nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=#1]{\pgfplotspointmeta}}},
+}
+
+\section{Gráficos das consultas}
+\label{ap:consultas}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=125, title={Por DRE},
+             yticklabels from table={graficos/c1-dre.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-dre.csv};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=30, title={Distritos da DRE Ipiranga},
+             yticklabels from table={graficos/c1-distritos.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-distritos.csv};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Consulta C1 (drill-down): crianças na fila por vaga em creche em dezembro de 2024, último mês publicado, por DRE (à esquerda) e nos distritos da DRE Ipiranga, a de maior fila (à direita). Fonte: fato Fila. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[base, anos, width=13cm, height=6.2cm, ymin=0, ymax=1000, ymajorgrids,
+             ylabel={matrículas (milhares)},
+             legend style={at={(0.5,1.03)}, anchor=south}, legend columns=3]
+\addplot[graf1, thick, mark=*, mark size=1.6pt] table[x=ano, y=infantil] {graficos/c2-niveis.csv};
+\addlegendentry{Educação Infantil}
+\addplot[graf2, thick, mark=square*, mark size=1.6pt] table[x=ano, y=fundamental] {graficos/c2-niveis.csv};
+\addlegendentry{Ensino Fundamental}
+\addplot[graf3, thick, mark=triangle*, mark size=2.2pt] table[x=ano, y=eja] {graficos/c2-niveis.csv};
+\addlegendentry{Educação de Jovens e Adultos}
+\end{axis}
+\end{tikzpicture}
+\caption{Consulta C2 (roll-up): matrículas da rede municipal por nível de ensino, de 2015 a 2024, em milhares, obtidas pela subida da etapa para o nível. O Ensino Médio e a Educação Profissional, com no máximo 4.634 matrículas por ano, não são visíveis nessa escala e foram omitidos. Fonte: fato Matrícula. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[barras, inteiro, width=13cm, height=5.2cm, bar width=8pt, xmax=480000,
+             scaled x ticks=false, xtick={0,100000,200000,300000,400000},
+             xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=0},
+             xlabel={matrículas de creche},
+             yticklabels from table={graficos/c3.csv}{rotulo}, enlarge y limits={abs=0.75},
+             legend style={at={(1,0.03)}, anchor=south east}, reverse legend]
+\addplot[fill=graf1, draw=none] table[x=inicio, y expr=\coordindex] {graficos/c3.csv};
+\addlegendentry{2019}
+\addplot[fill=graf2, draw=none] table[x=fim, y expr=\coordindex] {graficos/c3.csv};
+\addlegendentry{2024}
+\end{axis}
+\end{tikzpicture}
+\caption{Consulta C3 (slice and dice): matrículas de creche por rede (conveniada ou direta) e jornada, em 2019, último ano antes da pandemia, e em 2024. Fonte: fato Matrícula. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[base, xbar stacked, bar width=7pt, width=13cm, height=8.4cm, xmin=0, xmax=190, xmajorgrids,
+             ytick=data, yticklabels from table={graficos/c4.csv}{rotulo},
+             y axis line style={draw=none}, ytick style={draw=none}, enlarge y limits={abs=0.6},
+             xlabel={matrículas em 2024 (milhares)},
+             legend style={at={(0.5,1.03)}, anchor=south}, legend columns=3]
+\addplot[fill=graf1, draw=white, line width=0.6pt] table[x=integral, y expr=\coordindex] {graficos/c4.csv};
+\addlegendentry{Integral}
+\addplot[fill=graf2, draw=white, line width=0.6pt] table[x=parcial, y expr=\coordindex] {graficos/c4.csv};
+\addlegendentry{Parcial diurna}
+\addplot[fill=graf3, draw=white, line width=0.6pt] table[x=noturno, y expr=\coordindex] {graficos/c4.csv};
+\addlegendentry{Noturna}
+\end{axis}
+\end{tikzpicture}
+\caption{Consulta C4 (pivot): matrículas de 2024 em cada DRE, divididas pela jornada, que a consulta gira das linhas para as colunas. Fonte: fato Matrícula. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[base, anos, width=13cm, height=6.2cm, ymin=0, ymax=400, ymajorgrids,
+             ylabel={crianças (milhares)}, unbounded coords=jump,
+             legend style={at={(0.5,1.03)}, anchor=south}, legend columns=2]
+\addplot[graf1, thick, mark=*, mark size=1.6pt] table[x=ano, y=matriculas] {graficos/c5.csv};
+\addlegendentry{matriculadas em creche, ativas em 30 de junho}
+\addplot[graf2, thick, mark=square*, mark size=1.6pt] table[x=ano, y=fila] {graficos/c5.csv};
+\addlegendentry{na fila por vaga em creche, em junho}
+\end{axis}
+\end{tikzpicture}
+\caption{Consulta C5 (drill-across): no município, crianças na fila por vaga em creche em junho e crianças matriculadas em creche ativas em 30 de junho, de 2015 a 2024, em milhares. Em 2021, o microdado não publica datas, e as matrículas ativas não podem ser calculadas. Fonte: fatos Fila e Matrícula, cruzados por distrito, etapa e tempo. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[barras, decimal=1, scale only axis, width=3.4cm, height=5.4cm, xmax=19,
+             title={Fila por mil matrículas de creche},
+             yticklabels from table={graficos/c6.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=filapormil, y expr=\coordindex] {graficos/c6.csv};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[barras, decimal=2, scale only axis, width=3.4cm, height=5.4cm, xmax=1,
+             title={Abandono no ensino fundamental (\%)},
+             yticklabels from table={graficos/c6.csv}{rotulo}]
+\addplot[fill=graf2, draw=none] table[x=abandono, y expr=\coordindex] {graficos/c6.csv};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Consulta C6 (drill-across): por DRE, em 2024, crianças na fila por vaga em creche em junho por mil matrículas de creche (à esquerda) e taxa de abandono no ensino fundamental, em porcentagem (à direita), com as DREs na mesma ordem. Fonte: fatos Fila, Matrícula e Desfecho. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[base, width=13cm, height=7cm, xmin=0, xmax=180, ymin=0, ymax=80, xmajorgrids, ymajorgrids,
+             xlabel={matrículas de crianças de 0 a 4 anos por 100 crianças residentes},
+             ylabel={fila por mil crianças}]
+\addplot[only marks, mark=*, mark size=1.7pt, color=graf1, fill opacity=0.7, draw opacity=0]
+  table[x=cobertura, y=filapormil] {graficos/c7.csv};
+\addplot[only marks, mark=*, mark size=1.9pt, color=graf2, point meta=explicit symbolic,
+         nodes near coords, nodes near coords style={font=\scriptsize, color=black!80, anchor=west}]
+  table[x=cobertura, y=filapormil, meta=rotulo] {graficos/c7-rotulos.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Consulta C7 (drill-across): cada ponto é um dos 96 distritos, na data de referência do Censo 2022. No eixo horizontal, matrículas de crianças de 0 a 4 anos ativas na rede municipal por 100 crianças residentes; no vertical, crianças na fila por vaga em creche ou pré-escola por mil crianças residentes. Em âmbar e com nome, os três distritos de maior fila por mil crianças; o ponto mais à esquerda é Jardim Paulista, o de menor cobertura (4,7 matrículas por 100 crianças). Fonte: fatos População, Matrícula e Fila. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[barras, decimal=1, width=13cm, height=10cm, bar width=5pt, xmax=14,
+             xlabel={alunos por turma de creche em 30 de junho},
+             yticklabels from table={graficos/c8.csv}{rotulo}, enlarge y limits={abs=0.7},
+             legend style={at={(0.5,1.02)}, anchor=south}, legend columns=2]
+\addplot[fill=graf1, draw=none] table[x=inicio, y expr=\coordindex] {graficos/c8.csv};
+\addlegendentry{2019}
+\addplot[fill=graf2, draw=none] table[x=fim, y expr=\coordindex] {graficos/c8.csv};
+\addlegendentry{2024}
+\end{axis}
+\end{tikzpicture}
+\caption{Consulta C8 (drill-down): alunos por turma de creche em funcionamento em 30 de junho, por DRE, em 2019 e em 2024; no município, 11,5 e 11,0. A média é recalculada em cada nível como a soma dos alunos dividida pela soma das turmas. Fonte: fato Ocupação de Turma. Discutida na seção~\ref{sec:consultas}.}
+\label{fig:c8}
+\end{figure}

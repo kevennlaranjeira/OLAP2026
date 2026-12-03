@@ -1,0 +1,49 @@
+% Nível de componentes do C4: a ampliação da aplicação de linha de comando da Figura de
+% contêineres. Em cima, os contêineres de dados, na ordem do fluxo; no meio, os componentes
+% que gravam cada um; embaixo, a linha de comando que executa as etapas e a transformação,
+% usada pela carga.
+\begin{tikzpicture}
+% sistemas externos
+\node[c4externo, text width=2.6cm] (portal) at (-4.5,1.3) {\cquatro{Portal de Dados Abertos}{Sistema externo}{API CKAN da Prefeitura}};
+\node[c4externo, text width=2.6cm] (ibge) at (-4.5,-1.5) {\cquatro{IBGE}{Sistema externo}{Servidor de arquivos do Censo 2022}};
+% contêineres de dados, na ordem do fluxo
+\node[c4dado, text width=2.5cm] (raw) at (0,3.8) {\cquatro{Arquivos baixados}{Contêiner}{\texttt{data/raw} e manifesto}};
+\node[c4dado, text width=2.5cm] (bruto) at (4.4,3.8) {\cquatro{Camada bruta}{Contêiner}{Parquet, colunas como texto}};
+\node[c4dado, text width=2.5cm] (stg) at (8.8,3.8) {\cquatro{Área de preparação}{Contêiner}{DuckDB temporário}};
+\node[c4dado, text width=2.5cm] (dw) at (13.2,3.8) {\cquatro{Data warehouse}{Contêiner}{DuckDB}};
+\node[c4dado, text width=2.5cm] (res) at (17.6,3.8) {\cquatro{Resultados}{Contêiner}{Markdown e CSV}};
+% componentes que executam as etapas
+\node[c4conteiner, text width=2.7cm] (ext) at (0,0) {\cquatro{Extração}{Componente: \texttt{extracao/}}{Seleciona os recursos do recorte, baixa e confere o SHA-256}};
+\node[c4conteiner, text width=2.7cm] (prep) at (4.4,0) {\cquatro{Preparação}{Componente: \texttt{preparacao.py}}{Descompacta e converte os CSV para Parquet}};
+\node[c4conteiner, text width=2.7cm] (carga) at (11.0,0) {\cquatro{Carga}{Componente: \texttt{carga/}, \texttt{sql/ddl}}{Cria as tabelas e grava dimensões e fatos}};
+\node[c4conteiner, text width=2.7cm] (qual) at (15.4,0) {\cquatro{Qualidade}{Componente: \texttt{qualidade/}}{14 verificações sobre o data warehouse}};
+\node[c4conteiner, text width=2.7cm] (cons) at (19.8,0) {\cquatro{Consultas}{Componente: \texttt{consultas/}, \texttt{sql/consultas}}{Uma consulta analítica por arquivo SQL}};
+% componentes de apoio
+\node[c4conteiner, text width=5.2cm] (cli) at (4.4,-3.3) {\cquatro{Linha de comando}{Componente: \texttt{cli.py}, \texttt{pipeline.py}, \texttt{config.py}}{Executa a etapa pedida, ou todas, na ordem do fluxo de dados}};
+\node[c4conteiner, text width=5.2cm] (transf) at (13.2,-3.3) {\cquatro{Transformação}{Componente: \texttt{transformacao/}}{Regras de limpeza e integração: datas, idade, distritos, escolas, séries, desfechos, fila e Censo}};
+% fronteira da aplicação
+\begin{scope}[on background layer]
+\node[c4limite, fit=(ext) (cons) (cli) (transf), label={[font=\footnotesize\bfseries, align=right, anchor=south east, inner sep=6pt]south east:Aplicação de linha de comando\\{}[Contêiner: Python 3.11+]}] (limite) {};
+\end{scope}
+% fontes
+\draw[c4seta] (portal) -- node[c4rotulo]{HTTPS} (ext);
+\draw[c4seta] (ibge) -- node[c4rotulo]{HTTPS} (ext);
+% leitura e gravação de cada componente
+\draw[c4seta] (ext) -- node[c4rotulo]{grava} (raw);
+\draw[c4seta] (raw.south east) -- node[c4rotulo]{lê CSV} (prep.north west);
+\draw[c4seta] (prep) -- node[c4rotulo]{grava} (bruto);
+\draw[c4seta] (bruto.south east) -- node[c4rotulo, pos=0.3]{lê Parquet} (carga.west);
+\draw[c4seta] (carga.115) -- node[c4rotulo]{harmoniza} (stg.south);
+\draw[c4seta] (carga.65) -- node[c4rotulo]{grava} (dw.south);
+\draw[c4seta] (dw.south east) -- node[c4rotulo]{SQL} (qual.north west);
+\draw[c4seta] (dw.north) -- ++(0,0.7) -| node[c4rotulo, pos=0.25]{SQL} (cons.north);
+\draw[c4seta] (qual.north east) -- node[c4rotulo]{relatório} (res.south west);
+\draw[c4seta] (cons.north west) -- node[c4rotulo]{CSV} (res.south east);
+\draw[c4seta] (carga.south) -- node[c4rotulo]{usa} (transf.north west);
+% etapas executadas pela linha de comando
+\draw[c4executa] (cli.north west) -- node[c4rotulo]{1 baixar} (ext.south);
+\draw[c4executa] (cli.north) -- node[c4rotulo]{2 preparar} (prep.south);
+\draw[c4executa] (cli.15) -- node[c4rotulo, pos=0.55]{3 carregar} (carga.south west);
+\draw[c4executa] (cli.5) -- node[c4rotulo, pos=0.7]{4 verificar} (qual.south west);
+\draw[c4executa] (cli.east) -- node[c4rotulo, pos=0.82]{5 consultar} (cons.south);
+\end{tikzpicture}

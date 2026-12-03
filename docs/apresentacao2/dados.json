@@ -1,0 +1,1302 @@
+{
+ "fila_creche_junho": [
+  {
+   "ano": 2015,
+   "fila": 124741,
+   "fora_da_rede": 0.3412
+  },
+  {
+   "ano": 2016,
+   "fila": 103496,
+   "fora_da_rede": 0.2714
+  },
+  {
+   "ano": 2017,
+   "fila": 104268,
+   "fora_da_rede": 0.2656
+  },
+  {
+   "ano": 2018,
+   "fila": 66714,
+   "fora_da_rede": 0.1754
+  },
+  {
+   "ano": 2019,
+   "fila": 48910,
+   "fora_da_rede": 0.1278
+  },
+  {
+   "ano": 2020,
+   "fila": 22732,
+   "fora_da_rede": 0.0623
+  },
+  {
+   "ano": 2021,
+   "fila": 8767,
+   "fora_da_rede": 0.0237
+  },
+  {
+   "ano": 2022,
+   "fila": 4761,
+   "fora_da_rede": 0.0135
+  },
+  {
+   "ano": 2023,
+   "fila": 4913,
+   "fora_da_rede": 0.0143
+  },
+  {
+   "ano": 2024,
+   "fila": 3633,
+   "fora_da_rede": 0.0108
+  }
+ ],
+ "fila_jun2024_por_dre": [
+  {
+   "dre": "IPIRANGA",
+   "fila": 569
+  },
+  {
+   "dre": "JACANA/TREMEMBE",
+   "fila": 476
+  },
+  {
+   "dre": "PENHA",
+   "fila": 469
+  },
+  {
+   "dre": "CAMPO LIMPO",
+   "fila": 436
+  },
+  {
+   "dre": "SANTO AMARO",
+   "fila": 314
+  },
+  {
+   "dre": "SAO MATEUS",
+   "fila": 310
+  },
+  {
+   "dre": "ITAQUERA",
+   "fila": 230
+  },
+  {
+   "dre": "CAPELA DO SOCORRO",
+   "fila": 207
+  },
+  {
+   "dre": "SAO MIGUEL",
+   "fila": 189
+  },
+  {
+   "dre": "PIRITUBA/JARAGUA",
+   "fila": 156
+  },
+  {
+   "dre": "BUTANTA",
+   "fila": 125
+  },
+  {
+   "dre": "FREGUESIA/BRASILANDIA",
+   "fila": 80
+  },
+  {
+   "dre": "GUAIANASES",
+   "fila": 72
+  }
+ ],
+ "dre_com_maior_fila": "IPIRANGA",
+ "fila_jun2024_distritos_da_dre_maior": [
+  {
+   "distrito": "SACOMA",
+   "fila": 91
+  },
+  {
+   "distrito": "SAO LUCAS",
+   "fila": 88
+  },
+  {
+   "distrito": "SAUDE",
+   "fila": 58
+  },
+  {
+   "distrito": "VILA PRUDENTE",
+   "fila": 54
+  },
+  {
+   "distrito": "IPIRANGA",
+   "fila": 42
+  },
+  {
+   "distrito": "CAMBUCI",
+   "fila": 40
+  },
+  {
+   "distrito": "VILA MARIANA",
+   "fila": 35
+  },
+  {
+   "distrito": "CURSINO",
+   "fila": 29
+  },
+  {
+   "distrito": "LIBERDADE",
+   "fila": 24
+  },
+  {
+   "distrito": "SE",
+   "fila": 22
+  },
+  {
+   "distrito": "BOM RETIRO",
+   "fila": 20
+  },
+  {
+   "distrito": "SANTA CECILIA",
+   "fila": 19
+  },
+  {
+   "distrito": "REPUBLICA",
+   "fila": 17
+  },
+  {
+   "distrito": "BELA VISTA",
+   "fila": 16
+  },
+  {
+   "distrito": "CONSOLACAO",
+   "fila": 9
+  },
+  {
+   "distrito": "MOEMA",
+   "fila": 5
+  }
+ ],
+ "fila_jun2024_top10_distritos": [
+  {
+   "distrito": "SAPOPEMBA",
+   "dre": "SAO MATEUS",
+   "fila": 158,
+   "matriculas_por_100_criancas": 94.8
+  },
+  {
+   "distrito": "TREMEMBE",
+   "dre": "JACANA/TREMEMBE",
+   "fila": 153,
+   "matriculas_por_100_criancas": 71.6
+  },
+  {
+   "distrito": "JARDIM SAO LUIS",
+   "dre": "CAMPO LIMPO",
+   "fila": 114,
+   "matriculas_por_100_criancas": 78.5
+  },
+  {
+   "distrito": "JARDIM ANGELA",
+   "dre": "CAMPO LIMPO",
+   "fila": 93,
+   "matriculas_por_100_criancas": 71.6
+  },
+  {
+   "distrito": "SACOMA",
+   "dre": "IPIRANGA",
+   "fila": 91,
+   "matriculas_por_100_criancas": 78.9
+  },
+  {
+   "distrito": "BRAS",
+   "dre": "PENHA",
+   "fila": 90,
+   "matriculas_por_100_criancas": 70.5
+  },
+  {
+   "distrito": "GRAJAU",
+   "dre": "CAPELA DO SOCORRO",
+   "fila": 88,
+   "matriculas_por_100_criancas": 82.7
+  },
+  {
+   "distrito": "SAO LUCAS",
+   "dre": "IPIRANGA",
+   "fila": 88,
+   "matriculas_por_100_criancas": 44.2
+  },
+  {
+   "distrito": "CAMPO LIMPO",
+   "dre": "CAMPO LIMPO",
+   "fila": 85,
+   "matriculas_por_100_criancas": 88.3
+  },
+  {
+   "distrito": "JABAQUARA",
+   "dre": "SANTO AMARO",
+   "fila": 82,
+   "matriculas_por_100_criancas": 70.6
+  }
+ ],
+ "espera_jun2024": {
+  "total": 3633,
+  "com_opcao": 2502,
+  "sem_opcao": 1131,
+  "sem_opcao_ate_30d": 1131,
+  "sem_opcao_mais_30d": 0
+ },
+ "oferta_por_100_criancas": [
+  {
+   "distrito": "JARDIM PAULISTA",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 2917,
+   "matriculas_0_4_ativas": 137,
+   "matriculas_por_100_criancas": 4.7
+  },
+  {
+   "distrito": "ITAIM BIBI",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 4427,
+   "matriculas_0_4_ativas": 582,
+   "matriculas_por_100_criancas": 13.1
+  },
+  {
+   "distrito": "BARRA FUNDA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 1815,
+   "matriculas_0_4_ativas": 260,
+   "matriculas_por_100_criancas": 14.3
+  },
+  {
+   "distrito": "SANTO AMARO",
+   "dre": "SANTO AMARO",
+   "criancas_0_4_residentes": 3737,
+   "matriculas_0_4_ativas": 619,
+   "matriculas_por_100_criancas": 16.6
+  },
+  {
+   "distrito": "MOEMA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 3318,
+   "matriculas_0_4_ativas": 612,
+   "matriculas_por_100_criancas": 18.4
+  },
+  {
+   "distrito": "VILA MARIANA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 4233,
+   "matriculas_0_4_ativas": 820,
+   "matriculas_por_100_criancas": 19.4
+  },
+  {
+   "distrito": "PINHEIROS",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 2280,
+   "matriculas_0_4_ativas": 452,
+   "matriculas_por_100_criancas": 19.8
+  },
+  {
+   "distrito": "PERDIZES",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 3506,
+   "matriculas_0_4_ativas": 759,
+   "matriculas_por_100_criancas": 21.6
+  },
+  {
+   "distrito": "REPUBLICA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 2198,
+   "matriculas_0_4_ativas": 478,
+   "matriculas_por_100_criancas": 21.7
+  },
+  {
+   "distrito": "CAMBUCI",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 2028,
+   "matriculas_0_4_ativas": 617,
+   "matriculas_por_100_criancas": 30.4
+  },
+  {
+   "distrito": "ALTO DE PINHEIROS",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 1260,
+   "matriculas_0_4_ativas": 390,
+   "matriculas_por_100_criancas": 31.0
+  },
+  {
+   "distrito": "LAPA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 3222,
+   "matriculas_0_4_ativas": 1060,
+   "matriculas_por_100_criancas": 32.9
+  },
+  {
+   "distrito": "VILA LEOPOLDINA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 2082,
+   "matriculas_0_4_ativas": 695,
+   "matriculas_por_100_criancas": 33.4
+  },
+  {
+   "distrito": "SAUDE",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 4540,
+   "matriculas_0_4_ativas": 1551,
+   "matriculas_por_100_criancas": 34.2
+  },
+  {
+   "distrito": "TUCURUVI",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 3959,
+   "matriculas_0_4_ativas": 1488,
+   "matriculas_por_100_criancas": 37.6
+  },
+  {
+   "distrito": "CONSOLACAO",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 1451,
+   "matriculas_0_4_ativas": 570,
+   "matriculas_por_100_criancas": 39.3
+  },
+  {
+   "distrito": "LIBERDADE",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 2351,
+   "matriculas_0_4_ativas": 923,
+   "matriculas_por_100_criancas": 39.3
+  },
+  {
+   "distrito": "CURSINO",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 4800,
+   "matriculas_0_4_ativas": 1982,
+   "matriculas_por_100_criancas": 41.3
+  },
+  {
+   "distrito": "SANTANA",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 4030,
+   "matriculas_0_4_ativas": 1689,
+   "matriculas_por_100_criancas": 41.9
+  },
+  {
+   "distrito": "TATUAPE",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 3497,
+   "matriculas_0_4_ativas": 1467,
+   "matriculas_por_100_criancas": 42.0
+  },
+  {
+   "distrito": "VILA ANDRADE",
+   "dre": "CAMPO LIMPO",
+   "criancas_0_4_residentes": 10758,
+   "matriculas_0_4_ativas": 4651,
+   "matriculas_por_100_criancas": 43.2
+  },
+  {
+   "distrito": "SAO LUCAS",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 6355,
+   "matriculas_0_4_ativas": 2806,
+   "matriculas_por_100_criancas": 44.2
+  },
+  {
+   "distrito": "CAMPO BELO",
+   "dre": "SANTO AMARO",
+   "criancas_0_4_residentes": 2962,
+   "matriculas_0_4_ativas": 1403,
+   "matriculas_por_100_criancas": 47.4
+  },
+  {
+   "distrito": "SE",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 1256,
+   "matriculas_0_4_ativas": 602,
+   "matriculas_por_100_criancas": 47.9
+  },
+  {
+   "distrito": "MOOCA",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 3081,
+   "matriculas_0_4_ativas": 1486,
+   "matriculas_por_100_criancas": 48.2
+  },
+  {
+   "distrito": "IPIRANGA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 5554,
+   "matriculas_0_4_ativas": 2975,
+   "matriculas_por_100_criancas": 53.6
+  },
+  {
+   "distrito": "AGUA RASA",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 3457,
+   "matriculas_0_4_ativas": 1888,
+   "matriculas_por_100_criancas": 54.6
+  },
+  {
+   "distrito": "CAMPO GRANDE",
+   "dre": "SANTO AMARO",
+   "criancas_0_4_residentes": 4931,
+   "matriculas_0_4_ativas": 2820,
+   "matriculas_por_100_criancas": 57.2
+  },
+  {
+   "distrito": "SANTA CECILIA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 2747,
+   "matriculas_0_4_ativas": 1583,
+   "matriculas_por_100_criancas": 57.6
+  },
+  {
+   "distrito": "VILA MATILDE",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 4565,
+   "matriculas_0_4_ativas": 2685,
+   "matriculas_por_100_criancas": 58.8
+  },
+  {
+   "distrito": "MARSILAC",
+   "dre": "CAPELA DO SOCORRO",
+   "criancas_0_4_residentes": 752,
+   "matriculas_0_4_ativas": 450,
+   "matriculas_por_100_criancas": 59.8
+  },
+  {
+   "distrito": "CASA VERDE",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "criancas_0_4_residentes": 3575,
+   "matriculas_0_4_ativas": 2146,
+   "matriculas_por_100_criancas": 60.0
+  },
+  {
+   "distrito": "VILA PRUDENTE",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 4724,
+   "matriculas_0_4_ativas": 2835,
+   "matriculas_por_100_criancas": 60.0
+  },
+  {
+   "distrito": "ARICANDUVA",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 4413,
+   "matriculas_0_4_ativas": 2652,
+   "matriculas_por_100_criancas": 60.1
+  },
+  {
+   "distrito": "SOCORRO",
+   "dre": "CAPELA DO SOCORRO",
+   "criancas_0_4_residentes": 1495,
+   "matriculas_0_4_ativas": 907,
+   "matriculas_por_100_criancas": 60.7
+  },
+  {
+   "distrito": "MANDAQUI",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 4287,
+   "matriculas_0_4_ativas": 2659,
+   "matriculas_por_100_criancas": 62.0
+  },
+  {
+   "distrito": "VILA GUILHERME",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 2387,
+   "matriculas_0_4_ativas": 1508,
+   "matriculas_por_100_criancas": 63.2
+  },
+  {
+   "distrito": "BUTANTA",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 1762,
+   "matriculas_0_4_ativas": 1158,
+   "matriculas_por_100_criancas": 65.7
+  },
+  {
+   "distrito": "SAO DOMINGOS",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 4506,
+   "matriculas_0_4_ativas": 3015,
+   "matriculas_por_100_criancas": 66.9
+  },
+  {
+   "distrito": "RIO PEQUENO",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 6669,
+   "matriculas_0_4_ativas": 4541,
+   "matriculas_por_100_criancas": 68.1
+  },
+  {
+   "distrito": "PENHA",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 6258,
+   "matriculas_0_4_ativas": 4276,
+   "matriculas_por_100_criancas": 68.3
+  },
+  {
+   "distrito": "BELEM",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 2828,
+   "matriculas_0_4_ativas": 1972,
+   "matriculas_por_100_criancas": 69.7
+  },
+  {
+   "distrito": "BRAS",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 1846,
+   "matriculas_0_4_ativas": 1302,
+   "matriculas_por_100_criancas": 70.5
+  },
+  {
+   "distrito": "JABAQUARA",
+   "dre": "SANTO AMARO",
+   "criancas_0_4_residentes": 10320,
+   "matriculas_0_4_ativas": 7285,
+   "matriculas_por_100_criancas": 70.6
+  },
+  {
+   "distrito": "PIRITUBA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 8773,
+   "matriculas_0_4_ativas": 6232,
+   "matriculas_por_100_criancas": 71.0
+  },
+  {
+   "distrito": "JARDIM ANGELA",
+   "dre": "CAMPO LIMPO",
+   "criancas_0_4_residentes": 20628,
+   "matriculas_0_4_ativas": 14778,
+   "matriculas_por_100_criancas": 71.6
+  },
+  {
+   "distrito": "TREMEMBE",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 11498,
+   "matriculas_0_4_ativas": 8234,
+   "matriculas_por_100_criancas": 71.6
+  },
+  {
+   "distrito": "LIMAO",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "criancas_0_4_residentes": 3749,
+   "matriculas_0_4_ativas": 2920,
+   "matriculas_por_100_criancas": 77.9
+  },
+  {
+   "distrito": "JARDIM SAO LUIS",
+   "dre": "CAMPO LIMPO",
+   "criancas_0_4_residentes": 14558,
+   "matriculas_0_4_ativas": 11431,
+   "matriculas_por_100_criancas": 78.5
+  },
+  {
+   "distrito": "PEDREIRA",
+   "dre": "SANTO AMARO",
+   "criancas_0_4_residentes": 10117,
+   "matriculas_0_4_ativas": 7951,
+   "matriculas_por_100_criancas": 78.6
+  },
+  {
+   "distrito": "SACOMA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 13974,
+   "matriculas_0_4_ativas": 11023,
+   "matriculas_por_100_criancas": 78.9
+  },
+  {
+   "distrito": "BOM RETIRO",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 1857,
+   "matriculas_0_4_ativas": 1515,
+   "matriculas_por_100_criancas": 81.6
+  },
+  {
+   "distrito": "GRAJAU",
+   "dre": "CAPELA DO SOCORRO",
+   "criancas_0_4_residentes": 24398,
+   "matriculas_0_4_ativas": 20177,
+   "matriculas_por_100_criancas": 82.7
+  },
+  {
+   "distrito": "JAGUARE",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 3220,
+   "matriculas_0_4_ativas": 2711,
+   "matriculas_por_100_criancas": 84.2
+  },
+  {
+   "distrito": "CIDADE ADEMAR",
+   "dre": "SANTO AMARO",
+   "criancas_0_4_residentes": 13830,
+   "matriculas_0_4_ativas": 11695,
+   "matriculas_por_100_criancas": 84.6
+  },
+  {
+   "distrito": "PONTE RASA",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 4324,
+   "matriculas_0_4_ativas": 3678,
+   "matriculas_por_100_criancas": 85.1
+  },
+  {
+   "distrito": "VILA SONIA",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 6314,
+   "matriculas_0_4_ativas": 5437,
+   "matriculas_por_100_criancas": 86.1
+  },
+  {
+   "distrito": "FREGUESIA DO O",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "criancas_0_4_residentes": 5964,
+   "matriculas_0_4_ativas": 5216,
+   "matriculas_por_100_criancas": 87.5
+  },
+  {
+   "distrito": "CARRAO",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 3398,
+   "matriculas_0_4_ativas": 2978,
+   "matriculas_por_100_criancas": 87.6
+  },
+  {
+   "distrito": "ANHANGUERA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 4572,
+   "matriculas_0_4_ativas": 4034,
+   "matriculas_por_100_criancas": 88.2
+  },
+  {
+   "distrito": "CAMPO LIMPO",
+   "dre": "CAMPO LIMPO",
+   "criancas_0_4_residentes": 13603,
+   "matriculas_0_4_ativas": 12012,
+   "matriculas_por_100_criancas": 88.3
+  },
+  {
+   "distrito": "PARELHEIROS",
+   "dre": "CAPELA DO SOCORRO",
+   "criancas_0_4_residentes": 10259,
+   "matriculas_0_4_ativas": 9059,
+   "matriculas_por_100_criancas": 88.3
+  },
+  {
+   "distrito": "RAPOSO TAVARES",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 6806,
+   "matriculas_0_4_ativas": 6050,
+   "matriculas_por_100_criancas": 88.9
+  },
+  {
+   "distrito": "VILA MEDEIROS",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 5748,
+   "matriculas_0_4_ativas": 5226,
+   "matriculas_por_100_criancas": 90.9
+  },
+  {
+   "distrito": "PERUS",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 5412,
+   "matriculas_0_4_ativas": 4965,
+   "matriculas_por_100_criancas": 91.7
+  },
+  {
+   "distrito": "BELA VISTA",
+   "dre": "IPIRANGA",
+   "criancas_0_4_residentes": 1572,
+   "matriculas_0_4_ativas": 1456,
+   "matriculas_por_100_criancas": 92.6
+  },
+  {
+   "distrito": "CACHOEIRINHA",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "criancas_0_4_residentes": 7911,
+   "matriculas_0_4_ativas": 7348,
+   "matriculas_por_100_criancas": 92.9
+  },
+  {
+   "distrito": "CAPAO REDONDO",
+   "dre": "CAMPO LIMPO",
+   "criancas_0_4_residentes": 15041,
+   "matriculas_0_4_ativas": 14058,
+   "matriculas_por_100_criancas": 93.5
+  },
+  {
+   "distrito": "SAPOPEMBA",
+   "dre": "SAO MATEUS",
+   "criancas_0_4_residentes": 14172,
+   "matriculas_0_4_ativas": 13430,
+   "matriculas_por_100_criancas": 94.8
+  },
+  {
+   "distrito": "ARTUR ALVIM",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 4333,
+   "matriculas_0_4_ativas": 4166,
+   "matriculas_por_100_criancas": 96.1
+  },
+  {
+   "distrito": "VILA JACUI",
+   "dre": "SAO MIGUEL",
+   "criancas_0_4_residentes": 7659,
+   "matriculas_0_4_ativas": 7566,
+   "matriculas_por_100_criancas": 98.8
+  },
+  {
+   "distrito": "SAO RAFAEL",
+   "dre": "SAO MATEUS",
+   "criancas_0_4_residentes": 9655,
+   "matriculas_0_4_ativas": 9683,
+   "matriculas_por_100_criancas": 100.3
+  },
+  {
+   "distrito": "CANGAIBA",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 7654,
+   "matriculas_0_4_ativas": 7709,
+   "matriculas_por_100_criancas": 100.7
+  },
+  {
+   "distrito": "CIDADE DUTRA",
+   "dre": "CAPELA DO SOCORRO",
+   "criancas_0_4_residentes": 9503,
+   "matriculas_0_4_ativas": 9646,
+   "matriculas_por_100_criancas": 101.5
+  },
+  {
+   "distrito": "JOSE BONIFACIO",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 7551,
+   "matriculas_0_4_ativas": 7666,
+   "matriculas_por_100_criancas": 101.5
+  },
+  {
+   "distrito": "BRASILANDIA",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "criancas_0_4_residentes": 14668,
+   "matriculas_0_4_ativas": 14910,
+   "matriculas_por_100_criancas": 101.6
+  },
+  {
+   "distrito": "JARAGUA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 12684,
+   "matriculas_0_4_ativas": 13155,
+   "matriculas_por_100_criancas": 103.7
+  },
+  {
+   "distrito": "VILA MARIA",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 5762,
+   "matriculas_0_4_ativas": 5982,
+   "matriculas_por_100_criancas": 103.8
+  },
+  {
+   "distrito": "IGUATEMI",
+   "dre": "SAO MATEUS",
+   "criancas_0_4_residentes": 10342,
+   "matriculas_0_4_ativas": 10955,
+   "matriculas_por_100_criancas": 105.9
+  },
+  {
+   "distrito": "SAO MATEUS",
+   "dre": "SAO MATEUS",
+   "criancas_0_4_residentes": 8459,
+   "matriculas_0_4_ativas": 9130,
+   "matriculas_por_100_criancas": 107.9
+  },
+  {
+   "distrito": "ERMELINO MATARAZZO",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 6194,
+   "matriculas_0_4_ativas": 6698,
+   "matriculas_por_100_criancas": 108.1
+  },
+  {
+   "distrito": "VILA FORMOSA",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 3846,
+   "matriculas_0_4_ativas": 4187,
+   "matriculas_por_100_criancas": 108.9
+  },
+  {
+   "distrito": "MORUMBI",
+   "dre": "BUTANTA",
+   "criancas_0_4_residentes": 1590,
+   "matriculas_0_4_ativas": 1748,
+   "matriculas_por_100_criancas": 109.9
+  },
+  {
+   "distrito": "SAO MIGUEL",
+   "dre": "SAO MIGUEL",
+   "criancas_0_4_residentes": 4230,
+   "matriculas_0_4_ativas": 4902,
+   "matriculas_por_100_criancas": 115.9
+  },
+  {
+   "distrito": "ITAQUERA",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 11677,
+   "matriculas_0_4_ativas": 14224,
+   "matriculas_por_100_criancas": 121.8
+  },
+  {
+   "distrito": "VILA CURUCA",
+   "dre": "SAO MIGUEL",
+   "criancas_0_4_residentes": 8048,
+   "matriculas_0_4_ativas": 9808,
+   "matriculas_por_100_criancas": 121.9
+  },
+  {
+   "distrito": "CIDADE LIDER",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 7441,
+   "matriculas_0_4_ativas": 9078,
+   "matriculas_por_100_criancas": 122.0
+  },
+  {
+   "distrito": "JARDIM HELENA",
+   "dre": "SAO MIGUEL",
+   "criancas_0_4_residentes": 8220,
+   "matriculas_0_4_ativas": 10883,
+   "matriculas_por_100_criancas": 132.4
+  },
+  {
+   "distrito": "JACANA",
+   "dre": "JACANA/TREMEMBE",
+   "criancas_0_4_residentes": 4855,
+   "matriculas_0_4_ativas": 6481,
+   "matriculas_por_100_criancas": 133.5
+  },
+  {
+   "distrito": "PARI",
+   "dre": "PENHA",
+   "criancas_0_4_residentes": 891,
+   "matriculas_0_4_ativas": 1198,
+   "matriculas_por_100_criancas": 134.5
+  },
+  {
+   "distrito": "GUAIANASES",
+   "dre": "GUAIANASES",
+   "criancas_0_4_residentes": 6933,
+   "matriculas_0_4_ativas": 9492,
+   "matriculas_por_100_criancas": 136.9
+  },
+  {
+   "distrito": "PARQUE DO CARMO",
+   "dre": "ITAQUERA",
+   "criancas_0_4_residentes": 4296,
+   "matriculas_0_4_ativas": 5893,
+   "matriculas_por_100_criancas": 137.2
+  },
+  {
+   "distrito": "ITAIM PAULISTA",
+   "dre": "SAO MIGUEL",
+   "criancas_0_4_residentes": 12388,
+   "matriculas_0_4_ativas": 18535,
+   "matriculas_por_100_criancas": 149.6
+  },
+  {
+   "distrito": "JAGUARA",
+   "dre": "PIRITUBA/JARAGUA",
+   "criancas_0_4_residentes": 1144,
+   "matriculas_0_4_ativas": 1723,
+   "matriculas_por_100_criancas": 150.6
+  },
+  {
+   "distrito": "CIDADE TIRADENTES",
+   "dre": "GUAIANASES",
+   "criancas_0_4_residentes": 13019,
+   "matriculas_0_4_ativas": 20476,
+   "matriculas_por_100_criancas": 157.3
+  },
+  {
+   "distrito": "LAJEADO",
+   "dre": "GUAIANASES",
+   "criancas_0_4_residentes": 10527,
+   "matriculas_0_4_ativas": 17867,
+   "matriculas_por_100_criancas": 169.7
+  }
+ ],
+ "oferta_municipio": {
+  "criancas_0_4": 598406,
+  "matriculas_0_4": 514131,
+  "por_100": 85.9,
+  "distritos_abaixo_de_50": 25,
+  "distritos_acima_de_100": 25
+ },
+ "criancas_por_turma_creche": [
+  {
+   "ano": 2019,
+   "nivel": "MUNICIPIO",
+   "dre": "(TODAS)",
+   "alunos_por_turma": 11.5,
+   "turmas_ativas_junho": 29138,
+   "alunos_ativos_junho": 334443
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "BUTANTA",
+   "alunos_por_turma": 10.9,
+   "turmas_ativas_junho": 1329,
+   "alunos_ativos_junho": 14486
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "CAMPO LIMPO",
+   "alunos_por_turma": 11.9,
+   "turmas_ativas_junho": 3812,
+   "alunos_ativos_junho": 45204
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "CAPELA DO SOCORRO",
+   "alunos_por_turma": 11.9,
+   "turmas_ativas_junho": 2415,
+   "alunos_ativos_junho": 28656
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "alunos_por_turma": 11.4,
+   "turmas_ativas_junho": 2297,
+   "alunos_ativos_junho": 26241
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "GUAIANASES",
+   "alunos_por_turma": 10.8,
+   "turmas_ativas_junho": 2445,
+   "alunos_ativos_junho": 26523
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "IPIRANGA",
+   "alunos_por_turma": 11.0,
+   "turmas_ativas_junho": 2336,
+   "alunos_ativos_junho": 25598
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "ITAQUERA",
+   "alunos_por_turma": 11.4,
+   "turmas_ativas_junho": 2137,
+   "alunos_ativos_junho": 24428
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "JACANA/TREMEMBE",
+   "alunos_por_turma": 11.5,
+   "turmas_ativas_junho": 1864,
+   "alunos_ativos_junho": 21483
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "PENHA",
+   "alunos_por_turma": 11.3,
+   "turmas_ativas_junho": 2071,
+   "alunos_ativos_junho": 23400
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "PIRITUBA/JARAGUA",
+   "alunos_por_turma": 11.5,
+   "turmas_ativas_junho": 2199,
+   "alunos_ativos_junho": 25236
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "SANTO AMARO",
+   "alunos_por_turma": 11.9,
+   "turmas_ativas_junho": 1801,
+   "alunos_ativos_junho": 21365
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "SAO MATEUS",
+   "alunos_por_turma": 11.8,
+   "turmas_ativas_junho": 2081,
+   "alunos_ativos_junho": 24561
+  },
+  {
+   "ano": 2019,
+   "nivel": "DRE",
+   "dre": "SAO MIGUEL",
+   "alunos_por_turma": 11.6,
+   "turmas_ativas_junho": 2351,
+   "alunos_ativos_junho": 27262
+  },
+  {
+   "ano": 2024,
+   "nivel": "MUNICIPIO",
+   "dre": "(TODAS)",
+   "alunos_por_turma": 11.0,
+   "turmas_ativas_junho": 32007,
+   "alunos_ativos_junho": 351906
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "BUTANTA",
+   "alunos_por_turma": 10.7,
+   "turmas_ativas_junho": 1394,
+   "alunos_ativos_junho": 14874
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "CAMPO LIMPO",
+   "alunos_por_turma": 10.8,
+   "turmas_ativas_junho": 4243,
+   "alunos_ativos_junho": 45878
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "CAPELA DO SOCORRO",
+   "alunos_por_turma": 10.9,
+   "turmas_ativas_junho": 2589,
+   "alunos_ativos_junho": 28231
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "FREGUESIA/BRASILANDIA",
+   "alunos_por_turma": 10.1,
+   "turmas_ativas_junho": 2315,
+   "alunos_ativos_junho": 23425
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "GUAIANASES",
+   "alunos_por_turma": 11.3,
+   "turmas_ativas_junho": 2407,
+   "alunos_ativos_junho": 27252
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "IPIRANGA",
+   "alunos_por_turma": 11.4,
+   "turmas_ativas_junho": 2533,
+   "alunos_ativos_junho": 28818
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "ITAQUERA",
+   "alunos_por_turma": 11.1,
+   "turmas_ativas_junho": 2262,
+   "alunos_ativos_junho": 25038
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "JACANA/TREMEMBE",
+   "alunos_por_turma": 10.9,
+   "turmas_ativas_junho": 2077,
+   "alunos_ativos_junho": 22540
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "PENHA",
+   "alunos_por_turma": 11.4,
+   "turmas_ativas_junho": 2398,
+   "alunos_ativos_junho": 27330
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "PIRITUBA/JARAGUA",
+   "alunos_por_turma": 11.1,
+   "turmas_ativas_junho": 2595,
+   "alunos_ativos_junho": 28881
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "SANTO AMARO",
+   "alunos_por_turma": 10.6,
+   "turmas_ativas_junho": 1985,
+   "alunos_ativos_junho": 21060
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "SAO MATEUS",
+   "alunos_por_turma": 11.3,
+   "turmas_ativas_junho": 2528,
+   "alunos_ativos_junho": 28554
+  },
+  {
+   "ano": 2024,
+   "nivel": "DRE",
+   "dre": "SAO MIGUEL",
+   "alunos_por_turma": 11.2,
+   "turmas_ativas_junho": 2681,
+   "alunos_ativos_junho": 30025
+  }
+ ],
+ "rede_creche": [
+  {
+   "ano": 2019,
+   "rede": "CONVENIADA",
+   "jornada": "INTEGRAL",
+   "matriculas": 388750,
+   "participacao_no_ano": 0.847
+  },
+  {
+   "ano": 2019,
+   "rede": "DIRETA",
+   "jornada": "INTEGRAL",
+   "matriculas": 68857,
+   "participacao_no_ano": 0.15
+  },
+  {
+   "ano": 2019,
+   "rede": "DIRETA",
+   "jornada": "PARCIAL DIURNO",
+   "matriculas": 1389,
+   "participacao_no_ano": 0.003
+  },
+  {
+   "ano": 2024,
+   "rede": "CONVENIADA",
+   "jornada": "INTEGRAL",
+   "matriculas": 401524,
+   "participacao_no_ano": 0.8464
+  },
+  {
+   "ano": 2024,
+   "rede": "DIRETA",
+   "jornada": "INTEGRAL",
+   "matriculas": 72690,
+   "participacao_no_ano": 0.1532
+  },
+  {
+   "ano": 2024,
+   "rede": "DIRETA",
+   "jornada": "PARCIAL DIURNO",
+   "matriculas": 172,
+   "participacao_no_ano": 0.0004
+  }
+ ],
+ "matriculas_creche_por_ano": [
+  {
+   "ano": 2015,
+   "matriculas": 320691
+  },
+  {
+   "ano": 2016,
+   "matriculas": 354862
+  },
+  {
+   "ano": 2017,
+   "matriculas": 385584
+  },
+  {
+   "ano": 2018,
+   "matriculas": 437768
+  },
+  {
+   "ano": 2019,
+   "matriculas": 459093
+  },
+  {
+   "ano": 2020,
+   "matriculas": 418116
+  },
+  {
+   "ano": 2021,
+   "matriculas": 481213
+  },
+  {
+   "ano": 2022,
+   "matriculas": 544582
+  },
+  {
+   "ano": 2023,
+   "matriculas": 424235
+  },
+  {
+   "ano": 2024,
+   "matriculas": 474472
+  }
+ ],
+ "matriculas_2021_sem_data_de_inicio": {
+  "sem_data": 1410684,
+  "total": 1410684
+ },
+ "correlacao_fila_abandono": [
+  {
+   "ano": 2015,
+   "correlacao": -0.03,
+   "dres": 13
+  },
+  {
+   "ano": 2016,
+   "correlacao": 0.23,
+   "dres": 13
+  },
+  {
+   "ano": 2017,
+   "correlacao": 0.19,
+   "dres": 13
+  },
+  {
+   "ano": 2018,
+   "correlacao": 0.11,
+   "dres": 13
+  },
+  {
+   "ano": 2019,
+   "correlacao": -0.27,
+   "dres": 13
+  },
+  {
+   "ano": 2020,
+   "correlacao": -0.27,
+   "dres": 13
+  },
+  {
+   "ano": 2021,
+   "correlacao": -0.12,
+   "dres": 13
+  },
+  {
+   "ano": 2022,
+   "correlacao": 0.56,
+   "dres": 13
+  },
+  {
+   "ano": 2023,
+   "correlacao": 0.35,
+   "dres": 13
+  },
+  {
+   "ano": 2024,
+   "correlacao": 0.14,
+   "dres": 13
+  }
+ ],
+ "tres_maiores_dres": {
+  "dres": [
+   "IPIRANGA",
+   "JACANA/TREMEMBE",
+   "PENHA"
+  ],
+  "fila": 1514,
+  "parte": 0.417
+ }
+}

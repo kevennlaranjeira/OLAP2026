@@ -1,0 +1,25 @@
+% ============================================================================
+% Parte da seção (d) do relatório do Projeto 2: o nível de componentes do C4 e a tabela de
+% tecnologias (tarefa T7). O contexto e os contêineres estão no arquivo principal (K5).
+% ============================================================================
+
+\paragraph{Componentes.} A Figura~\ref{fig:c4-componentes} amplia o contêiner da aplicação de linha de comando e mostra os módulos que executam cada etapa. A linha de comando (\cod{cli.py}, \cod{pipeline.py} e \cod{config.py}) interpreta a etapa pedida e executa as etapas na ordem do fluxo de dados. A extração (\cod{extracao/}) seleciona os recursos do recorte no portal e no servidor do IBGE e confere o manifesto. A preparação (\cod{preparacao.py}) descompacta os pacotes e converte os CSV para Parquet. A carga (\cod{carga/carregar.py}) cria as tabelas a partir dos arquivos de DDL (\cod{sql/ddl}) e grava as dimensões e os fatos. Ela aplica as regras do componente de transformação (\cod{transformacao/}), que tem um módulo por assunto: colunas do microdado entre os anos, datas, idade, nomes e códigos, escolas, séries, desfechos, fila e Censo. A qualidade (\cod{qualidade/verificacoes.py}) executa as 14 verificações, e as consultas (\cod{consultas/executar.py}) executam um arquivo na linguagem de consulta estruturada (SQL, do inglês \emph{Structured Query Language}) por consulta (\cod{sql/consultas}). A Tabela~\ref{tab:tecnologias} relaciona as tecnologias do pipeline.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{>{\raggedright}p{3.6cm}>{\raggedright}p{3.0cm}>{\raggedright\arraybackslash}p{8.2cm}}
+\toprule
+\textbf{Tecnologia} & \textbf{Versão} & \textbf{Uso}\\\midrule
+Python & 3.11 ou superior & linguagem da aplicação, testada nas versões 3.11 e 3.13 \\
+DuckDB & 1.1 ou superior, abaixo da 2 & conversão para Parquet, área de preparação, data warehouse e consultas analíticas; a versão 2.0.0 calculou uma soma incorreta na consulta C3 \\
+pandas e pyarrow & 2.2 e 15 ou superiores & tabelas intermediárias da transformação e troca de dados com o DuckDB \\
+7-Zip & instalado no sistema & descompactação do pacote dos microdados de 2019 a 2021, publicado em RAR \\
+pytest, pytest-cov e ruff & 8, 5 e 0.6 ou superiores & testes automatizados, com cobertura mínima de 85\%, e análise estática do código \\
+Git, GitHub e GitHub Actions & sem versão fixada & versionamento, revisão por \emph{pull request} e integração contínua \\
+LaTeX (XeLaTeX), TikZ e pgfplots & sem versão fixada & este relatório, os desenhos dos esquemas e do C4 e os gráficos das consultas \\
+pptxgenjs (Node.js) & sem versão fixada & slides da apresentação, gerados a partir de um arquivo de dados \\
+\bottomrule
+\end{tabular}
+\caption{Tecnologias do pipeline de implementação e o uso de cada uma.}
+\label{tab:tecnologias}
+\end{table}

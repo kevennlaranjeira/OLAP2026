@@ -39,9 +39,29 @@ Os números do relatório, da documentação e dos slides vêm da carga com os d
 
 3. **Entregar** o PDF [relatorio/relatorio-projeto1.pdf](relatorio/relatorio-projeto1.pdf) e a apresentação no local definido no critério de avaliação da disciplina.
 
-## Para o Projeto 2
+## Projeto 2
 
-O enunciado do Projeto 1 diz que as correções apontadas na primeira parte devem ser feitas por nós e que o documento corrigido do Projeto 1 é entregue junto com o da segunda parte. O retorno da apresentação de 29 de outubro, com a leitura de cada ponto e o que muda na entrega 2, está em [13 Modelagem e correções](13-correcoes.md).
+O Projeto 2 pede o pitch para gestores municipais (15 minutos de apresentação e 25 de perguntas), o relatório com até 7 páginas sem capa e índice, com as figuras no apêndice, e o documento do Projeto 1 corrigido, entregue junto. O retorno da apresentação de 29 de outubro e a resposta a cada ponto estão em [13 Modelagem e correções](13-correcoes.md).
+
+| Item | Onde está | Situação |
+|---|---|---|
+| Correções da modelagem: os quatro comentários do e-mail e as cinco anotações dos slides | banco, DDL, verificações e consultas; decisões D24 a D29 em [06 Decisões](06-decisoes.md) | prontas e conferidas na carga real de 2 de dezembro |
+| Seção 1 do relatório: motivação | [relatorio/relatorio-projeto2.tex](relatorio/relatorio-projeto2.tex) | pronta |
+| Seção 2: novos esquemas e mudanças | [relatorio/secao-b-esquemas.tex](relatorio/secao-b-esquemas.tex), com as figuras no apêndice A | pronta |
+| Seção 3: ETL | [relatorio/secao-c-etl.tex](relatorio/secao-c-etl.tex) | pronta |
+| Seção 4: pipeline em C4 (contexto, contêineres e componentes) e tecnologias | [relatorio/relatorio-projeto2.tex](relatorio/relatorio-projeto2.tex) e [relatorio/secao-d-componentes.tex](relatorio/secao-d-componentes.tex), com as figuras no apêndice B | pronta |
+| Seção 5: consultas, com a operação de cada uma | [relatorio/secao-e-consultas.tex](relatorio/secao-e-consultas.tex), com um gráfico por consulta no apêndice C | pronta |
+| PDF do relatório do Projeto 2 | [relatorio/relatorio-projeto2.pdf](relatorio/relatorio-projeto2.pdf) | gerado em 2 de dezembro: corpo nas páginas 2 a 8 (7 páginas, sem capa e índice), 19 páginas com o apêndice |
+| Projeto 1 corrigido | [relatorio/relatorio-projeto1.pdf](relatorio/relatorio-projeto1.pdf), gerado de [relatorio-projeto1.tex](relatorio/relatorio-projeto1.tex) | gerado em 2 de dezembro, com as correções (27 páginas) |
+| Pitch | [apresentacao2/](apresentacao2/), 15 slides em quatro blocos de 3 min 45 s | pronto; os números continuam valendo, porque as consultas deram o mesmo resultado na recarga |
+| Banco de perguntas para os 25 minutos | fora do repositório, com o Kevenn | atualizado em 2 de dezembro |
+
+As imagens de [modelagem/](modelagem/) e os slides do Projeto 1 (pptx, HTML e PDF) também foram gerados de novo em 2 de dezembro, com os esquemas corrigidos e o texto de Ocupação de Turma (medidas de junho semiaditivas) e de Território e Setor Censitário (até região e país). Se algum esquema mudar, a ordem para gerar tudo de novo é: `xelatex figuras.tex` e `pdftoppm -r 300` em `modelagem/`, `latexmk -xelatex modelagem.tex`, `node apresentacao/gerar.js`, `python apresentacao/embutir_figuras.py` e o PDF impresso do HTML com `?imprimir`. Os testes de coerência exigem que o pptx e o HTML usem as mesmas imagens de `modelagem/`.
+
+## O que ainda falta a gente fazer no Projeto 2
+
+1. **Ensaiar o pitch** com cronômetro e 10 minutos de perguntas sorteadas do banco.
+2. **Entregar** no local definido pela disciplina e deixar o comprovante no grupo.
 
 ## Regenerar a apresentação
 

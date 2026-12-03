@@ -52,7 +52,7 @@ Os quatro comentários da apresentação de 29 de outubro e o trabalho de modela
 | 3 | atributos que não descrevem a dimensão | `participacao_dre` vai para `meta_dre_distrito`; os quatro de Ano Letivo e Tempo saem para `meta_microdado_ano` e `meta_publicacao_mes`, ou deixam de existir no caso de `fila_publicada` (D26); Ano Letivo continua dimensão própria (D27) | DDL, carga, desenhos, relatório, docs/03 |
 | 4 | falta visão global da constelação | constelação redesenhada com as cinco tabelas de fatos e as catorze dimensões completas, cada uma com nome, chave primária e atributos | `esquemas/constelacao.tex` |
 
-Os atributos novos aparecem em âmbar nos desenhos. O PDF e os PNG de [modelagem/](modelagem/) ainda são os do Projeto 1: precisam ser gerados de novo (`latexmk -xelatex modelagem.tex` e `figuras.tex`). A verificação de que desenho, DDL, relatório e documentação contam a mesma história continua automática: `pytest tests/test_modelo.py` (22 testes), agora com 29 relações de hierarquia em Q13 e 11 regras em Q14.
+Os atributos novos aparecem em âmbar nos desenhos. O PDF e os PNG de [modelagem/](modelagem/) foram gerados de novo em 2 de dezembro (`latexmk -xelatex modelagem.tex` e `figuras.tex`), junto com os slides do Projeto 1, que usam os PNG. A verificação de que desenho, DDL, relatório e documentação contam a mesma história continua automática: `pytest tests/test_modelo.py` (22 testes), agora com 29 relações de hierarquia em Q13 e 11 regras em Q14.
 
 ## Checklist do enunciado sobre a modelagem
 
