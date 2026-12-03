@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- Renata, personagem hipotética do pitch. Desenho do grupo, na paleta do pitch.
+       O PNG dos slides é gerado deste arquivo pelo Chrome sem janela (modo headless),
+       com janela de 800 por 800 e fundo transparente. -->
+  <defs>
+    <clipPath id="moldura"><circle cx="400" cy="400" r="400"/></clipPath>
+  </defs>
+  <circle cx="400" cy="400" r="400" fill="#ECE4D6"/>
+  <g clip-path="url(#moldura)">
+    <!-- cabelo, atrás da cabeça -->
+    <path d="M222,340 Q210,200 330,160 Q400,138 470,160 Q590,200 578,340 Q590,520 560,600 L240,600 Q210,520 222,340 Z" fill="#2B211C"/>
+    <!-- pescoço -->
+    <path d="M352,440 L448,440 L452,590 Q400,622 348,590 Z" fill="#B57552"/>
+    <!-- blazer -->
+    <path d="M110,800 Q120,640 250,592 Q300,574 348,566 L400,640 L452,566 Q500,574 550,592 Q680,640 690,800 Z" fill="#008C7E"/>
+    <!-- camisa -->
+    <path d="M348,566 L400,640 L452,566 L470,575 L400,720 L330,575 Z" fill="#F5F1EA"/>
+    <!-- lapelas -->
+    <path d="M330,575 L400,720 L372,800 L262,800 Q300,690 318,590 Z" fill="#00776B"/>
+    <path d="M470,575 L400,720 L428,800 L538,800 Q500,690 482,590 Z" fill="#00776B"/>
+    <!-- broche: o ponto da vaga -->
+    <circle cx="560" cy="700" r="30" fill="none" stroke="#D9532B" stroke-width="5" opacity="0.7"/>
+    <circle cx="560" cy="700" r="13" fill="#D9532B"/>
+    <!-- orelhas -->
+    <ellipse cx="284" cy="372" rx="20" ry="32" fill="#BF8160"/>
+    <ellipse cx="516" cy="372" rx="20" ry="32" fill="#BF8160"/>
+    <!-- rosto -->
+    <ellipse cx="400" cy="352" rx="118" ry="142" fill="#C98E6B"/>
+    <!-- franja -->
+    <path d="M276,350 Q268,212 400,200 Q532,212 524,350 Q505,280 440,262 Q420,300 360,300 Q300,300 276,350 Z" fill="#2B211C"/>
+    <!-- sobrancelhas -->
+    <path d="M330,322 Q356,310 384,320" stroke="#2B211C" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M416,320 Q444,310 470,322" stroke="#2B211C" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- olhos -->
+    <ellipse cx="358" cy="362" rx="9" ry="11" fill="#1C2B27"/>
+    <ellipse cx="442" cy="362" rx="9" ry="11" fill="#1C2B27"/>
+    <!-- óculos -->
+    <rect x="318" y="334" width="80" height="58" rx="22" fill="none" stroke="#1C2B27" stroke-width="6"/>
+    <rect x="402" y="334" width="80" height="58" rx="22" fill="none" stroke="#1C2B27" stroke-width="6"/>
+    <path d="M398,356 Q400,350 402,356" stroke="#1C2B27" stroke-width="6" fill="none"/>
+    <!-- nariz -->
+    <path d="M402,382 Q390,418 404,424" stroke="#A8694A" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- bochechas -->
+    <circle cx="336" cy="420" r="22" fill="#D9532B" opacity="0.16"/>
+    <circle cx="464" cy="420" r="22" fill="#D9532B" opacity="0.16"/>
+    <!-- sorriso -->
+    <path d="M366,448 Q400,474 434,448" stroke="#7E3F31" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
