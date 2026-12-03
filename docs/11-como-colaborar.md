@@ -1,10 +1,10 @@
-# Guia do grupo: acessar, usar, modificar e testar o projeto
+# Como colaborar: acessar, usar, modificar e testar o projeto
 
-Fizemos este guia para quem entrou agora no trabalho e quer ler o relatório, sugerir mudanças, mexer no código ou rodar os testes. Dá para seguir do começo ao fim ou pular direto para a parte que interessa. As partes 1 a 4 não exigem instalar nada.
+Este guia é para quem quer ler o relatório, sugerir mudanças, mexer no código ou rodar os testes. Dá para seguir do começo ao fim ou pular direto para a parte que interessa. As partes 1 a 4 não exigem instalar nada.
 
 | Quero... | Vá para |
 |---|---|
-| entrar no repositório | [1. Acesso](#1-acesso-ao-repositório) |
+| acessar o repositório | [1. Acesso](#1-acesso-ao-repositório) |
 | entender onde fica cada coisa | [2. Mapa do repositório](#2-mapa-do-repositório) |
 | sugerir uma mudança sem instalar nada | [3. Sugerir mudanças pelo navegador](#3-sugerir-mudanças-pelo-navegador) |
 | achar, editar e compilar o relatório | [4. Editar o relatório](#4-editar-o-relatório-latex) |
@@ -16,18 +16,9 @@ Fizemos este guia para quem entrou agora no trabalho e quer ler o relatório, su
 
 ## 1. Acesso ao repositório
 
-O repositório é privado: https://github.com/kevennlaranjeira/OLAP2026. Só entra quem foi convidado.
+O repositório é público: https://github.com/kevennlaranjeira/OLAP2026. Qualquer pessoa lê os arquivos, baixa o projeto e abre Issues, sem precisar de convite.
 
-### Quem ainda não tem acesso
-
-1. Crie uma conta em https://github.com, se ainda não tiver.
-2. Mande ao Kevenn o seu nome de usuário do GitHub (aparece no canto superior direito, ao clicar na foto) ou o e-mail da conta.
-3. O convite chega por e-mail. Também dá para aceitar em https://github.com/kevennlaranjeira/OLAP2026/invitations, já logado.
-4. Depois de aceitar, o repositório aparece em https://github.com/kevennlaranjeira/OLAP2026. Se a página der erro 404, o convite ainda não foi aceito ou foi feito para outra conta.
-
-### Para o Kevenn convidar alguém
-
-No repositório, vá em **Settings > Collaborators > Add people**, digite o usuário ou o e-mail e confirme. O convite vale por 7 dias; se expirar, é só mandar de novo. Num repositório de conta pessoal todo colaborador tem a mesma permissão: lê tudo, cria branches e pull requests e também consegue enviar direto para a `main` (a parte 9 explica por que é melhor não fazer isso).
+Os integrantes do grupo são colaboradores do repositório e criam branches nele. Quem é de fora contribui por um fork (botão **Fork**, no canto superior direito): faz as mudanças na própria cópia e abre o pull request para este repositório, com o mesmo fluxo da [parte 9](#9-fluxo-de-trabalho-em-equipe).
 
 ## 2. Mapa do repositório
 
@@ -38,15 +29,22 @@ OLAP2026/
     relatorio/
       relatorio-projeto1.tex     texto-fonte do relatório (LaTeX)
       relatorio-projeto1.pdf     relatório compilado, o arquivo de entrega
+      relatorio-projeto2.tex     texto-fonte do relatório do Projeto 2, com secao-*.tex e apendice-*.tex
+      relatorio-projeto2.pdf     relatório do Projeto 2 compilado
       esquemas/*.tex             desenhos das estrelas e da constelação (TikZ)
+      pipeline/*.tex             diagramas C4 do pipeline (Projeto 2)
+      graficos/                  dados e script dos gráficos das consultas (Projeto 2)
     apresentacao/
       gerar.js                   script que gera os slides
       apresentacao-projeto1.pptx slides gerados (28 slides)
       apresentacao-projeto1.html a mesma apresentação, para abrir no navegador
       apresentacao-projeto1.pdf  a mesma apresentação em PDF, que o GitHub mostra sem baixar
       embutir_figuras.py         atualiza as figuras guardadas dentro do HTML
+    apresentacao2/
+      gerar.js                   script que gera o pitch do Projeto 2
+      apresentacao-projeto2.pptx pitch gerado (17 slides), com o PDF ao lado
     modelagem/                   os mesmos esquemas em PNG e num PDF separado
-    01 a 12 *.md                 documentação técnica (fontes, fluxo, modelo, consultas, decisões...)
+    01 a 13 *.md                 documentação (fontes, fluxo, modelo, consultas, decisões, entregas...)
     relatorios/qualidade.md      resultado das 14 verificações na última carga real
   src/dw_sme/                    código do pipeline (Python)
     sql/ddl/                     criação das tabelas do data warehouse
@@ -58,9 +56,9 @@ OLAP2026/
 
 A pasta `data/`, onde ficam os dados baixados e o banco, nunca vai para o GitHub: cada um gera a sua (parte 8).
 
-Os documentos que mais ajudam quem chega agora:
+Os documentos que mais ajudam quem conhece o projeto agora:
 
-- [08 Pendências da entrega](08-pendencias-da-entrega.md): o que falta e quem apresenta cada bloco;
+- [08 Entregas](08-entregas.md): o que cada trabalho pede, onde está cada item e quem apresenta cada bloco;
 - [03 Modelo dimensional](03-modelo-dimensional.md): grãos, dimensões, fatos e hierarquias, em texto corrido;
 - [05 Consultas](05-consultas.md): as oito consultas com pergunta, justificativa e resultado real;
 - [06 Decisões](06-decisoes.md): cada decisão de projeto com a alternativa descartada.
@@ -99,6 +97,8 @@ Em qualquer pull request, aba **Files changed**: passe o mouse sobre a linha, cl
 ### Os arquivos do relatório
 
 O relatório é escrito em LaTeX. O texto-fonte é [`docs/relatorio/relatorio-projeto1.tex`](relatorio/relatorio-projeto1.tex), e o PDF compilado, que é o arquivo de entrega, fica ao lado: [`docs/relatorio/relatorio-projeto1.pdf`](relatorio/relatorio-projeto1.pdf). Os desenhos dos esquemas estrela e da constelação ficam em [`docs/relatorio/esquemas/`](relatorio/esquemas/), um arquivo `.tex` por desenho.
+
+O relatório do Projeto 2 segue o mesmo esquema: o texto-fonte é [`relatorio-projeto2.tex`](relatorio/relatorio-projeto2.tex), que puxa uma seção por arquivo (`secao-b` a `secao-e`) e os apêndices (`apendice-a` a `apendice-c`). Os diagramas C4 ficam em [`pipeline/`](relatorio/pipeline/), e os gráficos das consultas, em [`graficos/`](relatorio/graficos/).
 
 No GitHub, abra a pasta `docs`, depois `relatorio`, e clique no arquivo. O botão **Raw** mostra o texto puro, e o ícone de download baixa o arquivo. Para pedir uma mudança sem editar, use uma Issue (parte 3).
 
@@ -173,7 +173,7 @@ npm install pptxgenjs
 node docs/apresentacao/gerar.js
 ```
 
-O texto de cada slide está no `gerar.js`, em blocos marcados com comentários como `// 7. fontes`. Em `novoSlide(titulo, bloco, minutos, notas)`, o terceiro argumento é o tempo previsto do slide e o quarto são as notas de fala. Cores, rodapé com número da página, transições e animações também saem do script (ver [08 Pendências](08-pendencias-da-entrega.md#regenerar-a-apresentação)). O `npm install` cria `node_modules/`, `package.json` e `package-lock.json` na pasta do projeto; os três já estão no `.gitignore` e não vão para o GitHub.
+O texto de cada slide está no `gerar.js`, em blocos marcados com comentários como `// 7. fontes`. Em `novoSlide(titulo, bloco, minutos, notas)`, o terceiro argumento é o tempo previsto do slide e o quarto são as notas de fala. Cores, rodapé com número da página, transições e animações também saem do script (ver [08 Entregas](08-entregas.md#gerar-os-materiais-de-novo)). O pitch do Projeto 2 é gerado do mesmo jeito, por `docs/apresentacao2/gerar.js`. O `npm install` cria `node_modules/`, `package.json` e `package-lock.json` na pasta do projeto; os três já estão no `.gitignore` e não vão para o GitHub.
 
 ### Direto no PowerPoint
 
@@ -181,8 +181,6 @@ Também funciona, com duas ressalvas:
 
 - se alguém rodar o `gerar.js` depois, as edições feitas à mão se perdem, porque o script gera o arquivo do zero;
 - os testes conferem que existem 28 slides, que toda nota começa com `Apresenta: <nome> (bloco N de 4). Tempo previsto: X min.` e que cada bloco soma o tempo combinado (7 minutos no bloco 1 e 5 nos outros). Mantenha esse formato nas notas.
-
-A gente precisa combinar qual dos dois caminhos vai usar até a entrega.
 
 ### Versão em HTML
 
@@ -260,7 +258,7 @@ Os testes não precisam de internet nem dos dados reais, e levam cerca de 1 minu
 .venv/Scripts/python -m pytest
 ```
 
-O resultado esperado termina com algo como `505 passed` (o número cresce quando entram testes novos). Qualquer `failed` ou `error` indica um problema.
+O resultado esperado termina com algo como `537 passed` (o número cresce quando entram testes novos). Qualquer `failed` ou `error` indica um problema.
 
 Para rodar só uma parte:
 
@@ -289,16 +287,16 @@ Reescrever um parágrafo do relatório não quebra teste. Os testes reclamam qua
 | uma hierarquia (`\hier{...}`) | o DDL em `src/dw_sme/sql/ddl/` e `docs/03-modelo-dimensional.md` | `test_hierarquias_iguais_no_relatorio_no_ddl_e_na_documentacao` |
 | uma caixa ou ligação de um esquema | o DDL (as caixas mostram as colunas das tabelas) | `test_caixas_do_desenho_batem_com_o_ddl` e vizinhos em `test_modelo.py` |
 | a matriz de barramento | o DDL e `docs/modelagem/modelagem.tex` | `test_matriz_de_barramento_bate_com_o_ddl` |
-| uma contagem citada em vários lugares (5 fatos, 14 dimensões, 14 verificações, 23 decisões) | README, `docs/` e relatório, que citam o mesmo número | `test_cinco_fatos_quatorze_dimensoes_vinte_e_sete_chaves_em_todo_lugar`, `test_quatorze_verificacoes_documentadas`, `test_decisoes_numeradas_em_sequencia` |
+| uma contagem citada em vários lugares (5 fatos, 14 dimensões, 14 verificações, 29 decisões) | README, `docs/` e relatório, que citam o mesmo número | `test_cinco_fatos_quatorze_dimensoes_vinte_e_sete_chaves_em_todo_lugar`, `test_quatorze_verificacoes_documentadas`, `test_decisoes_numeradas_em_sequencia` |
 | um link entre documentos | o arquivo para o qual ele aponta | `test_links_internos_apontam_para_arquivos_que_existem` |
 | a quantidade de slides | `gerar.js`, o HTML e o PDF, gerado de novo a partir do HTML | `test_pdf_da_apresentacao_tem_uma_pagina_por_slide` |
-| o número de slides ou o tempo de um slide | `docs/08-pendencias-da-entrega.md` e o tempo combinado de cada bloco | `test_vinte_e_oito_slides_em_quatro_blocos` e `test_cada_integrante_apresenta_no_tempo_combinado` |
+| o número de slides ou o tempo de um slide | `docs/08-entregas.md` e o tempo combinado de cada bloco | `test_vinte_e_oito_slides_em_quatro_blocos` e `test_cada_integrante_apresenta_no_tempo_combinado` |
 | um slide, um tempo ou um número de gráfico em uma das versões da apresentação | a outra versão (`gerar.js` ou `apresentacao-projeto1.html`) | `test_versao_html_tem_os_mesmos_slides_apresentadores_e_tempos` e `test_graficos_da_versao_html_usam_os_numeros_dos_slides` |
 | uma figura de `docs/modelagem/` | o `.pptx` (rodar o `gerar.js`) e o HTML (rodar o `embutir_figuras.py`) | `test_slides_usam_as_imagens_atuais_da_modelagem` e `test_versao_html_embute_as_imagens_atuais_da_modelagem` |
 
 Deixar no texto um marcador de pendência (um nome entre colchetes no lugar de um integrante, uma anotação de tarefa em maiúsculas ou texto falso de preenchimento) faz o teste `test_nenhum_texto_pendente_esquecido` falhar, de propósito. A lista exata do que ele procura está no próprio teste, em `tests/test_coerencia.py`.
 
-Quando um teste falha, a última linha da mensagem diz o arquivo e o que não bateu. Se a mudança foi intencional (por exemplo, decidimos mudar uma hierarquia), mude também os outros lugares da tabela acima. Se não sabe por que falhou, mande a mensagem no grupo.
+Quando um teste falha, a última linha da mensagem diz o arquivo e o que não bateu. Se a mudança foi intencional (por exemplo, decidimos mudar uma hierarquia), mude também os outros lugares da tabela acima. Se não souber por que falhou, abra uma Issue com a mensagem do teste.
 
 ## 8. Rodar o pipeline com os dados reais
 
@@ -306,7 +304,7 @@ Opcional: o relatório e os slides já têm os números da carga real. Rode se q
 
 ### Versão rápida: 2022 a 2024
 
-Baixa cerca de 220 MB, carrega os cinco fatos, inclusive a população do Censo 2022, e não precisa do 7-Zip. Na máquina do Kevenn o processo inteiro, com o download, levou 2 minutos.
+Baixa cerca de 220 MB, carrega os cinco fatos, inclusive a população do Censo 2022, e não precisa do 7-Zip. Num computador do grupo, o processo inteiro, com o download, levou 2 minutos.
 
 ```bash
 .venv/Scripts/python -m dw_sme tudo --anos 2022-2024
@@ -314,7 +312,7 @@ Baixa cerca de 220 MB, carrega os cinco fatos, inclusive a população do Censo 
 
 ### Versão completa: 2015 a 2024
 
-Baixa cerca de 650 MB, precisa do 7-Zip e de uns 3,5 GB livres. Na máquina do Kevenn, com os arquivos já baixados, a carga levou 3,5 minutos e o processo inteiro uns 10.
+Baixa cerca de 650 MB, precisa do 7-Zip e de uns 3,5 GB livres. No mesmo computador, com os arquivos já baixados, a carga levou 3,5 minutos e o processo inteiro uns 10.
 
 ```bash
 .venv/Scripts/python -m dw_sme tudo
@@ -334,7 +332,7 @@ ALERTA não é erro: indica um defeito conhecido das fontes, medido e documentad
 
 ## 9. Fluxo de trabalho em equipe
 
-A `main` é a versão que vai para a entrega. A ideia é que ninguém mande direto para ela: cada mudança vai numa branch e entra por pull request, para o GitHub rodar os testes e mais alguém de nós olhar antes.
+A `main` é a versão de referência do trabalho. Nenhuma mudança vai direto para ela: cada uma vai numa branch e entra por pull request, para o GitHub rodar os testes e outra pessoa revisar antes.
 
 ### 1. Atualize a sua cópia
 
@@ -351,7 +349,7 @@ git pull
 Use o seu nome e o assunto no nome da branch:
 
 ```bash
-git switch -c thiago/ajuste-secao-fontes
+git switch -c seu-nome/ajuste-secao-fontes
 ```
 
 ### 3. Faça as mudanças e confira
@@ -383,7 +381,7 @@ O projeto usa o padrão `tipo(área): descrição`. Os tipos mais usados aqui: `
 ### 5. Envie e abra o pull request
 
 ```bash
-git push -u origin thiago/ajuste-secao-fontes
+git push -u origin seu-nome/ajuste-secao-fontes
 ```
 
 O terminal mostra um link; ou abra o repositório no GitHub, onde aparece a faixa amarela **Compare & pull request**. Descreva o que mudou e clique em **Create pull request**.
@@ -394,7 +392,7 @@ Na página do pull request aparece a verificação **testes** (e, se o relatóri
 
 ### 7. Junte na `main`
 
-Com o ✓ verde e mais alguém de nós de acordo, clique em **Merge pull request**. Depois, **Delete branch**.
+Com o ✓ verde e a revisão de outra pessoa, clique em **Merge pull request**. Depois, **Delete branch**.
 
 No GitHub Desktop os passos são os mesmos: **Current branch > New branch**, depois **Commit to ...**, **Push origin** e **Create Pull Request**.
 
@@ -402,7 +400,6 @@ No GitHub Desktop os passos são os mesmos: **Current branch > New branch**, dep
 
 | Sintoma | O que fazer |
 |---|---|
-| a página do repositório dá erro 404 | o convite não foi aceito, ou você está logado com outra conta (parte 1) |
 | `git push` pede senha ou dá "Permission denied" | o GitHub não aceita mais senha no terminal. No Windows, o Git abre o navegador para login; se não abrir, instale o GitHub CLI e rode `gh auth login` |
 | `python` não é reconhecido | o Python não está no PATH: reinstale marcando **Add python.exe to PATH** |
 | `.venv/Scripts/python` não existe | rode `python -m venv .venv` dentro da pasta do projeto |

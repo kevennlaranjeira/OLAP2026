@@ -6,9 +6,18 @@ Nosso data warehouse sobre a rede municipal de educação de São Paulo, feito p
 
 A pergunta que organiza o modelo: **onde existe fila por vaga, onde existe oferta, e o que acontece com quem consegue a vaga**. Ela só é respondível porque a Secretaria Municipal de Educação publica, ao mesmo tempo, o microdado de cada matrícula e a fila de espera por distrito. O Censo 2022 do IBGE acrescenta quantas crianças moram em cada lugar.
 
-Tema da disciplina: política pública municipal. O data warehouse serve para o gestor decidir onde abrir vagas de educação infantil, acompanhar a ocupação das turmas e monitorar o abandono escolar por região.
+Tema da disciplina: política pública municipal. O data warehouse serve para o gestor decidir onde abrir vagas de educação infantil, acompanhar a ocupação das turmas e monitorar o abandono escolar por região. No pitch do Projeto 2 ele se chama **CrecheMap**.
 
-Chegou agora no grupo? Leia o [Guia do grupo](docs/11-guia-do-grupo.md): ele explica como entrar no repositório, sugerir mudanças, editar o relatório e os slides e rodar os testes.
+Para sugerir mudanças, editar o relatório e os slides ou rodar os testes, veja [11 Como colaborar](docs/11-como-colaborar.md).
+
+## Entregas
+
+| Trabalho | Relatório | Apresentação |
+|---|---|---|
+| Projeto 1 (29 de outubro de 2026) | [relatorio-projeto1.pdf](docs/relatorio/relatorio-projeto1.pdf), na versão corrigida entregue com o Projeto 2 | [pptx](docs/apresentacao/apresentacao-projeto1.pptx), [HTML](docs/apresentacao/apresentacao-projeto1.html) e [PDF](docs/apresentacao/apresentacao-projeto1.pdf), 28 slides |
+| Projeto 2 (3 e 4 de dezembro de 2026) | [relatorio-projeto2.pdf](docs/relatorio/relatorio-projeto2.pdf) | pitch do CrecheMap em [pptx](docs/apresentacao2/apresentacao-projeto2.pptx) e [PDF](docs/apresentacao2/apresentacao-projeto2.pdf), 17 slides |
+
+O que cada enunciado pede, onde está cada item e quem apresenta cada bloco estão em [08 Entregas](docs/08-entregas.md).
 
 ## Onde fica cada coisa
 
@@ -17,16 +26,16 @@ Chegou agora no grupo? Leia o [Guia do grupo](docs/11-guia-do-grupo.md): ele exp
 | o relatório do Projeto 1 (PDF de entrega) | [docs/relatorio/relatorio-projeto1.pdf](docs/relatorio/relatorio-projeto1.pdf), com o texto-fonte em [relatorio-projeto1.tex](docs/relatorio/relatorio-projeto1.tex) |
 | o relatório do Projeto 2 | texto-fonte em [docs/relatorio/relatorio-projeto2.tex](docs/relatorio/relatorio-projeto2.tex), com uma seção por arquivo (`secao-b` a `secao-e`) e os apêndices (`apendice-a` a `apendice-c`); o PDF é [docs/relatorio/relatorio-projeto2.pdf](docs/relatorio/relatorio-projeto2.pdf) |
 | os gráficos das consultas do relatório do Projeto 2 | [docs/relatorio/graficos/](docs/relatorio/graficos/): `dados_graficos.py` grava um CSV por gráfico a partir do resultado de `dw-sme consultar`, e o pgfplots desenha na compilação |
-| o pitch do Projeto 2 | [docs/apresentacao2/apresentacao-projeto2.pptx](docs/apresentacao2/apresentacao-projeto2.pptx) e o PDF, gerados por [docs/apresentacao2/gerar.js](docs/apresentacao2/gerar.js) com os números de `dados.json` |
+| o pitch do Projeto 2 | [docs/apresentacao2/apresentacao-projeto2.pptx](docs/apresentacao2/apresentacao-projeto2.pptx) e o PDF, gerados por [docs/apresentacao2/gerar.js](docs/apresentacao2/gerar.js) com os números de `dados.json`; o retrato da Renata, personagem do pitch, é desenhado em `renata.svg` |
 | os notebooks do ETL e do perfil das fontes | [notebooks/etl/](notebooks/etl/) |
 | os desenhos dos esquemas estrela e da constelação | fonte em [docs/relatorio/esquemas/](docs/relatorio/esquemas/) (um `.tex` por desenho); imagens PNG e PDF em [docs/modelagem/](docs/modelagem/) |
 | a apresentação do Projeto 1 | [docs/apresentacao/apresentacao-projeto1.pptx](docs/apresentacao/apresentacao-projeto1.pptx), gerada por [docs/apresentacao/gerar.js](docs/apresentacao/gerar.js), e a mesma em HTML, [docs/apresentacao/apresentacao-projeto1.html](docs/apresentacao/apresentacao-projeto1.html), que abre no navegador, e em PDF, [docs/apresentacao/apresentacao-projeto1.pdf](docs/apresentacao/apresentacao-projeto1.pdf), que dá para ver no próprio GitHub |
-| o que falta para a entrega e quem apresenta cada parte | [docs/08-pendencias-da-entrega.md](docs/08-pendencias-da-entrega.md) |
+| o que cada trabalho pede e quem apresenta cada parte | [docs/08-entregas.md](docs/08-entregas.md) |
 | as consultas OLAP em SQL | [src/dw_sme/sql/consultas/](src/dw_sme/sql/consultas/), uma por arquivo; explicadas em [docs/05-consultas.md](docs/05-consultas.md) |
 | a criação das tabelas do data warehouse | [src/dw_sme/sql/ddl/](src/dw_sme/sql/ddl/) |
 | o resultado das 14 verificações de qualidade | [docs/relatorios/qualidade.md](docs/relatorios/qualidade.md) |
 | o código do pipeline | [src/dw_sme/](src/dw_sme/) (ver [Estrutura](#estrutura)) |
-| os testes | [tests/](tests/); o que cada um confere está no [guia, parte 7](docs/11-guia-do-grupo.md#7-rodar-os-testes) |
+| os testes | [tests/](tests/); o que cada um confere está no [Como colaborar, parte 7](docs/11-como-colaborar.md#7-rodar-os-testes) |
 | o que o GitHub roda a cada envio | [.github/workflows/testes.yml](.github/workflows/testes.yml) (lint e testes) e [.github/workflows/relatorio.yml](.github/workflows/relatorio.yml) (compila o relatório e deixa o PDF para baixar) |
 | os dados baixados e o banco | na pasta `data/` do seu computador, depois de rodar o pipeline; ela não vai para o GitHub |
 
@@ -40,7 +49,7 @@ Chegou agora no grupo? Leia o [Guia do grupo](docs/11-guia-do-grupo.md): ele exp
 | Volume | 13,4 milhões de matrículas, 551 mil turmas, 44 meses de fila × 96 distritos × 8 etapas, 26.889 setores censitários com 11,4 milhões de moradores |
 | Modelo | constelação com 5 tabelas de fatos e 14 dimensões |
 | Banco | DuckDB, um arquivo de ~335 MB, carregado em ~3,5 minutos |
-| Testes | 505 testes unitários, de integração e de funcionamento (22 conferem a modelagem, 54 a coerência entre código, documentos, slides e imagens, 14 o uso pela linha de comando e em volume), cobertura de 99%, sem depender de internet nem dos dados reais |
+| Testes | 537 testes unitários, de integração e de funcionamento (22 conferem a modelagem, 56 a coerência entre código, documentos, slides e imagens, 14 o uso pela linha de comando e em volume), cobertura de 99%, sem depender de internet nem dos dados reais |
 | Consultas | dois drill-down, um roll-up, slice and dice, pivot e três drill-across |
 
 ## O que os dados mostram
@@ -83,7 +92,6 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 
 | Documento | Conteúdo |
 |---|---|
-| [11 Guia do grupo](docs/11-guia-do-grupo.md) | **comece por aqui**: acesso ao repositório, onde fica o texto-fonte do relatório, como sugerir mudanças, editar o relatório e os slides, testar e enviar pelo GitHub |
 | [01 Fontes de dados](docs/01-fontes-de-dados.md) | as três bases, os sete formatos da planilha de fila, as variações do microdado ano a ano, o layout do Censo 2022 |
 | [02 Fluxo de dados](docs/02-fluxo-de-dados.md) | do portal ao banco, etapa por etapa, com o argumento de cada escolha |
 | [03 Modelo dimensional](docs/03-modelo-dimensional.md) | grãos, dimensões, hierarquias, fatos, aditividade e a constelação |
@@ -91,10 +99,11 @@ O GitHub Actions roda as duas a cada push, em Python 3.11 e 3.13, e falha se a c
 | [05 Consultas](docs/05-consultas.md) | as oito consultas analíticas, com pergunta, justificativa e resultado |
 | [06 Decisões](docs/06-decisoes.md) | 29 decisões de projeto, com alternativa descartada e argumento |
 | [07 Como executar](docs/07-como-executar.md) | instalação, comandos, testes e problemas comuns |
-| [08 Pendências da entrega](docs/08-pendencias-da-entrega.md) | o que ainda falta a gente fazer antes de entregar e quem apresenta cada parte |
+| [08 Entregas](docs/08-entregas.md) | o que cada enunciado pede e onde está cada item, a divisão das apresentações e como gerar os materiais de novo |
 | [09 Verificação da modelagem](docs/09-verificacao-da-modelagem.md) | como a modelagem foi conferida, o que foi corrigido e os pontos de atenção |
-| [10 Auditoria do trabalho](docs/10-auditoria-do-trabalho.md) | revisão de ponta a ponta: código, processo, documentos, slides e imagens |
-| [12 Ensaio da apresentação](docs/12-ensaio-da-apresentacao.md) | a ideia em um minuto, a mensagem de cada slide, as perguntas prováveis e o checklist do dia 29/10 |
+| [10 Revisão do trabalho](docs/10-revisao-do-trabalho.md) | revisão de ponta a ponta: código, processo, documentos, slides e imagens, com os erros encontrados e corrigidos |
+| [11 Como colaborar](docs/11-como-colaborar.md) | acesso ao repositório, onde fica o texto-fonte de cada relatório, como sugerir mudanças, editar o relatório e os slides, testar e enviar pelo GitHub |
+| [12 Perguntas frequentes](docs/12-perguntas-frequentes.md) | o trabalho em um minuto, os números principais e as respostas às perguntas mais comuns sobre o modelo e os resultados |
 | [13 Modelagem e correções](docs/13-correcoes.md) | as quatro respostas ao retorno da professora: medidas, atributos de cada dimensão, hierarquias fechadas e a especificação das mudanças no banco |
 
 ## Estrutura
@@ -106,7 +115,7 @@ docs/
   apresentacao2/   pitch do Projeto 2 (.pptx e .pdf), o script que o gera (gerar.js) e os números (dados.json)
   modelagem/       os esquemas em PNG e PDF
   relatorios/      relatório de qualidade da última carga com os dados reais
-  01 a 13 (.md)    documentação técnica, guia do grupo, ensaio e correções do Projeto 1
+  01 a 13 (.md)    documentação técnica, entregas, guia de colaboração, perguntas frequentes e correções
 notebooks/etl/     perfil de dados de cada fonte e resultados da carga real
 src/dw_sme/
   extracao/        cliente do portal CKAN e do diretório do IBGE, manifesto de downloads, pacotes .zip/.rar

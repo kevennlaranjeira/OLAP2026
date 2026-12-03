@@ -97,7 +97,7 @@ Os testes não precisam de internet nem dos dados reais. Eles usam:
 Dois arquivos de teste conferem o trabalho como um todo, e não só o código:
 
 - `tests/test_modelo.py`: os esquemas desenhados batem com o banco (atributos, chaves, ligações), as hierarquias são as mesmas no relatório, no DDL e na documentação e valem nos dados (ver [09 Verificação da modelagem](09-verificacao-da-modelagem.md));
-- `tests/test_coerencia.py`: contagens, consultas, integrantes e hierarquias citadas são as mesmas no README, em docs/, no relatório e nos slides; os links internos funcionam; os slides usam as imagens atuais de `docs/modelagem/` (ver [10 Auditoria do trabalho](10-auditoria-do-trabalho.md)).
+- `tests/test_coerencia.py`: contagens, consultas, integrantes e hierarquias citadas são as mesmas no README, em docs/, no relatório e nos slides; os links internos funcionam; os slides usam as imagens atuais de `docs/modelagem/` (ver [10 Revisão do trabalho](10-revisao-do-trabalho.md)).
 
 ## Consultando o banco
 

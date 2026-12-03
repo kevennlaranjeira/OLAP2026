@@ -200,7 +200,7 @@ Hierarquias paralelas: `idade ≤ faixa escolar`, `idade ≤ grupo etário` e `i
 | `municipio`, `uf` | SAO PAULO, SP |
 | `regiao`, `pais` | SUDESTE, BRASIL; os mesmos de `dim_territorio` |
 
-Hierarquia: `setor censitário ≤ distrito ≤ DRE ≤ município ≤ UF ≤ região ≤ país`. Do distrito para cima, os níveis vêm de `dim_territorio`. O código do IBGE tem um nível de subdistrito entre o distrito e o setor, mas em São Paulo ele é sempre 00 — 96 subdistritos para 96 distritos —, então não acrescenta nível. A DRE não está no IBGE: vem de `dim_territorio`, pela conformidade no distrito. O setor censitário é a unidade mais fina do modelo, mas só a população é publicada nele; a escola só tem distrito (e `setor_sme`, que é outro conceito, ver homônimos em [04](04-integracao-e-qualidade.md)).
+Hierarquia: `setor censitário ≤ distrito ≤ DRE ≤ município ≤ UF ≤ região ≤ país`. Do distrito para cima, os níveis vêm de `dim_territorio`. O código do IBGE tem um nível de subdistrito entre o distrito e o setor, mas em São Paulo ele é sempre 00, com 96 subdistritos para 96 distritos, e por isso não acrescenta nível. A DRE não está no IBGE: vem de `dim_territorio`, pela conformidade no distrito. O setor censitário é a unidade mais fina do modelo, mas só a população é publicada nele; a escola só tem distrito (e `setor_sme`, que é outro conceito, ver homônimos em [04](04-integracao-e-qualidade.md)).
 
 ### Dimensões bugiganga
 

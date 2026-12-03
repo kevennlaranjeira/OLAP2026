@@ -1,13 +1,13 @@
-# Auditoria do trabalho
+# Revisão do trabalho
 
-Nossas anotações da revisão de ponta a ponta do repositório: código, processo, documentação, relatório, apresentação e imagens. A verificação específica do modelo dimensional está em [09 Verificação da modelagem](09-verificacao-da-modelagem.md).
+Revisão de ponta a ponta do repositório: código, processo, documentação, relatório, apresentação e imagens. A primeira parte diz o que é conferido e como; a segunda lista os erros encontrados e a correção de cada um. A verificação específica do modelo dimensional está em [09 Verificação da modelagem](09-verificacao-da-modelagem.md).
 
 ## O que é conferido e como
 
 | Frente | Como | Resultado |
 |---|---|---|
-| Testes e lint | `pytest` (505 testes) e `ruff`, a cada push no GitHub, com Python 3.11 e 3.13 | todos passam; cobertura de 99% |
-| Coerência entre documentos | [tests/test_coerencia.py](../tests/test_coerencia.py), 54 testes | contagens, consultas, integrantes, links, textos pendentes, hierarquias e números iguais em README, docs/, relatório e nas duas versões da apresentação (`.pptx` e HTML); o PDF com uma página por slide; o tempo combinado de cada bloco |
+| Testes e lint | `pytest` (537 testes) e `ruff`, a cada push no GitHub, com Python 3.11 e 3.13 | todos passam; cobertura de 99% |
+| Coerência entre documentos | [tests/test_coerencia.py](../tests/test_coerencia.py), 56 testes | contagens, consultas, integrantes, links, textos pendentes, hierarquias e números iguais em README, docs/, relatório e nas duas versões da apresentação (`.pptx` e HTML); o PDF com uma página por slide; o tempo combinado de cada bloco |
 | Modelo dimensional | [tests/test_modelo.py](../tests/test_modelo.py), 22 testes, e as verificações Q13 e Q14 | ver [09](09-verificacao-da-modelagem.md) |
 | Funcionamento | [tests/test_funcionamento.py](../tests/test_funcionamento.py), 14 testes | recarga sem duplicar; `verificar` e `tudo` saem com 1 em FALHA; 72.900 matrículas sintéticas conservam as contagens entre os fatos; consultas iguais quando repetidas e quando o dado entra em outra ordem; caminho com apóstrofo; carga que falha no meio preserva o banco anterior |
 | Checagem de tipos | `pyright` | nenhum erro de tipo real; os avisos restantes vêm dos stubs do pandas e do DuckDB (ver [07](07-como-executar.md)) |
@@ -50,9 +50,5 @@ Nossas anotações da revisão de ponta a ponta do repositório: código, proces
 | 24 | carga, dias de matrícula | a SME publica dias negativos em 6.093 vínculos com o fim antes do início, e a medida aditiva entrava negativa na soma | duração impossível fica nula; teste novo; banco recarregado, com as 8 consultas idênticas às anteriores |
 
 Cada correção de código tem um teste que pega a regressão.
-
-## O que ainda falta para nós
-
-Está em [08 Pendências da entrega](08-pendencias-da-entrega.md): conferir a notação dos esquemas com a das aulas e ensaiar a apresentação. A capa do relatório está completa, com os nossos cursos e a data de entrega, 29 de outubro de 2026.
 
 O relatório de qualidade publicado em [relatorios/qualidade.md](relatorios/qualidade.md) é o da carga com os dados reais, com as catorze verificações.
