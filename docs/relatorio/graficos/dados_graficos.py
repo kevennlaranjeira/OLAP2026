@@ -69,6 +69,7 @@ def _ler(pasta: Path, nome: str) -> pd.DataFrame:
 
 
 def _gravar(df: pd.DataFrame, nome: str) -> None:
+    # sem "_" nos nomes de arquivo e de coluna: o pacote underscore do relatório torna o "_" ativo
     df.to_csv(PASTA / f"{nome}.csv", index=False, encoding="utf-8")
 
 
@@ -76,11 +77,11 @@ def c1(pasta: Path) -> str:
     """Fila de creche por DRE e, na DRE de maior fila, por distrito (último mês publicado)."""
     df = _ler(pasta, "c1_drill_down_fila_territorio")
     dre = df[df["nivel"] == "DRE"].sort_values("criancas_na_fila")
-    _gravar(pd.DataFrame({"rotulo": dre["dre"].map(NOMES_DRE), "fila": dre["criancas_na_fila"]}), "c1_dre")
+    _gravar(pd.DataFrame({"rotulo": dre["dre"].map(NOMES_DRE), "fila": dre["criancas_na_fila"]}), "c1-dre")
     maior = dre.iloc[-1]["dre"]
     dist = df[(df["nivel"] == "DISTRITO") & (df["dre"] == maior)].sort_values("criancas_na_fila")
     _gravar(pd.DataFrame({"rotulo": dist["distrito"].map(NOMES_DISTRITO), "fila": dist["criancas_na_fila"]}),
-            "c1_distritos")
+            "c1-distritos")
     return f"{df['mes_referencia'].iloc[0]}; DRE ampliada: {maior}"
 
 
@@ -94,7 +95,7 @@ def c2(pasta: Path) -> str:
         "fundamental": (niveis["ENSINO FUNDAMENTAL"] / 1000).round(1).values,
         "eja": (niveis["EDUCACAO DE JOVENS E ADULTOS"] / 1000).round(1).values,
     })
-    _gravar(saida, "c2_niveis")
+    _gravar(saida, "c2-niveis")
     outros = niveis.drop(columns=["EDUCACAO INFANTIL", "ENSINO FUNDAMENTAL", "EDUCACAO DE JOVENS E ADULTOS"])
     return f"maior valor anual dos demais níveis: {int(outros.max().max())}"
 
@@ -144,8 +145,8 @@ def c6(pasta: Path) -> str:
     df = df[(df["ano"] == ano) & df["dre"].isin(NOMES_DRE.keys())].sort_values("fila_por_mil_matriculas_creche")
     _gravar(pd.DataFrame({
         "rotulo": df["dre"].map(NOMES_DRE),
-        "fila_por_mil": df["fila_por_mil_matriculas_creche"],
-        "abandono_pct": (100 * df["taxa_abandono_fundamental"]).round(2),
+        "filapormil": df["fila_por_mil_matriculas_creche"],
+        "abandono": (100 * df["taxa_abandono_fundamental"]).round(2),
     }), "c6")
     return f"ano {ano}"
 
@@ -153,13 +154,13 @@ def c6(pasta: Path) -> str:
 def c7(pasta: Path) -> str:
     """Matrículas de 0 a 4 anos por 100 crianças residentes e fila por mil crianças, por distrito (Censo 2022)."""
     df = _ler(pasta, "c7_drill_across_populacao_matricula_fila")
-    pontos = pd.DataFrame({"cobertura": df["matriculas_por_100_criancas"], "fila_por_mil": df["fila_por_mil_criancas"]})
+    pontos = pd.DataFrame({"cobertura": df["matriculas_por_100_criancas"], "filapormil": df["fila_por_mil_criancas"]})
     _gravar(pontos, "c7")
     # nome só nos três de maior fila por mil, que ficam isolados no alto do gráfico; os de menor
     # cobertura se amontoam no canto e são citados na legenda da figura
     rot = df.nlargest(3, "fila_por_mil_criancas")
-    _gravar(pd.DataFrame({"cobertura": rot["matriculas_por_100_criancas"], "fila_por_mil": rot["fila_por_mil_criancas"],
-                          "rotulo": rot["distrito"].map(NOMES_DISTRITO)}), "c7_rotulos")
+    _gravar(pd.DataFrame({"cobertura": rot["matriculas_por_100_criancas"], "filapormil": rot["fila_por_mil_criancas"],
+                          "rotulo": rot["distrito"].map(NOMES_DISTRITO)}), "c7-rotulos")
     return f"{len(df)} distritos; rotulados: {sorted(rot['distrito'])}"
 
 

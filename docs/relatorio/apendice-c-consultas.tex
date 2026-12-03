@@ -45,16 +45,16 @@
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=125, title={Por DRE},
-             yticklabels from table={graficos/c1_dre.csv}{rotulo}]
-\addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1_dre.csv};
+             yticklabels from table={graficos/c1-dre.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-dre.csv};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[barras, inteiro, scale only axis, width=4.0cm, height=6.0cm, xmax=30, title={Distritos da DRE Ipiranga},
-             yticklabels from table={graficos/c1_distritos.csv}{rotulo}]
-\addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1_distritos.csv};
+             yticklabels from table={graficos/c1-distritos.csv}{rotulo}]
+\addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-distritos.csv};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
@@ -68,11 +68,11 @@
 \begin{axis}[base, anos, width=13cm, height=6.2cm, ymin=0, ymax=1000, ymajorgrids,
              ylabel={matrículas (milhares)},
              legend style={at={(0.5,1.03)}, anchor=south}, legend columns=3]
-\addplot[graf1, thick, mark=*, mark size=1.6pt] table[x=ano, y=infantil] {graficos/c2_niveis.csv};
+\addplot[graf1, thick, mark=*, mark size=1.6pt] table[x=ano, y=infantil] {graficos/c2-niveis.csv};
 \addlegendentry{Educação Infantil}
-\addplot[graf2, thick, mark=square*, mark size=1.6pt] table[x=ano, y=fundamental] {graficos/c2_niveis.csv};
+\addplot[graf2, thick, mark=square*, mark size=1.6pt] table[x=ano, y=fundamental] {graficos/c2-niveis.csv};
 \addlegendentry{Ensino Fundamental}
-\addplot[graf3, thick, mark=triangle*, mark size=2.2pt] table[x=ano, y=eja] {graficos/c2_niveis.csv};
+\addplot[graf3, thick, mark=triangle*, mark size=2.2pt] table[x=ano, y=eja] {graficos/c2-niveis.csv};
 \addlegendentry{Educação de Jovens e Adultos}
 \end{axis}
 \end{tikzpicture}
@@ -142,7 +142,7 @@
 \begin{axis}[barras, decimal=1, scale only axis, width=3.9cm, height=5.4cm, xmax=19,
              title={Fila por mil matrículas de creche},
              yticklabels from table={graficos/c6.csv}{rotulo}]
-\addplot[fill=graf1, draw=none] table[x=fila_por_mil, y expr=\coordindex] {graficos/c6.csv};
+\addplot[fill=graf1, draw=none] table[x=filapormil, y expr=\coordindex] {graficos/c6.csv};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
@@ -151,7 +151,7 @@
 \begin{axis}[barras, decimal=2, scale only axis, width=3.9cm, height=5.4cm, xmax=1,
              title={Abandono no ensino fundamental (\%)},
              yticklabels from table={graficos/c6.csv}{rotulo}]
-\addplot[fill=graf2, draw=none] table[x=abandono_pct, y expr=\coordindex] {graficos/c6.csv};
+\addplot[fill=graf2, draw=none] table[x=abandono, y expr=\coordindex] {graficos/c6.csv};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
@@ -166,10 +166,10 @@
              xlabel={matrículas de crianças de 0 a 4 anos por 100 crianças residentes},
              ylabel={fila por mil crianças}]
 \addplot[only marks, mark=*, mark size=1.7pt, color=graf1, fill opacity=0.7, draw opacity=0]
-  table[x=cobertura, y=fila_por_mil] {graficos/c7.csv};
+  table[x=cobertura, y=filapormil] {graficos/c7.csv};
 \addplot[only marks, mark=*, mark size=1.9pt, color=graf2, point meta=explicit symbolic,
          nodes near coords, nodes near coords style={font=\scriptsize, color=black!80, anchor=west}]
-  table[x=cobertura, y=fila_por_mil, meta=rotulo] {graficos/c7_rotulos.csv};
+  table[x=cobertura, y=filapormil, meta=rotulo] {graficos/c7-rotulos.csv};
 \end{axis}
 \end{tikzpicture}
 \caption{Consulta C7 (drill-across): cada ponto é um dos 96 distritos, na data de referência do Censo 2022. No eixo horizontal, matrículas de crianças de 0 a 4 anos ativas na rede municipal por 100 crianças residentes; no vertical, crianças na fila por vaga em creche ou pré-escola por mil crianças residentes. Em âmbar e com nome, os três distritos de maior fila por mil crianças; o ponto mais à esquerda é Jardim Paulista, o de menor cobertura (4,7 matrículas por 100 crianças). Fonte: fatos População, Matrícula e Fila. Discutida na seção~\ref{sec:consultas}.}
