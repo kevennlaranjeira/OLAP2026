@@ -13,6 +13,9 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{shapes.multipart,positioning,calc,fit,backgrounds,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotstableset{col sep=comma}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{tabularx}
@@ -114,13 +117,13 @@ O Projeto 2 implementa o data warehouse modelado no Projeto 1, com as correçõe
 
 O pipeline de implementação é descrito com o modelo C4~\cite{c4model}, que representa a arquitetura de um sistema em níveis de detalhe. O nome do modelo se refere aos seus quatro níveis (contexto, contêineres, componentes e código), e este relatório usa os três primeiros. O nível de contexto mostra o sistema entre as pessoas e os sistemas externos com que se relaciona. Um contêiner é uma aplicação ou um repositório de dados que compõe o sistema, e um componente é um módulo dentro de um contêiner. As figuras desta seção estão no Apêndice~\ref{ap:pipeline}: a Figura~\ref{fig:c4-contexto} situa o sistema, a Figura~\ref{fig:c4-conteineres} é a visão geral do fluxo de atividades e de dados, e a Figura~\ref{fig:c4-componentes} amplia o contêiner da aplicação.
 
-\paragraph{Contexto.} O sistema, chamado Radar da Vaga na apresentação, é o data warehouse da rede municipal, com cinco tabelas de fatos e catorze dimensões. Ele obtém os dados de dois sistemas externos. O primeiro é o Portal de Dados Abertos da Prefeitura de São Paulo, acessado pela interface de programação de aplicações (API, do inglês \emph{Application Programming Interface}) da plataforma de dados abertos CKAN (do inglês \emph{Comprehensive Knowledge Archive Network})~\cite{sme-microdados,sme-fila}. O segundo é o servidor de arquivos do IBGE, que publica os Agregados por Setores Censitários do Censo 2022~\cite{ibge-agregados}. O gestor da SME ou de uma DRE consulta os resultados, e o grupo executa e mantém o pipeline (Figura~\ref{fig:c4-contexto}).
+\paragraph{Contexto.} O sistema, chamado Radar da Vaga na apresentação, é o data warehouse da rede municipal, com cinco tabelas de fatos e catorze dimensões. Ele obtém os dados de dois sistemas externos. O primeiro é o Portal de Dados Abertos da Prefeitura de São Paulo, acessado pela API da plataforma CKAN~\cite{sme-microdados,sme-fila}. O segundo é o servidor de arquivos do IBGE, que publica os Agregados por Setores Censitários do Censo 2022~\cite{ibge-agregados}. O gestor da SME ou de uma DRE consulta os resultados, e o grupo executa e mantém o pipeline (Figura~\ref{fig:c4-contexto}).
 
 \paragraph{Contêineres e fluxo.} A aplicação de linha de comando é escrita em Python e executada pelo comando \cod{python -m dw_sme tudo}. Ela realiza cinco etapas em sequência, e cada etapa grava o seu resultado em um contêiner de dados (Figura~\ref{fig:c4-conteineres}):
 \begin{enumerate}
-\item \textbf{baixar:} os arquivos das duas fontes são gravados em \cod{data/raw}, e um manifesto registra o resumo criptográfico SHA-256 (do inglês \emph{Secure Hash Algorithm}) de cada arquivo, o que evita uma nova transferência de um arquivo íntegro;
-\item \textbf{preparar:} os arquivos de valores separados por vírgula (CSV, do inglês \emph{Comma-Separated Values}) são convertidos para o formato colunar Parquet, com todas as colunas como texto; cerca de 8~GB de CSV resultam em cerca de 420~MB de Parquet;
-\item \textbf{carregar:} a área de preparação, um arquivo temporário do sistema gerenciador de banco de dados DuckDB, harmoniza os valores. As dimensões e os fatos são gravados no data warehouse (\cod{data/dw/dw_sme.duckdb}, com cerca de 335~MB), e a área de preparação é apagada ao fim da carga, que dura cerca de 3,5 minutos;
+\item \textbf{baixar:} os arquivos das duas fontes são gravados em \cod{data/raw}, e um manifesto registra o SHA-256 de cada arquivo, o que evita uma nova transferência de um arquivo íntegro;
+\item \textbf{preparar:} os arquivos CSV são convertidos para o formato colunar Parquet, com todas as colunas como texto; cerca de 8~GB de CSV resultam em cerca de 420~MB de Parquet;
+\item \textbf{carregar:} a área de preparação, um arquivo temporário do sistema gerenciador de banco de dados DuckDB, harmoniza os valores. As dimensões e os fatos são gravados no data warehouse (\cod{data/dw/dw_sme.duckdb}, com cerca de 335~MB), e a área de preparação é apagada ao fim da carga, que dura de 3 a 4 minutos;
 \item \textbf{verificar:} as 14 verificações de qualidade são executadas sobre o data warehouse e gravam um relatório;
 \item \textbf{consultar:} as oito consultas da seção~\ref{sec:consultas} gravam um arquivo CSV cada uma, em 0,42 segundo no total.
 \end{enumerate}

@@ -1,12 +1,9 @@
-% Figura do nível de componentes do C4. Dono: Thiago (tarefa T7). Enquanto o desenho não
-% existe, a figura mostra o espaço reservado, para que as referências do texto funcionem.
+% Figura do nível de componentes do C4 (tarefa T7), em paisagem como a de contêineres.
+\begin{landscape}
 \begin{figure}[H]
 \centering
-\IfFileExists{pipeline/c4-componentes.tex}{%
-  \resizebox{\linewidth}{!}{\input{pipeline/c4-componentes}}%
-}{%
-  \apreencher{Thiago (tarefa T7)}{Desenho dos componentes da aplicação de linha de comando, em \cod{pipeline/c4-componentes.tex}, no estilo de \cod{pipeline/c4-estilo.tex}. É a ampliação da Figura~\ref{fig:c4-conteineres}.}%
-}
-\caption{Ampliação da aplicação de linha de comando no nível de componentes do modelo C4: os módulos que executam cada etapa do pipeline. Discutida na seção~\ref{sec:pipeline}.}
+\resizebox{\linewidth}{!}{\input{pipeline/c4-componentes}}
+\caption{Ampliação da aplicação de linha de comando no nível de componentes do modelo C4. Em cima, os contêineres de dados, na ordem do fluxo; no meio, os componentes que leem e gravam cada um; embaixo, a linha de comando, que executa as cinco etapas (setas tracejadas), e a transformação, usada pela carga. Discutida nas seções~\ref{sec:etl} e~\ref{sec:pipeline}.}
 \label{fig:c4-componentes}
 \end{figure}
+\end{landscape}
