@@ -51,18 +51,17 @@ O Projeto 2 pede o pitch para gestores municipais (15 minutos de apresentação 
 | Seção 3: ETL | [relatorio/secao-c-etl.tex](relatorio/secao-c-etl.tex) | pronta |
 | Seção 4: pipeline em C4 (contexto, contêineres e componentes) e tecnologias | [relatorio/relatorio-projeto2.tex](relatorio/relatorio-projeto2.tex) e [relatorio/secao-d-componentes.tex](relatorio/secao-d-componentes.tex), com as figuras no apêndice B | pronta |
 | Seção 5: consultas, com a operação de cada uma | [relatorio/secao-e-consultas.tex](relatorio/secao-e-consultas.tex), com um gráfico por consulta no apêndice C | pronta |
-| PDF do relatório do Projeto 2 | [relatorio/relatorio-projeto2.pdf](relatorio/relatorio-projeto2.pdf) | gerar depois da revisão do texto |
-| Projeto 1 corrigido | [relatorio/relatorio-projeto1.tex](relatorio/relatorio-projeto1.tex) | texto corrigido; gerar o PDF |
+| PDF do relatório do Projeto 2 | [relatorio/relatorio-projeto2.pdf](relatorio/relatorio-projeto2.pdf) | gerado em 2 de dezembro: corpo nas páginas 2 a 8 (7 páginas, sem capa e índice), 19 páginas com o apêndice |
+| Projeto 1 corrigido | [relatorio/relatorio-projeto1.pdf](relatorio/relatorio-projeto1.pdf), gerado de [relatorio-projeto1.tex](relatorio/relatorio-projeto1.tex) | gerado em 2 de dezembro, com as correções (27 páginas) |
 | Pitch | [apresentacao2/](apresentacao2/), 15 slides em quatro blocos de 3 min 45 s | pronto; os números continuam valendo, porque as consultas deram o mesmo resultado na recarga |
 | Banco de perguntas para os 25 minutos | fora do repositório, com o Kevenn | atualizado em 2 de dezembro |
 
+As imagens de [modelagem/](modelagem/) e os slides do Projeto 1 (pptx, HTML e PDF) também foram gerados de novo em 2 de dezembro, com os esquemas corrigidos e o texto de Ocupação de Turma (medidas de junho semiaditivas) e de Território e Setor Censitário (até região e país). Se algum esquema mudar, a ordem para gerar tudo de novo é: `xelatex figuras.tex` e `pdftoppm -r 300` em `modelagem/`, `latexmk -xelatex modelagem.tex`, `node apresentacao/gerar.js`, `python apresentacao/embutir_figuras.py` e o PDF impresso do HTML com `?imprimir`. Os testes de coerência exigem que o pptx e o HTML usem as mesmas imagens de `modelagem/`.
+
 ## O que ainda falta a gente fazer no Projeto 2
 
-1. **Gerar o PDF do relatório do Projeto 2** e conferir se o texto, sem a capa e o índice, não passa de 7 páginas.
-2. **Gerar o PDF do Projeto 1 corrigido.** O `.tex` foi atualizado nos PRs #21 e #22, mas o PDF é de 28 de novembro.
-3. **Gerar de novo as imagens de [modelagem/](modelagem/) e os slides do Projeto 1.** Os PNG e o PDF são de 8 de outubro, e os testes de coerência exigem que o pptx e o HTML do Projeto 1 usem as mesmas imagens, então tudo é gerado junto. O texto dos slides do Projeto 1 já foi corrigido no `gerar.js` e no HTML: Ocupação de Turma com as medidas de junho semiaditivas e Território e Setor Censitário até região e país. A ordem é: `xelatex figuras.tex` e `pdftoppm -r 300` em `modelagem/`, `latexmk -xelatex modelagem.tex`, `node apresentacao/gerar.js`, `python apresentacao/embutir_figuras.py` e o PDF impresso do HTML com `?imprimir`.
-4. **Ensaiar o pitch** com cronômetro e 10 minutos de perguntas sorteadas do banco.
-5. **Entregar** no local definido pela disciplina e deixar o comprovante no grupo.
+1. **Ensaiar o pitch** com cronômetro e 10 minutos de perguntas sorteadas do banco.
+2. **Entregar** no local definido pela disciplina e deixar o comprovante no grupo.
 
 ## Regenerar a apresentação
 
