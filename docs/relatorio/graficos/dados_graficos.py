@@ -96,6 +96,14 @@ def c2(pasta: Path) -> str:
         "eja": (niveis["EDUCACAO DE JOVENS E ADULTOS"] / 1000).round(1).values,
     })
     _gravar(saida, "c2-niveis")
+    # as cinco etapas com mais matrículas em todos os anos, para o painel da abertura por etapa
+    etapas = df[df["agregacao"] == "ETAPA"].pivot_table(index="ano", columns="etapa", values="matriculas")
+    colunas = {"creche": "CRECHE", "pre": "PRE-ESCOLA", "fundini": "ENSINO FUNDAMENTAL - ANOS INICIAIS",
+               "fundfin": "ENSINO FUNDAMENTAL - ANOS FINAIS", "ejafin": "EJA - ANOS FINAIS"}
+    abertura = pd.DataFrame({"ano": etapas.index})
+    for coluna, etapa in colunas.items():
+        abertura[coluna] = (etapas[etapa] / 1000).round(1).values
+    _gravar(abertura, "c2-etapas")
     outros = niveis.drop(columns=["EDUCACAO INFANTIL", "ENSINO FUNDAMENTAL", "EDUCACAO DE JOVENS E ADULTOS"])
     return f"maior valor anual dos demais níveis: {int(outros.max().max())}"
 
@@ -172,6 +180,12 @@ def c8(pasta: Path) -> str:
     tab = creche.pivot_table(index="dre", columns="ano", values="alunos_por_turma").sort_values(anos[-1])
     _gravar(pd.DataFrame({"rotulo": tab.index.map(NOMES_DRE), "inicio": tab[anos[0]].values,
                           "fim": tab[anos[-1]].values}), "c8")
+    # média do município por etapa no ano mais recente, para o painel da esquerda
+    nomes = {"CRECHE": "Creche", "PRE-ESCOLA": "Pré-escola",
+             "ENSINO FUNDAMENTAL - ANOS INICIAIS": "Fund. Anos Iniciais",
+             "ENSINO FUNDAMENTAL - ANOS FINAIS": "Fund. Anos Finais"}
+    mun = df[(df["nivel"] == "MUNICIPIO") & (df["ano"] == anos[-1])].set_index("etapa")["alunos_por_turma"]
+    _gravar(pd.DataFrame({"rotulo": list(nomes.values()), "media": [mun[e] for e in nomes]}), "c8-etapas")
     municipio = df[(df["etapa"] == "CRECHE") & (df["nivel"] == "MUNICIPIO")].set_index("ano")["alunos_por_turma"]
     return "município: " + ", ".join(f"{a}: {municipio[a]}" for a in anos)
 
