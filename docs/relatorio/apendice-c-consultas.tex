@@ -48,7 +48,7 @@
              title={Fila de creche por DRE (dez/2024)},
              yticklabels from table={graficos/c1-dre.csv}{rotulo}]
 \addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-dre.csv};
-\addplot[fill=graf2, draw=none, nodes near coords={}] coordinates {(103,12)};
+\addplot[fill=graf2, draw=none, bar shift=0pt, nodes near coords={}] coordinates {(103,12)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
@@ -58,7 +58,7 @@
              title={Distritos da DRE Ipiranga},
              yticklabels from table={graficos/c1-distritos.csv}{rotulo}]
 \addplot[fill=graf1, draw=none] table[x=fila, y expr=\coordindex] {graficos/c1-distritos.csv};
-\addplot[fill=graf2, draw=none, nodes near coords={}] coordinates {(22,15)};
+\addplot[fill=graf2, draw=none, bar shift=0pt, nodes near coords={}] coordinates {(22,15)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
@@ -70,7 +70,7 @@
 \centering
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[base, anos, scale only axis, width=5.3cm, height=5.2cm, ymin=0, ymax=550, ymajorgrids,
+\begin{axis}[base, anos, xticklabel style={rotate=45, anchor=east, font=\scriptsize}, scale only axis, width=5.3cm, height=5.2cm, ymin=0, ymax=550, ymajorgrids,
              ylabel={matrículas (milhares)}, title={1. Detalhe por etapa de ensino},
              legend style={at={(0.5,1.16)}, anchor=south, font=\scriptsize}, legend columns=2]
 \addplot[graf2, very thick, mark=*, mark size=1.4pt] table[x=ano, y=creche] {graficos/c2-etapas.csv};
@@ -88,7 +88,7 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[base, anos, scale only axis, width=5.3cm, height=5.2cm, ymin=0, ymax=1000, ymajorgrids,
+\begin{axis}[base, anos, xticklabel style={rotate=45, anchor=east, font=\scriptsize}, scale only axis, width=5.3cm, height=5.2cm, ymin=0, ymax=1000, ymajorgrids,
              title={2. Consolidado por nível (roll-up)},
              legend style={at={(0.5,1.16)}, anchor=south, font=\scriptsize}, legend columns=2]
 \addplot[graf2, very thick, mark=*, mark size=1.4pt] table[x=ano, y=infantil] {graficos/c2-niveis.csv};
@@ -208,7 +208,7 @@
              title={Média por etapa no município (2024)},
              yticklabels from table={graficos/c8-etapas.csv}{rotulo}]
 \addplot[fill=graf1, draw=none] table[x=media, y expr=\coordindex] {graficos/c8-etapas.csv};
-\addplot[fill=graf2, draw=none, nodes near coords={}] coordinates {(11.0,0)};
+\addplot[fill=graf2, draw=none, bar shift=0pt, nodes near coords={}] coordinates {(11.0,0)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
