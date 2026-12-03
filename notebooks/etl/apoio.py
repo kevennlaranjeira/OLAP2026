@@ -1,7 +1,7 @@
-"""Funções de apoio dos notebooks de ETL.
+"""Funções de apoio dos notebooks de perfilamento e de resultados.
 
 Os notebooks só chamam: a lógica do pipeline fica no pacote `dw_sme` e as consultas de inspeção ficam aqui.
-Nada aqui altera dados: o banco é aberto só para leitura e os Parquet só são lidos.
+Nada aqui altera dados: o banco é aberto só para leitura e os arquivos baixados e os Parquet só são lidos.
 """
 from __future__ import annotations
 
@@ -75,12 +75,6 @@ def tabelas(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return pd.DataFrame(linhas).sort_values(["tipo", "tabela"], ignore_index=True)
 
 
-def colunas(con: duckdb.DuckDBPyConnection, tabela: str) -> list[str]:
-    return [r[0] for r in con.execute(
-        "SELECT column_name FROM information_schema.columns WHERE table_schema = 'dw' AND table_name = ? "
-        "ORDER BY ordinal_position", [tabela]).fetchall()]
-
-
 # ----------------------------------------------------------------------------- camada bruta (Parquet)
 
 def parquets(cfg: Configuracao) -> pd.DataFrame:
@@ -152,19 +146,48 @@ def matriculas_brutas(cfg: Configuracao) -> duckdb.DuckDBPyConnection:
     return con
 
 
-def padrao(valor: str | None) -> str | None:
-    """Forma de um texto, para agrupar valores parecidos: dígito vira 9, letra vira A, o resto fica."""
-    if valor is None:
-        return None
-    return re.sub(r"[^\W\d_]", "A", re.sub(r"\d", "9", str(valor)))
+# ----------------------------------------------------------------------------- perfilamento das fontes
+
+_PERIODO = re.compile(r"(?:[A-Z]{3}/)?(?:19|20)\d{2}(?:\s*(?:-|A)\s*(?:19|20)\d{2})?")
 
 
-def grafias_distrito(cfg: Configuracao, mat: duckdb.DuckDBPyConnection,
-                     con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+def forma_do_periodo(nome: str) -> str:
+    """Como o período aparece no nome de um recurso: cada ano vira AAAA e cada mês abreviado vira MES."""
+    from dw_sme.transformacao.normalizacao import texto
+
+    achados = _PERIODO.findall(texto(nome) or "")
+    formas = [re.sub(r"(?:19|20)\d{2}", "AAAA", re.sub(r"^[A-Z]{3}/", "MES/", a)) for a in achados]
+    return " | ".join(formas) or "(sem ano)"
+
+
+@cache
+def _censo_bruto(dir_ibge: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    from dw_sme.transformacao import populacao
+
+    arquivos = populacao.localizar(dir_ibge)
+    basico = populacao.ler_csv(arquivos["basico"], {"CD_SETOR", "SITUACAO", "CD_MUN", "CD_DIST", "NM_DIST",
+                                                    "CD_SUBDIST", "NM_SUBDIST"})
+    variaveis = {v for v, *_ in populacao.VARIAVEIS_FAIXA}
+    demografia = populacao.ler_csv(arquivos["demografia"], {"CD_SETOR"} | variaveis)
+    municipio = populacao.MUNICIPIO_SAO_PAULO
+    return (basico[basico["CD_MUN"] == municipio].reset_index(drop=True),
+            demografia[demografia["CD_SETOR"].str.startswith(municipio)].reset_index(drop=True))
+
+
+def censo_bruto(cfg: Configuracao) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Os dois temas do Censo como publicados (tudo texto), só os setores de São Paulo: (básico, demografia).
+
+    Os arquivos cobrem o país; o filtro usa o código do município. Fica em memória depois da primeira leitura.
+    """
+    return _censo_bruto(str(cfg.dir_raw_ibge))
+
+
+def grafias_distrito(cfg: Configuracao, mat: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     """Como cada fonte escreve o nome do distrito: microdado, planilhas da fila e Censo do IBGE.
 
     Da fila vem a primeira célula de cada linha das planilhas, como está no CSV; ficam só as que, normalizadas,
-    são distritos (o resto é cabeçalho, linha TOTAL e notas do rodapé).
+    são distritos (o resto é cabeçalho, linha TOTAL e notas do rodapé). Do IBGE vem a coluna NM_DIST do tema
+    Básico, para os setores do município.
     """
     from dw_sme.transformacao import fila, normalizacao
 
@@ -175,8 +198,8 @@ def grafias_distrito(cfg: Configuracao, mat: duckdb.DuckDBPyConnection,
         for linha in fila._linhas_csv(p):
             if linha and normalizacao.distrito(linha[0]) in conhecidos:
                 da_fila.add(linha[0])
-    ibge = [r[0] for r in con.execute("SELECT DISTINCT nome_distrito_ibge FROM dw.dim_setor_censitario "
-                                      "WHERE nome_distrito_ibge IS NOT NULL").fetchall()]
+    basico, _ = censo_bruto(cfg)
+    ibge = sorted(set(basico["NM_DIST"]) - {""})
     linhas = [{"fonte": f, "bruto": b} for f, nomes in
               (("microdado", micro), ("fila", sorted(da_fila)), ("IBGE", ibge)) for b in nomes]
     df = pd.DataFrame(linhas)
