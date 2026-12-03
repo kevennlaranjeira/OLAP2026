@@ -103,7 +103,7 @@ A Rede Municipal de Ensino de São Paulo reduziu a fila de espera por vaga em cr
 
 Responder a essa questão requer o cruzamento de três bases públicas que não compartilham chaves nem formatos. A primeira é a fila de espera por distrito, publicada pela SME em sete formatos de planilha ao longo dos anos~\cite{sme-fila}. A segunda reúne os microdados de matrícula da SME, com 13,4 milhões de registros entre 2015 e 2024~\cite{sme-microdados}. A terceira é a população residente por setor censitário do Censo Demográfico 2022 do Instituto Brasileiro de Geografia e Estatística (IBGE)~\cite{ibge-agregados}. O cruzamento manual dessas bases está sujeito a erros. Em junho de 2022, por exemplo, 38.869 matrículas de creche pareciam ativas sem estar, porque transferências foram publicadas sem data de fim.
 
-O Projeto 2 implementa o data warehouse modelado no Projeto 1, com as correções da modelagem descritas na seção~\ref{sec:esquemas-novos}. A seção~\ref{sec:etl} descreve o processo de extração, transformação e carga (ETL, do inglês \emph{Extract, Transform, Load}); a seção~\ref{sec:pipeline}, o pipeline de implementação; e a seção~\ref{sec:consultas}, as consultas. As figuras dos esquemas, do pipeline e dos resultados das consultas estão no apêndice, e cada seção indica as figuras que discute.
+O Projeto 2 implementa o data warehouse modelado no Projeto 1, com as correções da modelagem descritas na seção~\ref{sec:esquemas-novos}. A seção~\ref{sec:etl} descreve o processo de extração, transformação e carga (ETL, do inglês \emph{Extract, Transform, Load}); a seção~\ref{sec:pipeline}, o pipeline de implementação; e a seção~\ref{sec:consultas}, as consultas. As figuras dos esquemas, do pipeline e dos resultados das consultas estão no apêndice, e cada seção indica as figuras que discute. O código do data warehouse, as consultas em SQL, o documento do Projeto 1 corrigido e as apresentações dos dois projetos estão no repositório do grupo, em \url{https://github.com/kevennlaranjeira/OLAP2026}.
 
 % ================================================================== 2
 \input{secao-b-esquemas}
@@ -117,7 +117,7 @@ O Projeto 2 implementa o data warehouse modelado no Projeto 1, com as correçõe
 
 O pipeline de implementação é descrito com o modelo C4~\cite{c4model}, que representa a arquitetura de um sistema em níveis de detalhe. O nome do modelo se refere aos seus quatro níveis (contexto, contêineres, componentes e código), e este relatório usa os três primeiros. O nível de contexto mostra o sistema entre as pessoas e os sistemas externos com que se relaciona. Um contêiner é uma aplicação ou um repositório de dados que compõe o sistema, e um componente é um módulo dentro de um contêiner. As figuras desta seção estão no Apêndice~\ref{ap:pipeline}: a Figura~\ref{fig:c4-contexto} situa o sistema, a Figura~\ref{fig:c4-conteineres} é a visão geral do fluxo de atividades e de dados, e a Figura~\ref{fig:c4-componentes} amplia o contêiner da aplicação.
 
-\paragraph{Contexto.} O sistema, chamado Radar da Vaga na apresentação, é o data warehouse da rede municipal, com cinco tabelas de fatos e catorze dimensões. Ele obtém os dados de dois sistemas externos. O primeiro é o Portal de Dados Abertos da Prefeitura de São Paulo, acessado pela API da plataforma CKAN~\cite{sme-microdados,sme-fila}. O segundo é o servidor de arquivos do IBGE, que publica os Agregados por Setores Censitários do Censo 2022~\cite{ibge-agregados}. O gestor da SME ou de uma DRE consulta os resultados, e o grupo executa e mantém o pipeline (Figura~\ref{fig:c4-contexto}).
+\paragraph{Contexto.} O sistema, chamado CrecheMap na apresentação, é o data warehouse da rede municipal, com cinco tabelas de fatos e catorze dimensões. Ele obtém os dados de dois sistemas externos. O primeiro é o Portal de Dados Abertos da Prefeitura de São Paulo, acessado pela API da plataforma CKAN~\cite{sme-microdados,sme-fila}. O segundo é o servidor de arquivos do IBGE, que publica os Agregados por Setores Censitários do Censo 2022~\cite{ibge-agregados}. O gestor da SME ou de uma DRE consulta os resultados, e o grupo executa e mantém o pipeline (Figura~\ref{fig:c4-contexto}).
 
 \paragraph{Contêineres e fluxo.} A aplicação de linha de comando é escrita em Python e executada pelo comando \cod{python -m dw_sme tudo}. Ela realiza cinco etapas em sequência, e cada etapa grava o seu resultado em um contêiner de dados (Figura~\ref{fig:c4-conteineres}):
 \begin{enumerate}
@@ -137,7 +137,7 @@ Os arquivos CSV das consultas alimentam os gráficos do Apêndice~\ref{ap:consul
 % ================================================================== REFERÊNCIAS
 \begin{thebibliography}{9}
 \addcontentsline{toc}{section}{Referências}
-\footnotesize\setlength{\itemsep}{1pt}
+\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 \bibitem{ciferri-saude} C. D. A. Ciferri, R. R. Ciferri, R. J. Ogata, A. M. P. Lima e A. J. M. Traina. \emph{Data Warehousing na Saúde: Melhorando a Tomada de Decisão Médico-Analítica}. Artigo disponibilizado como material da disciplina SCC0245, ICMC-USP.
 
 \bibitem{sme-microdados} Prefeitura de São Paulo, Secretaria Municipal de Educação. \emph{Microdados da Rede Municipal de Educação: Matrículas}. Portal de Dados Abertos da Prefeitura de São Paulo. \url{https://dados.prefeitura.sp.gov.br/dataset/microdados-matriculas}. Acesso em 1º out. 2026.
